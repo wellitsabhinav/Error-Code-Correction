@@ -33,8 +33,11 @@ def read(directory, name):
 
 
 def save(fig, out, name, preview):
-    fig.savefig(out / (name + ".svg"), format="svg", metadata={"Date": None, "Creator": "GREENS Phase III"},
+    vector = out / (name + ".svg")
+    fig.savefig(vector, format="svg", metadata={"Date": None, "Creator": "GREENS Phase III"},
                 bbox_inches="tight", pad_inches=0.15)
+    normalized = "\n".join(line.rstrip() for line in vector.read_text(encoding="utf-8").splitlines())
+    vector.write_text(normalized + "\n", encoding="utf-8", newline="\n")
     if preview is not None:
         preview.mkdir(parents=True, exist_ok=True)
         fig.savefig(preview / (name + ".png"), dpi=155, bbox_inches="tight", pad_inches=0.15)
@@ -55,6 +58,8 @@ def physical_screening(results, out, preview):
         if observation["phase"] == "routed":
             labels.setdefault(observation["candidate_id"], []).append(observation["strategy"])
     names = {}
+    retime_ids = {row["candidate_id"] for row in read(results, "candidate_registry")
+                  if row.get("control") == "output_retiming"}
     for row in frontier:
         ident = row["candidate_id"]
         name = labels.get(ident)
@@ -64,6 +69,8 @@ def physical_screening(results, out, preview):
             names[ident] = "Extended Hamming"
         elif "hierarchical" in ident:
             names[ident] = "Existing hierarchical Hsiao"
+        elif ident in retime_ids:
+            names[ident] = "Retimed Hsiao"
         else:
             names[ident] = "Existing flat Hsiao"
     if not frontier or not any(row["candidate_id"] in graph for row in frontier):
@@ -95,10 +102,10 @@ def physical_screening(results, out, preview):
             prime = row["pareto_efficient"] == "True"
             ax.scatter(x, y, color=GREEN if prime else SLATE, marker="D" if prime else "o",
                        edgecolor="white", linewidth=0.65, s=55, zorder=3)
-            if index == 2 and (ident == "secded_comb" or "J1" in names[ident]):
-                hamming = ident == "secded_comb"
-                ax.annotate(names[ident], (x, y), xytext=(6 if hamming else -6, 7), textcoords="offset points",
-                            ha="left" if hamming else "right", fontsize=8, color=INK)
+            if index == 2 and (ident == "secded_comb" or ident in retime_ids or "J1" in names[ident]):
+                label_right = ident == "secded_comb" or ident in retime_ids
+                ax.annotate(names[ident], (x, y), xytext=(6 if label_right else -6, 7), textcoords="offset points",
+                            ha="left" if label_right else "right", fontsize=8, color=INK)
         if index == 2:
             ax.set_xlim(min(all_x) - (max(all_x) - min(all_x)) * 0.12,
                         max(all_x) + (max(all_x) - min(all_x)) * 0.05)

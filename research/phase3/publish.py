@@ -10,7 +10,7 @@ import re
 from carbon_eval import simulate
 from common import CAMPAIGN, CONTRACT, CONTRACT_FILE, DEFAULT_RAW, REPO, digest, read_json, state, write_json
 from formal import verify_receipt
-from matrix import hamming
+from matrix import balanced, hamming
 from screen import nondominated
 from workload import IDLE, MIX_CASES, OP_CLASSES
 
@@ -54,6 +54,7 @@ def legacy_parent(root):
                 "mode": "route", "group": "Phase II+ reused", "seed": 17, "clock_period_ns": 10.0,
                 "latency_cycles": int(raw["latency_cycles"]), "initiation_interval": 1,
                 "code_id": hamming(64).code_id, "operation_boundary": "CONCURRENT_CODEC",
+                "payload_bits": 64, "codeword_bits": 72,
                 "area_um2": float(raw["stdcell_area_um2"]), "die_area_um2": float(raw["die_area_um2"]),
                 "setup_wns_ns": float(raw["setup_wns_ns"]), "hold_wns_ns": float(raw["hold_wns_ns"]),
                 "hold_pass": True, "setup_pass": True, "route_complete": raw["route_complete"] == "True",
@@ -192,6 +193,8 @@ def collect_activity(root, routes, receipts, peak):
             "physical_identity": name, "candidate_id": route["candidate_id"] if route else None,
             "workload": case, "latency_cycles": config["latency_cycles"], "code_id": config["code_id"],
             "clock_period_ns": config["clock_period_ns"], "seed": route["seed"] if route else None,
+            "payload_bits": route["payload_bits"] if route else None,
+            "codeword_bits": route["codeword_bits"] if route else None,
             "window_ps": raw["workload"]["window_ps"], "primary_activity_match": raw["primary_activity_match"],
             "unknown_bit_time_ps": raw["unknown_bit_time_ps"], "workload_sha256": raw["workload"]["logical_workload_sha256"],
             "route_sha256": config["physical_artifact_sha256"], "completed_pairs": observed.get("completed_pairs"),
@@ -245,7 +248,8 @@ def transition_residuals(workloads, observations):
         delta = a["unlike_operation_transitions"] - b["unlike_operation_transitions"]
         for row in (a, b):
             row["interleaved_minus_blocked_pct"] = spread
-        if abs(spread) < CONTRACT["search"]["materiality_percent"]["mixed_residual"] or not delta:
+        error_limit = CONTRACT["search"]["materiality_percent"]["mixed_residual"]
+        if max(abs(a["mixture_error_pct"]), abs(b["mixture_error_pct"])) < error_limit or not delta:
             continue
         change = (a["observed_total_pj"] - b["observed_total_pj"]) / delta
         for row in cases.values():
@@ -331,7 +335,15 @@ def snapshot(root):
         artifacts["graph_features"].append(row | source_info(root, receipts[2], "GF2_GRAPH_PROXY", "SCREENING_ONLY"))
     for row in space["matrix_properties"].values():
         artifacts["matrix_properties"].append(row | source_info(root, receipts[2], "GF2_MATRIX_RESULT", "VALID"))
+    if "width32" in controls:
+        width = balanced(32).properties()
+        if width["code_id"] != controls["width32"]["code_id"]:
+            raise ValueError("The 32-bit control has a conflicting code identity")
+        artifacts["matrix_properties"].append(width | source_info(root, controls_path, "GF2_MATRIX_RESULT", "VALID"))
     routes, synth, peak = collect_eda(root, receipts)
+    width32 = controls.get("width32", {}).get("candidate_id")
+    for row in routes.values():
+        row["payload_bits"], row["codeword_bits"] = (32, 39) if row["candidate_id"] == width32 else (64, 72)
     activities, energy, idle, workloads = collect_activity(root, routes, receipts, peak)
     transition_residuals(workloads, activities)
     sdf = root / "sdf/record.json"
@@ -367,6 +379,7 @@ def snapshot(root):
     artifacts["optimization_history"] = history
     for path in (controls_path, progress, plan_path, supplemental_path, retiming_path, retiming_control,
                  root / "design/supplemental-shortlist.json", root / "validation/legacy-secded-smoke.log",
+                 root / "validation/technology.log",
                  root / "design/physical-diagnostic-plan.json", root / "continuation/physical.json",
                  root / "preflight.log"):
         if path.is_file():
@@ -596,8 +609,10 @@ def decision(routes, activity, jobs, strategies, population, carbon, hold_rows, 
         "GO-3_lifecycle_selection": "CONDITIONAL_PASS" if go3 else "NO_MATERIAL_CHANGE" if carbon_choices else "UNAVAILABLE",
         "GO-4_independent": ("PASS_RETIMING" if retimed_pass else "PASS_INITIAL_OPTIMIZATION" if seed_pass and workload_pass
                              else "NOT_ESTABLISHED" if not plan else "NOT_ALL_PASS"),
-        "publication_decision": ("CONDITIONAL" if go1 or go2 else "NO_GO_FOR_NOVELTY"
-                                 if effects and result is not None else "EVIDENCE_PENDING"),
+        "hardware_decision": ("GO_IN_DECLARED_SCOPE" if go1 and (retimed_pass or seed_pass and workload_pass) else
+                              "CONDITIONAL" if go1 else "NO_MATERIAL_IMPROVEMENT" if effects else "EVIDENCE_PENDING"),
+        "publication_decision": ("CONDITIONAL" if go2 else "NO_GO_FOR_JOINT_NOVELTY"
+                                 if result is not None else "EVIDENCE_PENDING"),
         "threshold_percent": limits, "best_new_vs_strongest_control_percent": effects,
         "best_optimized_physical_identity": best_novel, "strongest_control_physical_identity": strongest,
         "joint_vs_best_equal_budget_direct_energy_pct": result,

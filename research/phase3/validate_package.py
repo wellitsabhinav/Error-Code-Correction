@@ -25,6 +25,13 @@ def check(out, raw=None):
         raise ValueError("Phase III package inventory or input contract mismatch")
     if any(digest(out / name) != key for name, key in manifest["published_sha256"].items()):
         raise ValueError("Published result bytes conflict with the package manifest")
+    figures = out.parent / "figures"
+    figure_manifest = figures / "manifest.json"
+    if figure_manifest.is_file():
+        plots = read_json(figure_manifest)
+        if (plots["source_results_manifest_sha256"] != digest(out / "manifest.json")
+                or any(digest(figures / name) != key for name, key in plots["figures_sha256"].items())):
+            raise ValueError("Published figures differ from their recorded inputs or SVG hashes")
     if raw:
         for relative, key in manifest["raw_receipts"].items():
             path = (raw / relative).resolve()

@@ -79,6 +79,7 @@ def simulate(physical, activity):
                         "evidence_class": "CONDITIONAL_CARBON_SCENARIO", "eligibility": "CONDITIONAL",
                         "physical_identity": identity, "candidate_id": route["candidate_id"],
                         "workload": case, "operation_boundary": route["operation_boundary"],
+                        "payload_bits": route["payload_bits"], "codeword_bits": route["codeword_bits"],
                         "seed": route["seed"], "profile": profile.name, "scenario_held_out": profile.held_out,
                         "model": model, "energy_pj": energy, "idle_w": idle,
                         "grid_source_id": profile.grid, "wafer_source_id": profile.wafer,
