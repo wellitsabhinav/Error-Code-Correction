@@ -1,0 +1,4 @@
+candidate_id,allocation,feasible_reference_id,regret_kgco2e,worst_case_penalty_kgco2e,ranking_agreement,ranking_reversal,status,evidence_class,reason
+C1,fixed_parent_die,,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,proportional_block_area,,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,actual_marginal_die_growth,,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"

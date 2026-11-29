@@ -1,0 +1,7 @@
+candidate_a,candidate_b,transition_delta_pj,inactive_delta_w,crossover_ns,measured_below_and_above,status,evidence_class,reason
+C1,B0,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,B2,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,B3,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,B5,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,B6,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"
+C1,B7,,,,,GATED_BY_NO_GO,UNAVAILABLE,"Matched candidate entry/exit, inactive power and physical cost are unavailable"

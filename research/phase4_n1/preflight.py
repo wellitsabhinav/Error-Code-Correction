@@ -19,6 +19,7 @@ PHYSICAL = CONTRACT["physical"]
 RAW = Path(CONTRACT["raw_root"] if sys.platform == "win32" else
            "/mnt/g/GREEN-ECC-PHY/experiments/phase4_n1")
 PARENT = RAW.parent / "phase3"
+SCREEN_RAW = RAW / "screen-v2"
 PREFLIGHT_UTC = "2026-11-29T09:09:34.762301+00:00"
 PREFLIGHT_FREE_BYTES = 76390699008
 
