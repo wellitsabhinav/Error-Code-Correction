@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "campaign_id": "GREENS-MEMORY-STATE-REUSE-R1",
+  "parent_commit": "504dbae66cb96d01c664a181f1cd7eb86a932b24",
+  "branch": "research/memory-state-reuse",
+  "question": "Can the audited SRAM22 controller state remove redundant ECC decoder registers while preserving protection, downstream timing, latency and throughput?",
+  "sccoi_status": "Closed within the fixed code, mapping, service and workload scope of GREENS Phase IV-N1.",
+  "budget": {
+    "started_utc": "2026-11-29T13:41:00Z",
+    "deadline_utc": "2026-11-29T17:41:00Z",
+    "wall_seconds": 14400,
+    "physical_raw_root": "G:/GREEN-ECC-PHY/experiments/memory_state_reuse",
+    "additional_persistent_bytes_max": 2147483648
+  },
+  "service": {
+    "macro_organization": ["sram22_256x64m4w8", "sram22_256x8m8w1"],
+    "useful_capacity_words": 256,
+    "payload_bits": 64,
+    "codeword_bits": 72,
+    "stored_word_layout": "Payload bits [63:0] and check bits [71:64]. Freeze one identical ordered code for all physical candidates.",
+    "protection": "Clean words, all 72 single-bit corrections and all 2556 distinct double-bit detections. Preserve observable behavior on arbitrary received words in any candidate equivalence proof.",
+    "operations": "One full-word read or write per enabled rising edge, including consecutive reads, writes, idle and reset. The read response settles in the cycle opened by its request edge, with the existing downstream timing constraint.",
+    "initiation_interval_cycles": 1,
+    "outputs": ["payload_out", "correction_applied", "detected_uncorrectable"],
+    "reset": "Active-low rstb suppresses macro access. The inherited model holds its output and retains memory contents through reset."
+  },
+  "audit": {
+    "phase_iii_retimed": "p3-2332bd7829a6d326f096",
+    "phase_iii_same_code_control": "p3-be1ea2d3e7add507edcf",
+    "checks": ["Trace register liveness across the real memory boundary", "Count register bits after ordinary unused-output pruning and identical-register merging", "Check whether consecutive reads preserve raw-word and syndrome transaction alignment", "Review exact macro Liberty and inherited downstream timing constraints"],
+    "pass_condition": "Identify material redundant soft decoder state relative to the conventional echo-free SRAM interface and establish same-transaction availability at the existing consumer stage. Simple dead-state pruning, ordinary register sharing and conventional retiming do not qualify as distinct improvements."
+  },
+  "gated_physical": {
+    "controls": {"B0": "Conventional memory-integrated ECC", "B1": "Phase III retiming adapted to the same interface", "B2": "Conventional register optimization and retiming", "C1": "Memory-state reuse"},
+    "precondition": "Feasibility gate passes, followed by sequential equivalence and arbitrary legal memory-operation correctness under identical service and timing constraints.",
+    "environment": "Existing AutonomousEDA WSL2 with the Phase III pinned ORFS image and SKY130HD TT 1.8 V 25 C libraries",
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "development_seed": 17,
+    "period_ns": 10,
+    "admission": "Detailed route complete with zero tool route markers, nonnegative setup and hold WNS, zero setup and hold TNS and violation counts, and identical downstream constraints. Resolve hold through legitimate physical repair. Retain all failure records.",
+    "power": "Qualified Method B with zero-delay final-netlist activity, extracted parasitics, matched observation windows, coverage and unknown-time checks, and counted useful memory operations.",
+    "held_out_layouts_max": 1,
+    "held_out_precondition": "Material improvement against the strongest conventional control at the same service and physical admission gates."
+  },
+  "lifecycle": {
+    "implementation": "research/phase3/carbon_eval.py",
+    "profiles": ["nominal", "low_use_clean_grid", "higher_use_carbon_intense"],
+    "manufacturing_models": ["fixed", "allocated", "marginal"],
+    "boundary": "Reuse the established TSMC 8-inch wafer-category proxies and imec methodology context. Record fixed-die, allocated-area and marginal-die terms distinctly. Calibrated SKY130 manufacturing factors are unavailable."
+  }
+}
