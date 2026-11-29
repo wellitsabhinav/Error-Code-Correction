@@ -1,0 +1,14 @@
+[
+  {
+    "actual_pj": 53.3517927676474,
+    "architecture_id": "secded_comb",
+    "linear_prediction_pj": 52.962067622691855,
+    "observed_minus_predicted_percent": 0.7358571189705065
+  },
+  {
+    "actual_pj": 80.42399048805326,
+    "architecture_id": "secded_pipe",
+    "linear_prediction_pj": 80.04999004304773,
+    "observed_minus_predicted_percent": 0.46720860902595973
+  }
+]

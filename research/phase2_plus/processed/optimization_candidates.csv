@@ -1,0 +1,2 @@
+experiment_id,evidence_class,architecture_id,service_contract,physical_identity,technology,placement_seed,workload_identity,source_model_identity,unit,eligibility,result_status,artifact_reference,reason
+D05,UNAVAILABLE,,,,,,,,,BLOCKED,BLOCKED,reports/B02_RESTRICTED_PROTOCOL.md,Hardware generation deferred pending a qualified delay-aware and independent optimization opportunity

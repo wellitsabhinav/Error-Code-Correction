@@ -47,13 +47,30 @@ def execute(root, output):
              "carbon_input_manifest.json")
     for name in names:
         shutil.copyfile(verified(root, state, "C01-C07", name), output / name)
+    lifecycle_rows = []
     for name in ("embodied_carbon", "operational_carbon", "lifecycle_carbon", "carbon_break_even",
                  "architecture_selection"):
         path = verified(root, state, "C01-C07", name + ".csv")
         with path.open(encoding="utf-8", newline="") as stream:
-            rows = [row for row in csv.DictReader(stream)
-                    if ".grid_mid.u0.01.y1." in row["scenario_id"] or ".grid_mid.u0.25.y5." in row["scenario_id"]]
+            rows = list(csv.DictReader(stream))
+        if name == "lifecycle_carbon":
+            lifecycle_rows = rows
+        rows = [row for row in rows if ".grid_mid.u0.01.y1." in row["scenario_id"]
+                or ".grid_mid.u0.25.y5." in row["scenario_id"]]
         write_csv(output / (name + ".csv"), rows)
+    worst = {}
+    for row in lifecycle_rows:
+        key = (row["cohort"], row["allocation"], row["architecture_id"])
+        if key not in worst or float(row["lifecycle_kg"]) > float(worst[key]["lifecycle_kg"]):
+            worst[key] = row
+    write_csv(output / "worst_case_lifecycle.csv", [
+        row | {
+            "worst_case_selected": float(row["lifecycle_kg"]) == min(
+                float(worst[other]["lifecycle_kg"]) for other in worst if other[:2] == key[:2]
+            )
+        }
+        for key, row in sorted(worst.items())
+    ])
 
     physical_config = read_json(PHYSICAL / "contract.json")
     attempted = verified(root, state, "A02", "physical-observations.json").parent

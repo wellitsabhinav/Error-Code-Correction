@@ -1,0 +1,31 @@
+{
+  "secded_comb": {
+    "connected_xor_cells": {
+      "first": {
+        "cell": "sky130_fd_sc_hd__xor2_1",
+        "instance": "_1100_",
+        "pins": {
+          "A": "_0729_",
+          "B": "_0730_",
+          "X": "_0731_"
+        }
+      },
+      "matching_net": "_0731_",
+      "second": {
+        "cell": "sky130_fd_sc_hd__xor2_1",
+        "instance": "_1101_",
+        "pins": {
+          "A": "_0720_",
+          "B": "_0731_",
+          "X": "_0732_"
+        }
+      },
+      "xor_xnor_cell_count": 33
+    },
+    "netlist_sha256": "e3e414ba3345df10b039def2421f5347d5dbc651f7d5d4dec4ab71e9f8a53fc5"
+  },
+  "secded_pipe": {
+    "connected_xor_cells": null,
+    "netlist_sha256": "fe2a7311c572f49030a9141993bf30352fe9db85313133f045b8820c04ab8fbc"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "branch": "research/phase2-delay-characterization",
+  "campaign_id": "GREENS-PHASE2-PLUS-R1",
+  "contract_sha256": "8c53852c66dca06a1392cbb351b9af3bc777045df93c1dc92956504d9c94714d",
+  "current_job": null,
+  "deadline_utc": "2026-11-29T14:30:31.756440+00:00",
+  "jobs": {
+    "A00": {
+      "attempts": [
+        {
+          "artifact_count": 9,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "A00/attempt-1",
+          "finished_utc": "2026-11-28T14:33:26.829080+00:00",
+          "receipt_sha256": "eee48da09da59b53e576e1aee552608f47367e30c6bf05938b506e913885de43",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:33:16.589669+00:00"
+        }
+      ],
+      "reason": null,
+      "status": "COMPLETED"
+    },
+    "A01": {
+      "attempts": [
+        {
+          "artifact_count": 6,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "A01/attempt-1",
+          "finished_utc": "2026-11-28T14:33:29.547381+00:00",
+          "receipt_sha256": "7cd8ba618dd352eefed4ac3a0b263b9664e345840081e00e17ab920659cac6c3",
+          "returncode": 1,
+          "started_utc": "2026-11-28T14:33:27.140605+00:00"
+        },
+        {
+          "artifact_count": 8,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "A01/attempt-2",
+          "finished_utc": "2026-11-28T14:35:45.868046+00:00",
+          "receipt_sha256": "661ec7082cb1a4fa88354c1973924e2bfc6ef1f23058861fcf0b37917460aa7b",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:35:36.917608+00:00"
+        }
+      ],
+      "reason": "Archive search finished; see inventory for recovery status",
+      "status": "COMPLETED"
+    },
+    "A02": {
+      "attempts": [
+        {
+          "artifact_count": 255,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "A02/attempt-1",
+          "finished_utc": "2026-11-28T14:42:47.532483+00:00",
+          "receipt_sha256": "6f940e8140847b78149b7659cc26ce8dd13c5a48f216207663886866a6a490d0",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:35:46.126059+00:00"
+        }
+      ],
+      "reason": "Both physical tool processes completed; check route, setup, hold and activity independently",
+      "status": "COMPLETED"
+    },
+    "A03": {
+      "attempts": [
+        {
+          "artifact_count": 1724,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "A03/attempt-1",
+          "finished_utc": "2026-11-28T14:50:39.390634+00:00",
+          "receipt_sha256": "91ddd4544a26120619d6691949f008cb2942a087d13a97a159652a59fcb3ab18",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:50:10.856424+00:00"
+        }
+      ],
+      "reason": "Official ISCAS reproduction verifies 1697 seal entries in the selective snapshot",
+      "status": "COMPLETED"
+    },
+    "B01": {
+      "attempts": [
+        {
+          "artifact_count": 161,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B01/attempt-1",
+          "finished_utc": "2026-11-28T14:49:27.725148+00:00",
+          "receipt_sha256": "8590bd144e4d59e7755e7e4d2e86144c075e05ce368165ab2fbae6ba95418203",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:43:08.382036+00:00"
+        },
+        {
+          "artifact_count": 129,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B01/attempt-2",
+          "finished_utc": "2026-11-28T14:52:32.026946+00:00",
+          "receipt_sha256": "a0c48c4170b7e64b04a907305ce6cbf7b13a427c76cbb24d39cb1ad593dd8e3d",
+          "returncode": 1,
+          "started_utc": "2026-11-28T14:52:18.416569+00:00"
+        }
+      ],
+      "reason": "Worker exited without a valid result",
+      "status": "FAILED"
+    },
+    "B01-COMB": {
+      "attempts": [
+        {
+          "artifact_count": 15,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B01-COMB/attempt-1",
+          "finished_utc": "2026-11-28T15:00:37.650152+00:00",
+          "receipt_sha256": "882958383ab9f3ef0b211508c179c7c2d02d30f484f1b59d59b17a0b0ba8b47e",
+          "returncode": 0,
+          "started_utc": "2026-11-28T15:00:30.483677+00:00"
+        }
+      ],
+      "reason": "Combined synthetic probes passed 1/2 timescale controls",
+      "status": "COMPLETED"
+    },
+    "B01-EXT": {
+      "attempts": [
+        {
+          "artifact_count": 114,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B01-EXT/attempt-1",
+          "finished_utc": "2026-11-28T14:55:01.977222+00:00",
+          "receipt_sha256": "f2873bbeba176ef38577e883e0e365d356548211973a18e8c2101fa0c117680f",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:54:49.107501+00:00"
+        }
+      ],
+      "reason": "Synthetic qualification finished; production eligibility is recorded separately",
+      "status": "COMPLETED"
+    },
+    "B02-ZERO": {
+      "attempts": [
+        {
+          "artifact_count": 54,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B02-ZERO/attempt-1",
+          "finished_utc": "2026-11-28T14:58:07.909149+00:00",
+          "receipt_sha256": "fa4578072ad9a2dedcb9b00a68f0af34515359da1ca133d219584574e31ce2cb",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:56:40.558301+00:00"
+        }
+      ],
+      "reason": "Matched A/B zero-delay preflight completed; use row-level coverage and X/Z eligibility",
+      "status": "COMPLETED"
+    },
+    "B03": {
+      "attempts": [
+        {
+          "artifact_count": 3,
+          "commit": "9b76dc9777ee79b33c50a326cfdbaf27c28848f0",
+          "directory": "B03/attempt-1",
+          "finished_utc": "2026-11-28T15:25:35.119459+00:00",
+          "receipt_sha256": "0cf659addfb063edf5fc0640b8265124c1f5c80589d5e81d1fbc3182efcfb422",
+          "returncode": 0,
+          "started_utc": "2026-11-28T15:25:34.791360+00:00"
+        }
+      ],
+      "reason": "Routed delay-coverage and dynamic timing-check prerequisites are unqualified",
+      "status": "BLOCKED"
+    },
+    "B05-ZERO": {
+      "attempts": [
+        {
+          "artifact_count": 452,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "B05-ZERO/attempt-1",
+          "finished_utc": "2026-11-28T15:17:36.138127+00:00",
+          "receipt_sha256": "fe8044b0c9efefcf5f3cd7482075771f6226e168c2c087bc1bd54146e32d26ad",
+          "returncode": 0,
+          "started_utc": "2026-11-28T15:02:25.279849+00:00"
+        }
+      ],
+      "reason": "Conditioned workloads admitted 26/26",
+      "status": "COMPLETED"
+    },
+    "C01-C07": {
+      "attempts": [
+        {
+          "artifact_count": 17,
+          "commit": "967015e1501bf237800f8851bd78ea12f36938af",
+          "directory": "C01-C07/attempt-1",
+          "finished_utc": "2026-11-28T14:50:44.271690+00:00",
+          "receipt_sha256": "027977a92d74a164a780453d965126c685c42bb0916f29c8462de3ace0acfaa1",
+          "returncode": 0,
+          "started_utc": "2026-11-28T14:50:40.617545+00:00"
+        }
+      ],
+      "reason": "Historical-estimator-conditioned scenario derivations",
+      "status": "COMPLETED"
+    },
+    "D05-D06": {
+      "attempts": [
+        {
+          "artifact_count": 3,
+          "commit": "9b76dc9777ee79b33c50a326cfdbaf27c28848f0",
+          "directory": "D05-D06/attempt-1",
+          "finished_utc": "2026-11-28T15:25:36.771366+00:00",
+          "receipt_sha256": "9a0d991f161f7990571bea0d2f8edf3580a918f69eceaf2b3cb73f1c90e556b6",
+          "returncode": 0,
+          "started_utc": "2026-11-28T15:25:36.416411+00:00"
+        }
+      ],
+      "reason": "The evaluated population lacks a qualified independent hardware optimization opportunity",
+      "status": "BLOCKED"
+    }
+  },
+  "started_utc": "2026-11-28T14:30:31.756440+00:00",
+  "starting_commit": "967015e1501bf237800f8851bd78ea12f36938af"
+}

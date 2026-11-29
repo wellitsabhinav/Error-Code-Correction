@@ -244,13 +244,30 @@ def carbon(out, _):
     return "COMPLETED", "Historical-estimator-conditioned scenario derivations"
 
 
+def delayed_power(out, _):
+    reason = "Routed delay-coverage and dynamic timing-check prerequisites are unqualified"
+    write_json(out / "admission.json", {
+        "method": "C", "energy_j_per_completed_pair": None, "annotation_coverage": None,
+        "eligible": False, "reason": reason, "protocol": "reports/B02_RESTRICTED_PROTOCOL.md",
+    })
+    return "BLOCKED", reason
+
+
+def optimization(out, _):
+    reason = "The evaluated population lacks a qualified independent hardware optimization opportunity"
+    write_json(out / "admission.json", {
+        "candidate_id": None, "held_out_result": None, "eligible": False, "reason": reason,
+    })
+    return "BLOCKED", reason
+
+
 def main():
     stage, directory, seconds = sys.argv[1:]
     out = Path(directory)
     jobs = {"audit": audit, "recover": recover, "simulator": simulator, "simulator_extended": simulator_extended,
             "simulator_combined": simulator_combined,
             "zero_delay": zero_delay, "workloads": workloads, "reconstruct": reconstruct,
-            "iscas": iscas, "carbon": carbon}
+            "iscas": iscas, "carbon": carbon, "delayed_power": delayed_power, "optimization": optimization}
     status, reason = jobs[stage](out, int(seconds))
     write_json(out / "result.json", {"status": status, "reason": reason})
 

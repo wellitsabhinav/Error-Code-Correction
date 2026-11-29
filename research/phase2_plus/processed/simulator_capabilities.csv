@@ -1,0 +1,10 @@
+experiment_id,evidence_class,architecture_id,service_contract,physical_identity,technology,placement_seed,workload_identity,source_model_identity,unit,eligibility,result_status,artifact_reference,capability,result,applied_constructs_from_output,compile_exit,execution_exit,expected_synthetic_arcs,high_duration_ps,pulse_segments_ps,sdf_timescale,status,transitions,unknown_ps,vcd_sha256
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,Upstream interconnect gold cases,4/4 pass,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,SKY130 two-cell IOPATH min/typ/max,PASS,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,SKY130 two-cell interconnect flags,PASS,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,Short-pulse negative control,PASS,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,Wrong hierarchy negative control,PASS,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,Dynamic setup/hold/width and notifier,FAIL,,,,,,,,,,,
+B01-EXT,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,qualification,ADMITTED,COMPLETED,B01-EXT/upstream-gold-controls.json,Conditional and negative timing constructs,UNAVAILABLE,,,,,,,,,,,
+B01-COMB,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,ps,ADMITTED,COMPLETED,B01-COMB/combined-results.json,Combined asymmetric delay and capture,,5,0,0,5,2300.0,"[1100, 19500, 1200]",ns,PASS,4,0.0,06fd54ab64c243291411c62eb24af25bb30750d99f12d22ef5eec76a07056b78
+B01-COMB,SYNTHETIC_QUALIFICATION_RESULT,,,,,,,Icarus-v13.0,ps,ADMITTED,COMPLETED,B01-COMB/combined-results.json,Combined asymmetric delay and capture,,,0,1,5,,,ps,FAIL,,,

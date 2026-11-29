@@ -1,0 +1,218 @@
+{
+  "act_eq_4_5_analytical_check_kg": {
+    "implemented": 0.46249999999999997,
+    "manual": 0.4625,
+    "source": "ACT Eq. 4/5 with explicit hypothetical operands"
+  },
+  "date_allocation_counts": {
+    "allocated": {
+      "candidate": 482,
+      "reference": 43,
+      "ties": 0
+    },
+    "fixed": {
+      "candidate": 525,
+      "reference": 0,
+      "ties": 0
+    },
+    "marginal": {
+      "candidate": 482,
+      "reference": 43,
+      "ties": 0
+    }
+  },
+  "date_constant_payback_operations_mid_grid": {
+    "allocated": {
+      "confidence_interval": null,
+      "max": 108198663894104.55,
+      "mean": 102236071749350.22,
+      "median": 100622309747523.1,
+      "min": 98255944460879.53,
+      "n": 5,
+      "sample_sd": 3855578216697.123
+    },
+    "marginal": {
+      "confidence_interval": null,
+      "max": 108163511373338.61,
+      "mean": 102202866646659.75,
+      "median": 100589669727168.23,
+      "min": 98223995769398.47,
+      "n": 5,
+      "sample_sd": 3854330519243.6396
+    }
+  },
+  "date_one_year_one_percent_mid_grid": {
+    "allocated": {
+      "confidence_interval": null,
+      "max": 0.0002427906451064678,
+      "mean": 0.00023408460831868787,
+      "median": 0.0002324372332863392,
+      "min": 0.00022678500982626688,
+      "n": 5,
+      "sample_sd": 6.122540152957104e-06
+    },
+    "fixed": {
+      "confidence_interval": null,
+      "max": -9.997108172452235e-05,
+      "mean": -0.00010464434041441166,
+      "median": -0.0001056395161301352,
+      "min": -0.00010730087356652555,
+      "n": 5,
+      "sample_sd": 2.924953838054463e-06
+    },
+    "marginal": {
+      "confidence_interval": null,
+      "max": 0.0002426792857025108,
+      "mean": 0.0002339745927254276,
+      "median": 0.00023232708997905865,
+      "min": 0.00022667637917928404,
+      "n": 5,
+      "sample_sd": 6.121484291213804e-06
+    }
+  },
+  "date_paired_energy_saving_j": {
+    "confidence_interval": null,
+    "max": 3.5006365183689704e-11,
+    "mean": 3.413968473129041e-11,
+    "median": 3.4464355755566446e-11,
+    "min": 3.261505781206325e-11,
+    "n": 5,
+    "sample_sd": 9.542513382883739e-13
+  },
+  "date_primary_scenario_cells": 1575,
+  "date_reference_utilization_break_even_years_mid_grid": {
+    "allocated": {
+      "confidence_interval": null,
+      "max": 3.4286087628369883,
+      "mean": 3.2396656193547737,
+      "median": 3.188528587329933,
+      "min": 3.113542996326702,
+      "n": 5,
+      "sample_sd": 0.12217590110455559
+    },
+    "marginal": {
+      "confidence_interval": null,
+      "max": 3.427494846672073,
+      "mean": 3.238613413144845,
+      "median": 3.1874942874986765,
+      "min": 3.112530603385507,
+      "n": 5,
+      "sample_sd": 0.12213636395808429
+    }
+  },
+  "materiality_counts": {
+    "DATE": {
+      "0.01": 514,
+      "0.02": 510,
+      "0.05": 506,
+      "0.1": 480
+    },
+    "ISCAS": {
+      "0.01": 14,
+      "0.02": 1,
+      "0.05": 0,
+      "0.1": 0
+    }
+  },
+  "sensitivity_statuses": {
+    "CROSSES_IN_LIFETIME": 67,
+    "REFERENCE_LOWER_OR_EQUAL": 203
+  },
+  "sensitivity_time_positions": 270,
+  "sky130_matched_inventory": null,
+  "sram_excluded_runs": [
+    {
+      "architecture_id": "SECDED",
+      "hold_ns": 0.0692921,
+      "hold_violations": 0,
+      "placement_seed": 11,
+      "qualified_operation_count": 3,
+      "setup_ns": 0.205922
+    },
+    {
+      "architecture_id": "HSIAO_SECDED",
+      "hold_ns": -0.0137477,
+      "hold_violations": 1,
+      "placement_seed": 11,
+      "qualified_operation_count": 3,
+      "setup_ns": 0.551544
+    }
+  ],
+  "sram_historical_energy_records": 40,
+  "sram_paired_operation_delta_j": {
+    "IDLE": {
+      "confidence_interval": null,
+      "max": 6.811675530180652e-14,
+      "mean": 1.9108014043973377e-14,
+      "median": 1.848902490975623e-14,
+      "min": -2.866274894542547e-14,
+      "n": 4,
+      "sample_sd": 3.9516559360183255e-14
+    },
+    "READ_CLEAN": {
+      "confidence_interval": null,
+      "max": 1.1150422506036489e-13,
+      "mean": -8.118190976096079e-14,
+      "median": -1.115845830079311e-13,
+      "min": -2.1306269808834587e-13,
+      "n": 4,
+      "sample_sd": 1.3817748763005735e-13
+    },
+    "READ_DOUBLE_BIT_ERROR_DETECT": {
+      "confidence_interval": null,
+      "max": 3.554453387499739e-13,
+      "mean": 1.4050703953101525e-13,
+      "median": 8.838442772595291e-14,
+      "min": 2.9813963922181277e-14,
+      "n": 4,
+      "sample_sd": 1.5165026649572494e-13
+    },
+    "READ_SINGLE_BIT_ERROR_CORRECT": {
+      "confidence_interval": null,
+      "max": 4.769698507565456e-13,
+      "mean": 2.5653634884471136e-13,
+      "median": 2.0044067696156016e-13,
+      "min": 1.4829419069917954e-13,
+      "n": 4,
+      "sample_sd": 1.5333795670824792e-13
+    },
+    "WRITE_CLEAN": {
+      "confidence_interval": null,
+      "max": 1.3945248702729374e-13,
+      "mean": 1.206819181343623e-13,
+      "median": 1.3515624823431216e-13,
+      "min": 7.29626890415311e-14,
+      "n": 4,
+      "sample_sd": 3.1926301754459444e-14
+    }
+  },
+  "sram_primary_scenario_cells": 420,
+  "sram_whole_memory_lifecycle_preference": null,
+  "sram_workload_preferences": {
+    "balanced": {
+      "candidate": 27,
+      "reference": 57,
+      "ties": 0
+    },
+    "correction_stress": {
+      "candidate": 9,
+      "reference": 75,
+      "ties": 0
+    },
+    "read_dominated": {
+      "candidate": 48,
+      "reference": 36,
+      "ties": 0
+    },
+    "read_only": {
+      "candidate": 48,
+      "reference": 36,
+      "ties": 0
+    },
+    "write_dominated": {
+      "candidate": 9,
+      "reference": 75,
+      "ties": 0
+    }
+  }
+}

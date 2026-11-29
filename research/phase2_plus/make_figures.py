@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 from evidence import Frozen, historical_date
@@ -32,7 +33,10 @@ def clean(ax, grid="y"):
 
 def save(fig, target, name):
     fig.savefig(target / (name + ".pdf"), metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(target / (name + ".svg"), metadata={"Date": None})
+    svg = target / (name + ".svg")
+    fig.savefig(svg, metadata={"Date": None})
+    svg.write_bytes(("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n")
+                    .encode("utf-8"))
     plt.close(fig)
 
 
@@ -52,10 +56,13 @@ def estimator(derived, target):
     clean(a)
     historical = historical_date(Frozen())
     for i, (arch, color) in enumerate(zip(LABEL, (BLUE, ORANGE))):
-        b.scatter([pair[i].service.area_um2 / 1e3 for pair in historical],
-                  [pair[i].energy_j["CONCURRENT_NO_ERROR"] * 1e12 for pair in historical],
+        history_area = [pair[i].service.area_um2 / 1e3 for pair in historical]
+        history_energy = [pair[i].energy_j["CONCURRENT_NO_ERROR"] * 1e12 for pair in historical]
+        b.scatter(history_area, history_energy,
                   edgecolors=color, facecolors="none", s=44, linewidths=1.2,
                   label="Historical, 5 seeds" if i == 0 else None)
+        b.annotate(LABEL[arch], (np.mean(history_area), max(history_energy)), xytext=(0, 7),
+                   textcoords="offset points", ha="center" if i == 0 else "right", color=color, fontsize=8)
         row = next(r for r in results if r["method"] == "B" and r["architecture_id"] == arch)
         b.scatter(float(physical[arch]["stdcell_area_um2"]) / 1e3, float(row["energy_pj"]),
                   color=color, s=50, marker="s", label="New routes, seed 17" if i == 0 else None)
@@ -127,10 +134,10 @@ def sram_regions(derived, target):
 def conditioned(derived, target):
     rows = table(derived, "reconstructed_workload_energy")
     payload = [("identical", "Repeated"), ("spatial", "Spatial"), ("counter", "Counter"),
-               ("low_hd", "Low HD"), ("medium_hd", "Medium HD"), ("uniform", "Uniform"),
-               ("high_hd", "High HD"), ("alternating", "Alternating")]
+               ("low_hd", "Low Hamming distance"), ("medium_hd", "Medium Hamming distance"), ("uniform", "Uniform"),
+               ("high_hd", "High Hamming distance"), ("alternating", "Alternating")]
     errors = [("uniform", "Clean"), ("single_data", "Data-bit correction"), ("single_check", "Check-bit correction"),
-              ("double", "Double detection"), ("adjacent_multi", "Adjacent W3"), ("mixed", "Mixed")]
+              ("double", "Double detection"), ("adjacent_multi", "Adjacent three-bit"), ("mixed", "Mixed")]
     fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.6), sharex=True, layout="constrained")
     for ax, conditions, title in zip(axes, (payload, errors), ("Clean payload patterns", "Injected errors and mixed trace")):
         for arch, color, marker in zip(LABEL, (BLUE, ORANGE), ("o", "s")):
@@ -143,7 +150,8 @@ def conditioned(derived, target):
                xlabel="Energy (pJ / completed codec pair)")
         ax.invert_yaxis()
         clean(ax, "x")
-    axes[1].legend(frameon=False, fontsize=8, loc="lower right")
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=8, loc="outside lower center", ncol=2)
     save(fig, target, "04_reconstructed_workloads")
 
 
@@ -156,18 +164,19 @@ def circuit(derived, target):
     nodes = [first, second]
     for x, definition in zip((2.7, 6.8), nodes):
         label = definition["cell"].split("__")[-1]
-        ax.text(x, 1.42, f"{label}\n{definition['instance']}", ha="center", va="center",
-                fontsize=10, bbox={"boxstyle": "round,pad=0.55", "facecolor": "#e8f3fa", "edgecolor": BLUE})
-    ax.annotate("", (5.8, 1.42), (3.7, 1.42), arrowprops={"arrowstyle": "->", "color": GRAY})
+        ax.add_patch(FancyBboxPatch((x - 0.65, 1.10), 1.3, 0.64, boxstyle="round,pad=0.02",
+                                   facecolor="#e8f3fa", edgecolor=BLUE))
+        ax.text(x, 1.42, f"{label}\n{definition['instance']}", ha="center", va="center", fontsize=10)
+    ax.annotate("", (6.13, 1.42), (3.37, 1.42), arrowprops={"arrowstyle": "->", "color": GRAY, "shrinkA": 0, "shrinkB": 0})
     ax.text(4.75, 1.63, cell["matching_net"], ha="center", color=GRAY)
     second_input = next(pin for port, pin in second["pins"].items() if port in {"A", "B"} and pin != cell["matching_net"])
     for pos, end, text in [
-        ((0.3, 2.5), (2.1, 1.75), first["pins"]["A"]),
-        ((0.3, 0.45), (2.1, 1.10), first["pins"]["B"]),
-        ((5.0, 2.50), (6.35, 1.76), second_input),
+        ((0.3, 2.5), (2.03, 1.61), first["pins"]["A"]),
+        ((0.3, 0.45), (2.03, 1.22), first["pins"]["B"]),
+        ((5.0, 2.50), (6.53, 1.76), second_input),
     ]:
         ax.annotate(text, end, pos, arrowprops={"arrowstyle": "->", "color": GRAY}, fontsize=9, color=GRAY)
-    ax.annotate("", (9.18, 1.42), (7.8, 1.42), arrowprops={"arrowstyle": "->", "color": GRAY})
+    ax.annotate("", (9.18, 1.42), (7.47, 1.42), arrowprops={"arrowstyle": "->", "color": GRAY, "shrinkA": 0})
     ax.text(8.5, 1.63, second["pins"]["X"], ha="center", fontsize=9, color=GRAY)
     ax.set_title("Two connected XOR cells in the reconstructed combinational codec", fontsize=11)
     save(fig, target, "05_routed_xor_cells")

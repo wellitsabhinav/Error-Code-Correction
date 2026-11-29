@@ -31,8 +31,10 @@ JOBS = {
     "A02": ("physical", "reconstruct", ("A01",)),
     "B02-ZERO": ("simulator", "zero_delay", ("A02",)),
     "B05-ZERO": ("simulator", "workloads", ("B02-ZERO",)),
+    "B03": ("simulator", "delayed_power", ("A02", "B02-ZERO")),
     "A03": ("carbon", "iscas", ("A00",)),
     "C01-C07": ("carbon", "carbon", ("A00",)),
+    "D05-D06": ("optimization", "optimization", ("C01-C07", "B05-ZERO")),
 }
 
 
@@ -225,7 +227,7 @@ def main():
     action.add_argument("--status", action="store_true")
     action.add_argument("--audit", action="store_true")
     action.add_argument("--resume", action="store_true")
-    action.add_argument("--track", choices=("physical", "simulator", "carbon"))
+    action.add_argument("--track", choices=("physical", "simulator", "carbon", "optimization"))
     action.add_argument("--gate", choices=JOBS)
     parser.add_argument("--root", default=DEFAULT_ROOT, type=Path)
     parser.add_argument("--retry", action="store_true", help="Retry an unsuccessful gate once after correcting its blocker")
