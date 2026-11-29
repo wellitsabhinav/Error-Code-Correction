@@ -1,0 +1,62 @@
+{
+  "engineering": "GO_CONDITIONAL",
+  "engineering_scope": "Matched deployment assumptions and ECC-logic energy; no calibrated whole-SRAM conclusion",
+  "matrix_rows_by_family": {
+    "date": 10,
+    "iscas_sram22": 38,
+    "phase2_plus": 2,
+    "phase3_exclusive": 39,
+    "phase3_retiming": 22,
+    "phase3_sram22": 7
+  },
+  "methodology": "GO",
+  "parent_commit": "83838cf92d8fcae040615686475214852079c3df",
+  "permanent_characterization_methodology": true,
+  "physical_jobs_started": 0,
+  "prior_decisions": {
+    "codeword_isolation": [
+      "NO_GO",
+      "research/phase4_n1/RESULTS.md"
+    ],
+    "joint_optimization": [
+      "NO_GO",
+      "campaigns/phase3_joint_optimization_r1/results/research_decision.json"
+    ],
+    "memory_state_reuse": [
+      "NO_GO",
+      "campaigns/memory_state_reuse_r1/manifest.json"
+    ],
+    "phase3_retiming": [
+      "GO_REGISTERED_RAW_ECHO_INTERFACE_ONLY",
+      "campaigns/phase3_joint_optimization_r1/results/research_decision.json"
+    ]
+  },
+  "publication": "NO_GO",
+  "publication_reason": "Application of established lifecycle, budget and robust feasibility methods",
+  "statistics": {
+    "date_utilization_choice_changes": 0,
+    "iscas_sram22_reversals": 15,
+    "iscas_sram22_utilization_choice_changes": 15,
+    "matched_cohort_models": 138,
+    "matched_cohorts": 46,
+    "nominal_differs_from_act_style": 0,
+    "nominal_differs_from_minimum_area": 54,
+    "nominal_differs_from_minimum_energy": 0,
+    "nominal_only_entry_gaps": 138,
+    "numeric_budget_roster_checks": 1644,
+    "numeric_crossover_checks": 48,
+    "numeric_limit_checks": 140088,
+    "operand_dominance_models": 82,
+    "phase2_plus_utilization_choice_changes": 0,
+    "phase3_exclusive_reversals": 33,
+    "phase3_exclusive_utilization_choice_changes": 9,
+    "phase3_retiming_utilization_choice_changes": 0,
+    "phase3_sram22_utilization_choice_changes": 0,
+    "robust_changes_minimum_lifecycle_selection": 0,
+    "single_architecture_cohorts": 6,
+    "utilization_choice_changes": 24,
+    "utilization_reversals": 48
+  },
+  "study_id": "GREENS-PPAS-CARBON-FEASIBILITY-R1",
+  "unavailable_carbon_rows": 7
+}
