@@ -144,12 +144,15 @@ def declared(kind, name, width):
 
 def emit(candidate):
     code = candidate.code
+    retimed = candidate.architecture == "output_retimed"
     lines = linear_module("p3_parity", candidate.encoder, "data")
     lines += linear_module("p3_syndrome", candidate.syndrome, "word")
     lines += location_module(candidate)
     inputs, outputs = ports(candidate)
+    combinational_outputs = {"dec_data_o", "dec_detected_o", "dec_corrected_o", "dec_uncorrectable_o"} if retimed else set()
     declarations = [declared("input", name, width) for name, width in inputs.items()]
-    declarations += [declared("output reg", name, width) for name, width in outputs.items()]
+    declarations += [declared("output wire" if name in combinational_outputs else "output reg", name, width)
+                     for name, width in outputs.items()]
     lines.append("module p3_codec(\n  " + ",\n  ".join(declarations) + "\n);")
 
     capture = {"enc_q": (code.k, "enc_data_i"), "rx_q": (code.n, "dec_codeword_i"),
@@ -178,6 +181,11 @@ def emit(candidate):
                         "decoded_2": (code.k, "decoded"), "flags_2": (3, "flags")})
         logic += correction_blocks(code, "rx_1", "syndrome_1")
         result = ("encoded_2", "decoded_2", "flags_2")
+    elif retimed:
+        capture["syndrome_out"] = (code.r, "syndrome")
+        logic += correction_blocks(code, "dec_codeword_echo_o", "syndrome_out")
+        logic += ["  assign dec_data_o = decoded;",
+                  "  assign {dec_detected_o, dec_corrected_o, dec_uncorrectable_o} = flags;"]
     else:
         logic += correction_blocks(code, rx, "syndrome")
     enc_valid = valid + " & write_q" if candidate.exclusive else valid
@@ -187,6 +195,8 @@ def emit(candidate):
                     "enc_codeword_o": result[0], "dec_data_o": result[1], "dec_codeword_echo_o": "rx_q",
                     "dec_detected_o": result[2] + "[2]", "dec_corrected_o": result[2] + "[1]",
                     "dec_uncorrectable_o": result[2] + "[0]"})
+    for name in combinational_outputs:
+        del updates[name]
     lines.extend(f"  {declared('reg', name, width)};" for name, (width, _) in capture.items())
     lines.extend(logic)
     lines.extend(("  always @(posedge clk_i) begin", "    if (!rst_ni) begin"))
@@ -194,4 +204,5 @@ def emit(candidate):
     lines.append("    end else begin")
     lines.extend(f"      {name} <= {value};" for name, value in updates.items())
     lines.extend(("    end", "  end", "endmodule", ""))
-    return "\n".join(lines), sum(width for width, _ in capture.values()) + sum(outputs.values())
+    clocked_outputs = sum(width for name, width in outputs.items() if name not in combinational_outputs)
+    return "\n".join(lines), sum(width for width, _ in capture.values()) + clocked_outputs

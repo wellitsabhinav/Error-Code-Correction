@@ -279,9 +279,9 @@ def baseline(root, all_workloads=False):
 
 
 def generated(root, detail=False, group=None, watch=False):
-    from campaign import architecture_controls, prepare
+    from campaign import architecture_controls, output_retiming, prepare
     space = prepare(root)
-    controls = {candidate.identity: candidate for candidate in architecture_controls().values()}
+    controls = {candidate.identity: candidate for candidate in (*architecture_controls().values(), output_retiming())}
     all_candidates = space.candidates | controls
     target = set()
     if watch:
@@ -321,7 +321,7 @@ def main():
     parser.add_argument("--raw", type=Path, default=DEFAULT_RAW)
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--group", choices=("optimization", "architecture-control", "held-out",
-                                           "supplemental-promotion"))
+                                           "supplemental-promotion", "output-retiming", "retiming-held-out"))
     parser.add_argument("--watch", action="store_true", help="Follow the frozen initial finalist plan")
     parser.add_argument("cohort", choices=("baseline", "generated"))
     opts = parser.parse_args()

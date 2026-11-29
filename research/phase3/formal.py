@@ -127,6 +127,12 @@ def qualify(candidate, root):
     code = candidate.code
     rtl_text, _ = emit(candidate)
     rtl_sha = hashlib.sha256(rtl_text.encode("ascii")).hexdigest()
+    for previous in sorted((root / "formal" / candidate.identity).glob(f"{rtl_sha[:12]}-*/record.json"),
+                           key=lambda path: path.stat().st_mtime_ns):
+        row = read_json(previous)
+        if row["status"] == "PASS" and row["rtl_sha256"] == rtl_sha:
+            verify_receipt(previous.parent, row)
+            return row
     proof_sources = (Path(__file__), Path(__file__).with_name("rtl.py"), Path(__file__).with_name("matrix.py"))
     verifier_id = hashlib.sha256("".join(digest(p) for p in proof_sources).encode()).hexdigest()[:12]
     directory = root / "formal" / candidate.identity / f"{rtl_sha[:12]}-{verifier_id}"

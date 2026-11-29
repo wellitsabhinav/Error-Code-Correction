@@ -7,6 +7,7 @@ import re
 
 from campaign import candidate_job, checkpoint, prepare
 from common import CONTRACT, DEFAULT_RAW, PHYSICAL, digest, read_json, state, worker_lock
+from formal import verify_receipt
 from matrix import minimum
 from physical import PARENT_TOPS, parent_source, results_directory, run_job
 from power import characterize
@@ -122,6 +123,15 @@ def hold_out(root, *, power=False):
         for ident in (plan["selected"], plan["comparator"]):
             candidate = space.candidates[ident]
             if not power:
+                archived = root / "eda" / f"route-{ident}-seed{seed}-10ns/record.json"
+                if archived.is_file():
+                    evidence = read_json(archived)
+                    qualification = evidence["spec"]["qualification"]
+                    if (qualification["candidate_id"] != ident or evidence["spec"]["switches"]
+                            or evidence["spec"]["seed"] != seed or evidence["spec"]["clock_period_ns"] != 10.0):
+                        raise ValueError("The archived hold-out run conflicts with the declared identity")
+                    verify_receipt(archived.parent, evidence)
+                    continue
                 candidate_job(root, candidate, "route", seed=seed, group="held-out")
                 continue
             job = f"route-{ident}-seed{seed}-10ns"

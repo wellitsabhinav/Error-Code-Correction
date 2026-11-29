@@ -87,7 +87,8 @@ def prove_elaborated(candidate, path):
             syndromes = [sum(symbol(code.k + i, 0) for i, col in enumerate(columns) if col >> s & 1)
                          for s in range(code.r)]
             expect(names["syndrome"]["bits"], launch_horizon, syndromes, "external_syndrome")
-            expect(names["fix_decoded.raw"]["bits"], 2 if candidate.architecture == "syndrome_cuts" else launch_horizon,
+            decoder_raw_horizon = 2 if candidate.architecture in ("syndrome_cuts", "output_retimed") else launch_horizon
+            expect(names["fix_decoded.raw"]["bits"], decoder_raw_horizon,
                    [symbol(code.k + i, 0) for i in code.data_positions], "correction_payload_wire_order")
             expect(ports["dec_codeword_echo_o"]["bits"], 2, [symbol(code.k + i, 0) for i in range(code.n)],
                    "received_word_echo")
@@ -133,7 +134,8 @@ def main():
     state(root)
     with worker_lock(root, "layout-audit"):
         pool = prepare(root).candidates
-        pool.update({cand.identity: cand for cand in architecture_controls().values()})
+        from campaign import output_retiming
+        pool.update({cand.identity: cand for cand in (*architecture_controls().values(), output_retiming())})
         seen = set()
         for source in sorted((root / "formal").glob("*/*/record.json")):
             proof = read_json(source)

@@ -55,6 +55,7 @@ def test_systematic_and_same_code_basis(k, r):
     ("shared", "activity", "factored", "identity"),
     ("input_cuts", "direct", "compare", "identity"),
     ("syndrome_cuts", "cse", "compare", "identity"),
+    ("output_retimed", "direct", "factored", "identity"),
 ])
 def test_emitted_rtl_is_deterministic_and_formally_qualified(tmp_path, architecture, mode, locator, basis):
     if shutil.which("yosys") is None:

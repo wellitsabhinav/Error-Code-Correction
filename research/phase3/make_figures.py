@@ -96,8 +96,9 @@ def physical_screening(results, out, preview):
             ax.scatter(x, y, color=GREEN if prime else SLATE, marker="D" if prime else "o",
                        edgecolor="white", linewidth=0.65, s=55, zorder=3)
             if index == 2 and (ident == "secded_comb" or "J1" in names[ident]):
-                ax.annotate(names[ident], (x, y), xytext=(-6, 7), textcoords="offset points",
-                            ha="right", fontsize=8, color=INK)
+                hamming = ident == "secded_comb"
+                ax.annotate(names[ident], (x, y), xytext=(6 if hamming else -6, 7), textcoords="offset points",
+                            ha="left" if hamming else "right", fontsize=8, color=INK)
         if index == 2:
             ax.set_xlim(min(all_x) - (max(all_x) - min(all_x)) * 0.12,
                         max(all_x) + (max(all_x) - min(all_x)) * 0.05)
@@ -139,24 +140,27 @@ def strategy(results, out, preview):
 
 
 def robustness(results, out, preview):
-    rows = [row for row in read(results, "held_out_validation") if row.get("energy_improvement_pct")]
-    if not rows:
-        return
-    cases = ("uniform", "read_dominated", "write_dominated", "bursty")
-    seeds = sorted({int(row["seed"]) for row in rows})
-    fig, ax = plt.subplots(figsize=(7.9, 4), layout="constrained")
-    fig.suptitle("Energy effect on held-out layouts and workloads", fontsize=13, fontweight="bold", x=0.06, ha="left")
-    for seed, c in zip(seeds, (BLUE, GREEN, PLUM)):
-        values = {r["workload"]: float(r["energy_improvement_pct"]) for r in rows if int(r["seed"]) == seed}
-        ax.plot([i for i, case in enumerate(cases) if case in values], [values[case] for case in cases if case in values],
-                marker="D", lw=1.4, label=f"Physical seed {seed}", color=c)
-    ax.axhline(0, color=INK, linewidth=0.9)
-    ax.axhline(5, color=SLATE, linewidth=0.9, linestyle="--", label="5% threshold")
-    ax.set_xticks(range(len(cases)), ["Uniform", "Read-dominated", "Write-dominated", "Bursty"])
-    ax.yaxis.set_major_formatter(PercentFormatter(xmax=100))
-    axis(ax, "Trace class", "Method B energy reduction")
-    ax.legend(frameon=False, loc="best", fontsize=8)
-    save(fig, out, "held_out_effects", preview)
+    rows = read(results, "held_out_validation")
+    for study, name in (("initial optimization", "held_out_effects"), ("same-code output retiming", "retiming_effects")):
+        eligible = [row for row in rows if row.get("energy_improvement_pct") and row.get("study") == study]
+        if not eligible:
+            continue
+        cases = ("uniform", "read_dominated", "write_dominated", "bursty")
+        seeds = sorted({int(row["seed"]) for row in eligible})
+        fig, ax = plt.subplots(figsize=(7.9, 4), layout="constrained")
+        heading = "Held-out energy from " + study
+        fig.suptitle(heading, fontsize=13, fontweight="bold", x=0.06, ha="left")
+        for seed, c in zip(seeds, (BLUE, GREEN, PLUM)):
+            values = {r["workload"]: float(r["energy_improvement_pct"]) for r in eligible if int(r["seed"]) == seed}
+            ax.plot([i for i, case in enumerate(cases) if case in values], [values[case] for case in cases if case in values],
+                    marker="D", lw=1.4, label=f"Physical seed {seed}", color=c)
+        ax.axhline(0, color=INK, linewidth=0.9)
+        ax.axhline(5, color=SLATE, linewidth=0.9, linestyle="--", label="5% threshold")
+        ax.set_xticks(range(len(cases)), ["Uniform control", "Unseen random", "Unseen correlated", "Unseen low-HD"])
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=100))
+        axis(ax, "Concurrent trace class", "Method B energy reduction")
+        ax.legend(frameon=False, loc="best", fontsize=8)
+        save(fig, out, name, preview)
 
 
 def ablation(results, out, preview):
@@ -207,9 +211,12 @@ def architecture(results, out, preview):
     graph = next((row for row in read(results, "graph_features") if row["candidate_id"] == chosen), None)
     if chosen not in plot or "secded_comb" not in plot or graph is None:
         return
-    fig, ax = plt.subplots(figsize=(10, 3.5), layout="constrained")
+    retime = next((row for row in read(results, "baseline_comparison")
+                   if row.get("baseline") == "same-code output retiming" and row.get("candidate_energy_pj")), None)
+    offset = 1.45 if retime else 0
+    fig, ax = plt.subplots(figsize=(10, 3.5 + offset), layout="constrained")
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 4)
+    ax.set_ylim(0, 4 + offset)
     ax.axis("off")
     fig.suptitle("Matched concurrent ECC implementations", fontsize=14, fontweight="bold", x=0.04, ha="left")
 
@@ -228,15 +235,29 @@ def architecture(results, out, preview):
         for (x, width, _), (next_x, _, _) in zip(stations, stations[1:]):
             ax.annotate("", (next_x - 0.05, y), (x + width + 0.05, y),
                         arrowprops={"arrowstyle": "->", "color": SLATE, "lw": 1.0})
+        ax.annotate("", (7.04, y + 0.16), (4.29, y + 0.16),
+                    arrowprops={"arrowstyle": "->", "color": SLATE, "lw": 0.9, "connectionstyle": "arc3,rad=-0.31"})
         ax.text(8.7, y, f"{float(row['energy_pj']):.2f} pJ/pair\n{float(row['area_um2']):,.0f} µm²",
                 ha="left", va="center", fontsize=9)
 
-    pipeline(2.85, "Reused Extended Hamming", "Position-based XOR\nparity and syndrome",
+    pipeline(2.85 + offset, "Reused Extended Hamming", "Position-based XOR\nparity and syndrome",
              "Position decoder\nand data correction", plot["secded_comb"], BLUE)
     form = {"direct": "Balanced XOR trees", "cse": "Shared XOR terms", "activity": "Activity-ranked XOR DAG"}
     locator = "Factored syndrome\nlocator" if graph["locator"] == "factored" else "Syndrome equality\nlocator"
-    pipeline(1.40, "Phase III joint-search finalist", form[graph["graph"]] + "\nparity and syndrome",
+    pipeline(1.40 + offset, "Phase III joint-search finalist", form[graph["graph"]] + "\nparity and syndrome",
              locator, plot[chosen], GREEN)
+    if retime:
+        y = 1.40
+        ax.text(0.1, y + 0.48, "Phase III retimed Hsiao", fontsize=10.5, fontweight="bold", color=PLUM)
+        stations = ((0.1, 1.42, "Capture stage"), (1.92, 2.35, "Balanced parity\nand syndrome"),
+                    (4.70, 1.94, "Register syndrome\nand received word"), (7.05, 1.4, "Locate\nand correct"))
+        for x, width, name in stations:
+            rectangle(x, y, width, name, PLUM)
+        for (x, width, _), (next_x, _, _) in zip(stations, stations[1:]):
+            ax.annotate("", (next_x - 0.05, y), (x + width + 0.05, y),
+                        arrowprops={"arrowstyle": "->", "color": SLATE, "lw": 1})
+        ax.text(8.7, y, f"{float(retime['candidate_energy_pj']):.2f} pJ/pair\n"
+                f"{float(retime['candidate_area_um2']):,.0f} µm²", ha="left", va="center", fontsize=9)
     ax.text(0.1, 0.32, "Independent encoder and decoder inputs  ·  II = 1  ·  latency = 1  ·  seed 17, 100 MHz",
             color=SLATE, fontsize=8.8)
     save(fig, out, "codec_architectures", preview)

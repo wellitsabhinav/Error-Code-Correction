@@ -138,6 +138,25 @@ def collect_eda(root, receipts):
         row = finish_receipt(root, path, raw)
         peak.append(raw["sampled_storage_peak"])
         n = raw["spec"]
+        counterpart = path.parent / f"logs/sky130hd/{n['top']}/seed{n['seed']}"
+        final_report = counterpart / "6_report.json"
+        if final_report.is_file():
+            final = read_json(final_report)
+            for field, metric in {
+                "slew_violations": "timing__drv__max_slew",
+                "capacitance_violations": "timing__drv__max_cap",
+                "macro_count": "design__instance__count__macros",
+                "macro_area_um2": "design__instance__area__macros",
+            }.items():
+                row[field] = final.get(f"finish__{metric}")
+        for stage, relative, prefix in (("placed", "3_3_place_gp.json", "globalplace"),
+                                        ("cts", "4_1_cts.json", "cts")):
+            report = counterpart / relative
+            if report.is_file():
+                metrics = read_json(report)
+                row[f"{stage}_setup_estimate_ns"] = metrics.get(f"{prefix}__timing__setup__ws")
+                row[f"{stage}_hold_estimate_ns"] = metrics.get(f"{prefix}__timing__hold__ws")
+                row[f"{stage}_area_estimate_um2"] = metrics.get(f"{prefix}__design__instance__area__stdcell")
         if raw["mapped_cell_count"] is not None:
             vc = path.parent / f"results/sky130hd/{n['top']}/seed{n['seed']}/1_2_yosys.v"
             sequential = sum(v for name, v in raw["mapped_cell_types"].items()
@@ -243,24 +262,31 @@ def admitted_energy(activities, identity, case="uniform"):
     return None
 
 
-def compact_pair(routes, activity, reference, candidate, case="uniform", evidence=None):
+def compact_pair(routes, activity, reference, candidate, case="uniform", *, allow_legacy_latency=False):
     left = routes.get(reference, {})
     right = routes.get(candidate, {})
     ea = admitted_energy(activity, reference, case)
     eb = admitted_energy(activity, candidate, case)
-    comparable = (left.get("eligibility") == right.get("eligibility") == "ADMITTED"
+    same_latency = (left.get("latency_cycles") == right.get("latency_cycles") or allow_legacy_latency)
+    comparable = (left.get("eligibility") == right.get("eligibility") == "ADMITTED" and same_latency
                   and left["operation_boundary"] == right["operation_boundary"]
                   and left["clock_period_ns"] == right["clock_period_ns"] and left["seed"] == right["seed"])
+    left_trace = activity.get(reference, {}).get(case, {}).get("workload", {}).get("logical_workload_sha256")
+    right_trace = activity.get(candidate, {}).get(case, {}).get("workload", {}).get("logical_workload_sha256")
+    matching_trace = left_trace is not None and left_trace == right_trace
     return {
         "comparison_reference": reference, "comparison_candidate": candidate, "workload": case,
         "seed": right.get("seed"), "clock_period_ns": right.get("clock_period_ns"),
         "reference_latency_cycles": left.get("latency_cycles"), "candidate_latency_cycles": right.get("latency_cycles"),
         "reference_energy_pj": ea, "candidate_energy_pj": eb,
         "reference_area_um2": left.get("area_um2"), "candidate_area_um2": right.get("area_um2"),
-        "energy_improvement_pct": (100 * (ea - eb) / ea if comparable and ea and eb is not None else None),
+        "energy_improvement_pct": (100 * (ea - eb) / ea if comparable and matching_trace and ea and eb is not None
+                                   else None),
         "area_improvement_pct": (100 * (left["area_um2"] - right["area_um2"]) / left["area_um2"]
                                  if comparable else None),
-        "evidence_class": evidence or "MATCHED_ROUTED_COMPARISON",
+        "matched_logical_workload": matching_trace,
+        "latency_condition": "legacy latency comparison" if allow_legacy_latency else "equal latency required",
+        "evidence_class": "MATCHED_ROUTED_COMPARISON",
         "eligibility": "ADMITTED" if comparable else "GATES_UNMET_OR_MISSING",
         "artifact_reference": [left.get("artifact_reference"), right.get("artifact_reference")],
         "artifact_sha256": [left.get("artifact_sha256"), right.get("artifact_sha256")],
@@ -274,13 +300,19 @@ def snapshot(root):
     registry = dict(space["candidates"])
     controls_path = root / "design/architecture-controls.json"
     controls = read_json(controls_path) if controls_path.is_file() else {}
+    retiming_path = root / "design/retiming-plan.json"
+    retiming_control = root / "design/retiming-control.json"
+    retiming = read_json(retiming_path) if retiming_path.is_file() else {}
+    if retiming_control.is_file():
+        controls["output_retiming"] = read_json(retiming_control)
     for label, row in controls.items():
         ident = row["candidate_id"]
         graph[ident] = {k: v for k, v in row.items() if k not in ("formal",)}
         registry[ident] = {"candidate_id": ident, "code_id": row["code_id"], "architecture": row["architecture"],
                            "rtl_sha256": row["rtl_sha256"], "matrix_sha256": row["matrix_sha256"], "control": label}
     formal = []
-    for path in sorted((root / "formal").glob("*/*/record.json")):
+    for path in sorted([*(root / "formal").glob("*/*/record.json"),
+                       *(root / "formal-layout").glob("*/record.json")]):
         row = read_json(path)
         verify_receipt(path.parent, row)
         formal.append({**row, **source_info(root, path, row["evidence_class"], row["status"])})
@@ -316,13 +348,27 @@ def snapshot(root):
     plan = read_json(plan_path) if plan_path.is_file() else {"route_choices": {}, "synthesis_orders": {}}
     rplan = plan["route_choices"]
     all_jobs = {key: (f"route-{ident}-seed17-10ns" if ident else None) for key, ident in rplan.items()}
+    supplemental_path = root / "design/supplemental-route-plan.json"
+    supplemental = read_json(supplemental_path) if supplemental_path.is_file() else {}
+    for method, ident in supplemental.get("choices", {}).items():
+        identity = f"route-{ident}-seed17-10ns"
+        if identity in routes:
+            history.append({
+                "strategy": method, "phase": "routed", **{f: routes[identity][f] for f in INDEX},
+                "candidate_id": ident, "physical_identity": identity,
+                "logical_mapped_evaluations": supplemental["per_method_mapped_evaluations"],
+                "logical_routed_evaluations": supplemental["per_method_route_evaluations"],
+            })
     for key, identity in all_jobs.items():
         if identity in routes:
             history.append({"strategy": key, "phase": "routed", **{f: routes[identity][f] for f in INDEX},
                             "candidate_id": routes[identity]["candidate_id"], "physical_identity": identity,
                             "seed": 17, "clock_period_ns": 10.0})
     artifacts["optimization_history"] = history
-    for path in (controls_path, progress, plan_path):
+    for path in (controls_path, progress, plan_path, supplemental_path, retiming_path, retiming_control,
+                 root / "design/supplemental-shortlist.json", root / "validation/legacy-secded-smoke.log",
+                 root / "design/physical-diagnostic-plan.json", root / "continuation/physical.json",
+                 root / "preflight.log"):
         if path.is_file():
             receipts.append(path)
 
@@ -331,17 +377,27 @@ def snapshot(root):
     controls_match.update({"B0": parent, "legacy-flat": "legacy-a_hsiao_flat",
                            "legacy-hierarchical": "legacy-a_hsiao_hierarchical",
                            "reused-pipeline": "phase2plus-secded_pipe-seed17-10ns"})
-    comparison = [compact_pair(routes, activities, parent, target) | {"baseline": label}
+    comparison = [compact_pair(routes, activities, parent, target, allow_legacy_latency=label == "reused-pipeline") |
+                  {"baseline": label}
                   for label, target in controls_match.items()]
     for seed, period in [(17, 10.0), *((r["seed"], r["clock_period_ns"]) for r in CONTRACT["physical"]["replication"])]:
         common = (("phase2plus-secded_comb-seed17-10ns", "phase2plus-secded_pipe-seed17-10ns") if period == 10 and seed == 17
                   else tuple(f"replication-secded_{kind}-seed{seed}-{period:g}ns" for kind in ("comb", "pipe")))
-        comparison.append(compact_pair(routes, activities, *common) |
+        comparison.append(compact_pair(routes, activities, *common, allow_legacy_latency=True) |
                           {"baseline": "G01 standalone ranking", "seed": seed, "clock_period_ns": period})
     for ident in sorted(routes):
         if ident.startswith("diagnostic-") and ident.endswith("-secded_comb"):
             alternate = ident.replace("-secded_comb", "-secded_pipe")
-            comparison.append(compact_pair(routes, activities, ident, alternate) | {"baseline": "single-factor ranking"})
+            comparison.append(compact_pair(routes, activities, ident, alternate, allow_legacy_latency=True) |
+                              {"baseline": "single-factor ranking"})
+    for label, selector in (("B6 code-first", "S1"), ("B7 random", "random"), ("B10 joint", "J1")):
+        comparison.append(compact_pair(routes, activities, parent, all_jobs.get(selector)) | {"baseline": label})
+    for name, ident in supplemental.get("choices", {}).items():
+        comparison.append(compact_pair(routes, activities, parent, f"route-{ident}-seed17-10ns") | {"baseline": name})
+    if retiming:
+        comparison.append(compact_pair(routes, activities, f"route-{retiming['reference']}-seed17-10ns",
+                                       f"route-{retiming['alternative']}-seed17-10ns") |
+                          {"baseline": "same-code output retiming"})
     artifacts["baseline_comparison"] = comparison
 
     population = {}
@@ -349,7 +405,8 @@ def snapshot(root):
         energy_value = admitted_energy(activities, name)
         if (route["eligibility"] == "ADMITTED" and route["seed"] == 17 and route["clock_period_ns"] == 10.0
                 and route["latency_cycles"] == 1 and route["operation_boundary"] == "CONCURRENT_CODEC"
-                and route["group"] in {"optimization", "Phase II+ reused", "historical-hsiao-controls"}
+                and route["group"] in {"optimization", "Phase II+ reused", "historical-hsiao-controls",
+                                       "output-retiming", "supplemental-promotion"}
                 and energy_value is not None):
             population[name] = (route["area_um2"], energy_value, -route["setup_wns_ns"])
     frontier = set(nondominated(population))
@@ -383,6 +440,21 @@ def snapshot(root):
     artifacts["joint_vs_sequential"] = strategy_rows
     carbon = simulate(routes, activities)
     artifacts["lifecycle_carbon"] = carbon
+    nominal = [row for row in carbon if row["physical_identity"] in population and row["profile"] == "nominal"
+               and row["workload"] == "uniform" and row["model"] == "allocated"]
+    if len(nominal) >= 2:
+        act = min(nominal, key=lambda row: (row["act_area_proxy_lifecycle_kg_co2e"], row["physical_identity"]))
+        artifacts["baseline_comparison"].append(compact_pair(routes, activities, parent, act["physical_identity"]) |
+                                                {"baseline": "B9 ACT-style nominal selection"})
+    density_controls = []
+    for method in CONTRACT["search"]["strategies"]:
+        key = rplan.get(method)
+        trial = next((job for job, row in routes.items() if row["group"] == "equal-budget-floorplan"
+                     and row["candidate_id"] == key), None)
+        if trial:
+            density_controls.append(compact_pair(routes, activities, all_jobs[method], trial) |
+                                    {"baseline": "equal-budget utilization treatment", "strategy": method})
+    artifacts["baseline_comparison"].extend(density_controls)
     held = root / "design/held-out-plan.json"
     holdout = read_json(held) if held.is_file() else {}
     if held.is_file():
@@ -397,7 +469,18 @@ def snapshot(root):
                 if seed == 17 and case == "uniform":
                     continue
                 held_rows.append(compact_pair(routes, activities, left, right, case) | {
-                    "seed": seed, "left_placement_sha256": routes.get(left, {}).get("global_placement_semantic_sha256"),
+                    "study": "initial optimization", "seed": seed,
+                    "left_placement_sha256": routes.get(left, {}).get("global_placement_semantic_sha256"),
+                    "right_placement_sha256": routes.get(right, {}).get("global_placement_semantic_sha256"),
+                })
+    if retiming:
+        lhs, rhs = retiming["reference"], retiming["alternative"]
+        for seed in retiming["held_out_seeds"]:
+            left, right = (f"route-{i}-seed{seed}-10ns" for i in (lhs, rhs))
+            for case in ("uniform", *retiming["held_out_workloads"]):
+                held_rows.append(compact_pair(routes, activities, left, right, case) | {
+                    "study": "same-code output retiming", "seed": seed,
+                    "left_placement_sha256": routes.get(left, {}).get("global_placement_semantic_sha256"),
                     "right_placement_sha256": routes.get(right, {}).get("global_placement_semantic_sha256"),
                 })
     if "width32" in controls:
@@ -413,14 +496,37 @@ def snapshot(root):
         ("matrix_row_balance", all_jobs.get("B1_B2"), all_jobs.get("B3"), "uniform"),
         ("workload_matrix_assignment", all_jobs.get("B3"), all_jobs.get("B4"), "uniform"),
         ("greedy_xor_sharing", all_jobs.get("B3"), all_jobs.get("B5"), "uniform"),
-        ("physical_feedback_strategy", all_jobs.get("S1"), all_jobs.get("J1"), "uniform"),
+        ("code_first_vs_joint_strategy", all_jobs.get("S1"), all_jobs.get("J1"), "uniform"),
         ("operand_isolation", ctrl_ids.get("D0_exclusive"), ctrl_ids.get("D1_isolated"), "mix_interleaved"),
         ("encoder_decoder_sharing", ctrl_ids.get("D1_isolated"), ctrl_ids.get("E_shared"), "mix_interleaved"),
         ("pipeline_cut", ctrl_ids.get("F_input_cuts"), ctrl_ids.get("F_syndrome_cuts"), "uniform"),
     ]
+    if retiming:
+        ablations.append(("output_register_retiming", f"route-{retiming['reference']}-seed17-10ns",
+                          f"route-{retiming['alternative']}-seed17-10ns", "uniform"))
     artifacts["ablation_results"] = [compact_pair(routes, activities, left, right, case) | {"ablation": name}
                                     for name, left, right, case in ablations]
+    if rplan.get("J1"):
+        matched_without_adaptive = rplan["J1"] in plan["synthesis_orders"]["J1"][:3]
+        artifacts["ablation_results"].append({
+            "ablation": "mapped_feedback_proposals", "candidate_id": rplan["J1"],
+            "promoted_candidate_in_first_three_pre_feedback": matched_without_adaptive,
+            "evidence_class": "FROZEN_SEARCH_PATH", "eligibility": "TRACE_OBSERVATION",
+            "artifact_reference": plan_path.relative_to(root).as_posix(), "artifact_sha256": digest(plan_path),
+        })
+    if len(supplemental.get("choices", {})) == 2:
+        lhs, rhs = ("route-" + candidate + "-seed17-10ns" for candidate in supplemental["choices"].values())
+        artifacts["ablation_results"].append(compact_pair(routes, activities, lhs, rhs) |
+                                            {"ablation": "nominal_carbon_promotion_objective"})
     info = decision(routes, activities, all_jobs, strategy_rows, population, carbon, held_rows, holdout, peak)
+    info["new_physical_jobs"] = sum(row["evidence_class"] == "ROUTED_TOOL_RESULT" for row in routes.values())
+    info["new_physical_admitted"] = sum(row["evidence_class"] == "ROUTED_TOOL_RESULT"
+                                        and row["eligibility"] == "ADMITTED" for row in routes.values())
+    info["initial_optimization_mapped_unique"] = plan.get("mapped_unique")
+    info["initial_optimization_routed_unique"] = len(set(all_jobs.values()) & routes.keys())
+    continuation = root / "continuation/physical.json"
+    if continuation.is_file():
+        info["stages"] = read_json(continuation)
     return artifacts, info, sorted(set(receipts))
 
 
@@ -465,23 +571,31 @@ def decision(routes, activity, jobs, strategies, population, carbon, hold_rows, 
             "scoped_carbon_improvement_pct": 100 * (lowest_energy["lifecycle_kg_co2e"] -
                 lowest_carbon["lifecycle_kg_co2e"]) / lowest_energy["lifecycle_kg_co2e"],
         })
-    seed_results = [row for row in hold_rows if row.get("workload") == "uniform" and row["seed"] in (13, 23)]
+    optim_validation = [row for row in hold_rows if row.get("study") == "initial optimization"]
+    seed_results = [row for row in optim_validation if row.get("workload") == "uniform" and row["seed"] in (13, 23)]
     seed_pass = (len(seed_results) == 2 and all(row["energy_improvement_pct"] is not None and
                  row["energy_improvement_pct"] >= limits["energy"] for row in seed_results) and all(
                      len({row.get(field) for row in seed_results} - {None}) == 2 for field in
                      ("left_placement_sha256", "right_placement_sha256")))
-    independent_workloads = [row for row in hold_rows if row.get("workload") in CONTRACT["workloads"]["held_out"]]
+    independent_workloads = [row for row in optim_validation if row.get("workload") in CONTRACT["workloads"]["held_out"]]
     workload_pass = (len(independent_workloads) == 9 and all(row["energy_improvement_pct"] is not None and
                      row["energy_improvement_pct"] >= limits["energy"] for row in independent_workloads))
     go1 = any(value >= limits[name] for name, value in effects.items())
     go2 = result is not None and result >= limits["energy"]
     go3 = any(r["scoped_carbon_improvement_pct"] >= limits["lifecycle"] and r["options"] >= 2 for r in carbon_choices)
+    retimed = [row for row in hold_rows if row.get("study") == "same-code output retiming"]
+    retimed_pass = (len(retimed) == 8 and all(row["energy_improvement_pct"] is not None
+                       and row["energy_improvement_pct"] >= limits["energy"]
+                       and row["area_improvement_pct"] >= limits["area"] for row in retimed)
+                    and all(len({row.get(field) for row in retimed} - {None}) == 2 for field in
+                            ("left_placement_sha256", "right_placement_sha256")))
     return {
         "evidence_class": "CAMPAIGN_RESEARCH_DECISION", "campaign_id": CONTRACT["campaign_id"],
         "GO-1_hardware": "PASS" if go1 else "NOT_ESTABLISHED" if not effects else "NO_MATERIAL_IMPROVEMENT",
         "GO-2_joint_strategy": "PASS" if go2 else "NOT_ESTABLISHED" if result is None else "NO_MATERIAL_IMPROVEMENT",
         "GO-3_lifecycle_selection": "CONDITIONAL_PASS" if go3 else "NO_MATERIAL_CHANGE" if carbon_choices else "UNAVAILABLE",
-        "GO-4_independent": "PASS" if seed_pass and workload_pass else "NOT_ESTABLISHED" if not plan else "NOT_ALL_PASS",
+        "GO-4_independent": ("PASS_RETIMING" if retimed_pass else "PASS_INITIAL_OPTIMIZATION" if seed_pass and workload_pass
+                             else "NOT_ESTABLISHED" if not plan else "NOT_ALL_PASS"),
         "publication_decision": ("CONDITIONAL" if go1 or go2 else "NO_GO_FOR_NOVELTY"
                                  if effects and result is not None else "EVIDENCE_PENDING"),
         "threshold_percent": limits, "best_new_vs_strongest_control_percent": effects,
@@ -490,6 +604,7 @@ def decision(routes, activity, jobs, strategies, population, carbon, hold_rows, 
         "best_sequential_or_random": top_seq["strategy"] if top_seq else None,
         "carbon_choices": carbon_choices, "holdout_pair": {key: plan.get(key) for key in ("selected", "comparator")},
         "held_out_placement_material_energy_pass": seed_pass, "held_out_workloads_material_energy_pass": workload_pass,
+        "retimed_heldout_energy_and_area_pass": retimed_pass,
         "peak_sampled_retained_storage": max(peak, key=lambda row: row["retained_bytes"], default=None),
         "artifacts": [name + ".csv" for name in TABLES],
     }

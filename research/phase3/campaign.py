@@ -81,13 +81,24 @@ def source_files(root, candidate, proof):
 def candidate_job(root, candidate, mode, *, seed=None, period=None, group="optimization", switches=()):
     seed = PHYSICAL["development_seed"] if seed is None else seed
     period = PHYSICAL["clock_period_ns"] if period is None else period
-    proof = qualify(candidate, root)
+    tag = ("-" + hashlib.sha256(repr(switches).encode()).hexdigest()[:8]) if switches else ""
+    job = f"{mode}-{candidate.identity}-seed{seed}-{period:g}ns{tag}"
+    prior = root / "eda" / job / "record.json"
+    if prior.is_file():
+        receipt = read_json(prior)["spec"]["qualification"]
+        proof_path = root / receipt["formal_artifact_reference"]
+        if digest(proof_path) != receipt["formal_receipt_sha256"]:
+            raise ValueError("Physical receipt refers to a changed qualification")
+        proof = read_json(proof_path)
+        from formal import verify_receipt
+        verify_receipt(proof_path.parent, proof)
+    else:
+        proof = qualify(candidate, root)
     if proof["status"] != "PASS":
         return {"eligibility": "REJECTED_FORMAL", "candidate_id": candidate.identity,
                 "formal_artifact_reference": proof["artifact_reference"]}
     source = source_files(root, candidate, proof)
-    tag = ("-" + hashlib.sha256(repr(switches).encode()).hexdigest()[:8]) if switches else ""
-    return run_job(root, f"{mode}-{candidate.identity}-seed{seed}-{period:g}ns{tag}",
+    return run_job(root, job,
                    config="/rev2-repo/config.mk", source=source, seed=seed, period=period, top=TOP,
                    mode=mode, group=group, switches=switches, qualification={
                        "status": proof["status"], "rtl_sha256": proof["rtl_sha256"],
@@ -163,6 +174,11 @@ def architecture_controls():
     }
 
 
+def output_retiming():
+    batches = development_batches()
+    return construct(balanced(64), "direct", "compare", batches, architecture="output_retimed")
+
+
 def investigate(root, routes=False, subset=None):
     controls = architecture_controls()
     values = {}
@@ -193,6 +209,8 @@ def main():
             parser.error("emit requires --candidate and --output")
         designs = enumerate_space().candidates
         designs.update({candidate.identity: candidate for candidate in architecture_controls().values()})
+        candidate = output_retiming()
+        designs[candidate.identity] = candidate
         if opts.candidate not in designs:
             parser.error("candidate ID is outside the declared design space")
         opts.output.write_bytes(emit(designs[opts.candidate])[0].encode("ascii"))

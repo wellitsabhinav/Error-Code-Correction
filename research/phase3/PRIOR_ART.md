@@ -34,3 +34,9 @@ joint matrix/graph/locator screening plus mapped feedback produces a
 better admitted implementation under equal evaluation budgets. Claims
 about a broader optimization advantage require positive baseline and
 held-out comparisons.
+
+Register retiming with fixed logical latency and minimum state is
+established. The Phase III output-retiming experiment preserves the
+existing raw-codeword echo and reuses its registered bits for external
+correction. Its contribution is the matched physical evidence for that
+ECC interface. [Leiserson and Saxe](https://dspace.mit.edu/entities/publication/f3476d6e-5651-41e5-a2fd-61d9695562e7)

@@ -1,0 +1,147 @@
+{
+  "GO-1_hardware": "NO_MATERIAL_IMPROVEMENT",
+  "GO-2_joint_strategy": "NO_MATERIAL_IMPROVEMENT",
+  "GO-3_lifecycle_selection": "NO_MATERIAL_CHANGE",
+  "GO-4_independent": "NOT_ESTABLISHED",
+  "artifacts": [
+    "candidate_registry.csv",
+    "matrix_properties.csv",
+    "formal_qualification.csv",
+    "graph_features.csv",
+    "synthesis_results.csv",
+    "physical_results.csv",
+    "energy_results.csv",
+    "idle_power_results.csv",
+    "workload_results.csv",
+    "optimization_history.csv",
+    "baseline_comparison.csv",
+    "joint_vs_sequential.csv",
+    "ablation_results.csv",
+    "held_out_validation.csv",
+    "lifecycle_carbon.csv",
+    "pareto_frontier.csv"
+  ],
+  "best_new_vs_strongest_control_percent": {
+    "area": -0.8569281489382422,
+    "energy": -0.9966901461813954
+  },
+  "best_optimized_physical_identity": {
+    "area": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+    "energy": "route-p3-11197ce8538e1aa59e17-seed17-10ns"
+  },
+  "best_sequential_or_random": "S2",
+  "campaign_id": "GREENS-PHASE3-JOINT-OPTIMIZATION-R1",
+  "carbon_choices": [
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "allocated",
+      "options": 7,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "fixed",
+      "options": 7,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "marginal",
+      "options": 7,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "allocated",
+      "options": 7,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "fixed",
+      "options": 7,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "marginal",
+      "options": 7,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "allocated",
+      "options": 7,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "fixed",
+      "options": 7,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "carbon_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "energy_choice": "route-p3-11197ce8538e1aa59e17-seed17-10ns",
+      "model": "marginal",
+      "options": 7,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    }
+  ],
+  "evidence_class": "CAMPAIGN_RESEARCH_DECISION",
+  "held_out_placement_material_energy_pass": false,
+  "held_out_workloads_material_energy_pass": false,
+  "holdout_pair": {
+    "comparator": null,
+    "selected": null
+  },
+  "initial_optimization_mapped_unique": 19,
+  "initial_optimization_routed_unique": 7,
+  "joint_vs_best_equal_budget_direct_energy_pct": -0.3078702369488136,
+  "new_physical_admitted": 15,
+  "new_physical_jobs": 15,
+  "peak_sampled_retained_storage": {
+    "checkout_drive_free_bytes": 27751895040,
+    "raw_drive_free_bytes": 80653615104,
+    "retained_bytes": 1985717994,
+    "utc": "2026-11-29T04:30:35.156191+00:00"
+  },
+  "publication_decision": "NO_GO_FOR_NOVELTY",
+  "retimed_heldout_energy_and_area_pass": false,
+  "strongest_control_physical_identity": {
+    "area": "phase2plus-secded_comb-seed17-10ns",
+    "energy": "route-p3-0c233250693651e0c54d-seed17-10ns"
+  },
+  "threshold_percent": {
+    "area": 5,
+    "energy": 5,
+    "lifecycle": 5,
+    "mixed_residual": 5
+  }
+}

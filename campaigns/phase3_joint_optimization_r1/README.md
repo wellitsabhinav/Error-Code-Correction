@@ -21,6 +21,17 @@ Run from the repository root.
     python research/phase3/power.py baseline --detail
     python research/phase3/power.py generated --detail
 
+The follow-up commands share the same physical and activity locks. Start
+each in its own shell after launching the initial design and measurement
+commands. The follow-up state stores completed and failed stage outcomes
+with the original deadline.
+
+    python research/phase3/continue_campaign.py physical
+    python research/phase3/continue_campaign.py activity
+    python research/phase3/publish.py
+    python research/phase3/make_figures.py
+    python research/phase3/validate_package.py --verify-raw
+
 The physical runner verifies the frozen reconstruction source and final
 artifacts. The route gate requires detailed-route completion, zero remaining
 tool markers and separate setup and hold passes. Method B replays the
