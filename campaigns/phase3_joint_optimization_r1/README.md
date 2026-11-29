@@ -47,3 +47,7 @@ The campaign holds the code fixed during operation.
 
 [Prior art](../../research/phase3/PRIOR_ART.md) records the algorithm and
 physical comparison controls.
+
+[Research report](../../research/phase3/PHASE_III_RESEARCH_REPORT.md) ·
+[Results](results/README.md) ·
+[Retimed SECDED reference RTL](rtl/p3-2332bd7829a6d326f096.v)

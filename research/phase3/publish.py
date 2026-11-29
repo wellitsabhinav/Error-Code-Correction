@@ -189,12 +189,14 @@ def collect_activity(root, routes, receipts, peak):
         route = routes.get(name)
         observed = raw.get("scoreboard") or {}
         observations[name][case] = raw
-        common = source_info(root, path, "ZERO_DELAY_ROUTED_ESTIMATE", raw["status"]) | {
+        classification = "SRAM22_LOGIC_ONLY_ZERO_DELAY" if config.get("macro_capacity_words") else "ZERO_DELAY_ROUTED_ESTIMATE"
+        common = source_info(root, path, classification, raw["status"]) | {
             "physical_identity": name, "candidate_id": route["candidate_id"] if route else None,
             "workload": case, "latency_cycles": config["latency_cycles"], "code_id": config["code_id"],
             "clock_period_ns": config["clock_period_ns"], "seed": route["seed"] if route else None,
             "payload_bits": route["payload_bits"] if route else None,
             "codeword_bits": route["codeword_bits"] if route else None,
+            "useful_capacity_words": config.get("macro_capacity_words"),
             "window_ps": raw["workload"]["window_ps"], "primary_activity_match": raw["primary_activity_match"],
             "unknown_bit_time_ps": raw["unknown_bit_time_ps"], "workload_sha256": raw["workload"]["logical_workload_sha256"],
             "route_sha256": config["physical_artifact_sha256"], "completed_pairs": observed.get("completed_pairs"),
@@ -206,7 +208,9 @@ def collect_activity(root, routes, receipts, peak):
             item = raw["results"].get(method, {"method": method, "eligibility": raw["status"]})
             energy.append(common | item)
             if item.get("idle_w") is not None:
-                idle.append(common | item | {"unit": "W of clocked codec at quiescent input"})
+                unit = ("W of SRAM22 ECC logic groups at quiescent input" if config.get("macro_capacity_words")
+                        else "W of clocked codec at quiescent input")
+                idle.append(common | item | {"unit": unit})
         workloads.append(common | raw["workload"] | {"exclusive": config["exclusive"],
                          "method_b_energy_pj": raw["results"].get("B", {}).get("energy_pj")})
     return observations, energy, idle, workloads
@@ -215,6 +219,21 @@ def collect_activity(root, routes, receipts, peak):
 def transition_residuals(workloads, observations):
     for row in workloads:
         name, case = row["physical_identity"], row["workload"]
+        if row["useful_capacity_words"] and case in ("uniform", *CONTRACT["workloads"]["held_out"]):
+            cases = observations[name]
+            reading = admitted_energy(observations, name, "read_clean")
+            writing = admitted_energy(observations, name, "write_clean")
+            idle = cases.get(IDLE, {}).get("results", {}).get("B", {}).get("idle_w")
+            output = row["method_b_energy_pj"]
+            if None not in (reading, writing, idle, output):
+                counts = row["operations"]
+                simple = (counts.get("read_clean", 0) * reading + counts.get("write_clean", 0) * writing
+                          + counts.get(IDLE, 0) * idle * row["period_ps"])
+                actual = output * (row["completed_reads"] + row["completed_writes"])
+                if actual:
+                    row.update({"mixture_estimated_total_pj": simple, "observed_total_pj": actual,
+                                "mixture_error_pct": 100 * (simple - actual) / actual})
+            continue
         if not row["exclusive"] or case not in (*MIX_CASES, *CONTRACT["workloads"]["held_out"]):
             continue
         cases = observations[name]
@@ -236,7 +255,7 @@ def transition_residuals(workloads, observations):
                                                         if len(set(transition.split(":"))) > 1)})
     by_route = defaultdict(dict)
     for row in workloads:
-        if "mixture_error_pct" in row:
+        if "unlike_operation_transitions" in row:
             by_route[row["physical_identity"]][row["workload"]] = row
     for cases in by_route.values():
         if not set(MIX_CASES) <= cases.keys():
@@ -316,7 +335,8 @@ def snapshot(root):
                            "rtl_sha256": row["rtl_sha256"], "matrix_sha256": row["matrix_sha256"], "control": label}
     formal = []
     for path in sorted([*(root / "formal").glob("*/*/record.json"),
-                       *(root / "formal-layout").glob("*/record.json")]):
+                       *(root / "formal-layout").glob("*/record.json"),
+                       *root.glob("formal-retiming/record.json")]):
         row = read_json(path)
         verify_receipt(path.parent, row)
         formal.append({**row, **source_info(root, path, row["evidence_class"], row["status"])})
@@ -345,6 +365,10 @@ def snapshot(root):
     for row in routes.values():
         row["payload_bits"], row["codeword_bits"] = (32, 39) if row["candidate_id"] == width32 else (64, 72)
     activities, energy, idle, workloads = collect_activity(root, routes, receipts, peak)
+    final_storage = root / "validation/final-storage.json"
+    if final_storage.is_file():
+        receipts.append(final_storage)
+        peak.append(read_json(final_storage))
     transition_residuals(workloads, activities)
     sdf = root / "sdf/record.json"
     if sdf.is_file():
@@ -402,7 +426,12 @@ def snapshot(root):
         if ident.startswith("diagnostic-") and ident.endswith("-secded_comb"):
             alternate = ident.replace("-secded_comb", "-secded_pipe")
             comparison.append(compact_pair(routes, activities, ident, alternate, allow_legacy_latency=True) |
-                              {"baseline": "single-factor ranking"})
+                              {"baseline": "single-factor ranking", "profile": ident.removeprefix("diagnostic-").removesuffix("-secded_comb")})
+    if "sram22-same-code-write-isolated-v2-seed17" in routes:
+        for case in ("read_clean", "write_clean", "uniform"):
+            comparison.append(compact_pair(routes, activities, "sram22-frozen-wrapper-seed17",
+                                           "sram22-same-code-write-isolated-v2-seed17", case) |
+                              {"baseline": "same-code SRAM22 integration"})
     for label, selector in (("B6 code-first", "S1"), ("B7 random", "random"), ("B10 joint", "J1")):
         comparison.append(compact_pair(routes, activities, parent, all_jobs.get(selector)) | {"baseline": label})
     for name, ident in supplemental.get("choices", {}).items():
@@ -535,6 +564,12 @@ def snapshot(root):
     info["new_physical_jobs"] = sum(row["evidence_class"] == "ROUTED_TOOL_RESULT" for row in routes.values())
     info["new_physical_admitted"] = sum(row["evidence_class"] == "ROUTED_TOOL_RESULT"
                                         and row["eligibility"] == "ADMITTED" for row in routes.values())
+    info["new_physical_runtime_seconds"] = sum(row.get("runtime_seconds", 0) for row in routes.values())
+    info["standalone_synthesis_jobs"] = sum(row.get("physical_mode") == "synth" for row in synth)
+    info["standalone_synthesis_runtime_seconds"] = sum(row.get("runtime_seconds", 0) for row in synth
+                                                       if row.get("physical_mode") == "synth")
+    info["admitted_zero_delay_workloads"] = sum(row.get("method") == "B" and row["eligibility"] == "ADMITTED"
+                                                for row in energy)
     info["initial_optimization_mapped_unique"] = plan.get("mapped_unique")
     info["initial_optimization_routed_unique"] = len(set(all_jobs.values()) & routes.keys())
     continuation = root / "continuation/physical.json"
@@ -581,6 +616,10 @@ def decision(routes, activity, jobs, strategies, population, carbon, hold_rows, 
             "profile": profile, "model": model, "options": len(options),
             "energy_choice": lowest_energy["physical_identity"], "carbon_choice": lowest_carbon["physical_identity"],
             "act_choice": lowest_act["physical_identity"],
+            "exact_oracle_regret_energy_policy_kg_co2e": (
+                lowest_energy["lifecycle_kg_co2e"] - lowest_carbon["lifecycle_kg_co2e"]),
+            "exact_oracle_regret_act_policy_kg_co2e": (
+                lowest_act["lifecycle_kg_co2e"] - lowest_carbon["lifecycle_kg_co2e"]),
             "scoped_carbon_improvement_pct": 100 * (lowest_energy["lifecycle_kg_co2e"] -
                 lowest_carbon["lifecycle_kg_co2e"]) / lowest_energy["lifecycle_kg_co2e"],
         })

@@ -53,28 +53,15 @@ def axis(ax, x, y):
 def physical_screening(results, out, preview):
     frontier = read(results, "pareto_frontier")
     graph = {x["candidate_id"]: x for x in read(results, "graph_features")}
-    labels = {}
-    for observation in read(results, "optimization_history"):
-        if observation["phase"] == "routed":
-            labels.setdefault(observation["candidate_id"], []).append(observation["strategy"])
-    names = {}
-    retime_ids = {row["candidate_id"] for row in read(results, "candidate_registry")
-                  if row.get("control") == "output_retiming"}
-    for row in frontier:
-        ident = row["candidate_id"]
-        name = labels.get(ident)
-        if name:
-            names[ident] = "/".join(name)
-        elif ident == "secded_comb":
-            names[ident] = "Extended Hamming"
-        elif "hierarchical" in ident:
-            names[ident] = "Existing hierarchical Hsiao"
-        elif ident in retime_ids:
-            names[ident] = "Retimed Hsiao"
-        else:
-            names[ident] = "Existing flat Hsiao"
     if not frontier or not any(row["candidate_id"] in graph for row in frontier):
         return
+    labels = {"secded_comb": ("Extended Hamming", (-6, 9), "right")}
+    for row in read(results, "joint_vs_sequential"):
+        if row["strategy"] == "J1":
+            labels[row["candidate_id"]] = ("Joint finalist", (0, -32), "center")
+    for row in read(results, "candidate_registry"):
+        if row.get("control") == "output_retiming":
+            labels[row["candidate_id"]] = ("Retimed Hsiao", (6, 7), "left")
     fig, panels = plt.subplots(1, 3, figsize=(12.1, 3.85), layout="constrained")
     fig.suptitle("100 MHz concurrent SECDED on SKY130HD", fontsize=14, fontweight="bold", x=0.05, ha="left")
     coefficients = {
@@ -83,6 +70,8 @@ def physical_screening(results, out, preview):
         2: ("area_um2", "Routed cell area (µm²)", "energy_pj", "Method B energy (pJ/pair)"),
     }
     matrix = {row["code_id"]: row for row in read(results, "matrix_properties")}
+    weights = {int(matrix[graph[row["candidate_id"]]["code_id"]]["matrix_weight"])
+               for row in frontier if row["candidate_id"] in graph}
     all_x = [float(row["area_um2"]) for row in frontier]
     all_y = [float(row["energy_pj"]) for row in frontier]
     for index, ax in enumerate(panels):
@@ -102,10 +91,13 @@ def physical_screening(results, out, preview):
             prime = row["pareto_efficient"] == "True"
             ax.scatter(x, y, color=GREEN if prime else SLATE, marker="D" if prime else "o",
                        edgecolor="white", linewidth=0.65, s=55, zorder=3)
-            if index == 2 and (ident == "secded_comb" or ident in retime_ids or "J1" in names[ident]):
-                label_right = ident == "secded_comb" or ident in retime_ids
-                ax.annotate(names[ident], (x, y), xytext=(6 if label_right else -6, 7), textcoords="offset points",
-                            ha="left" if label_right else "right", fontsize=8, color=INK)
+            if index == 2 and ident in labels:
+                name, offset, alignment = labels[ident]
+                connector = {"arrowstyle": "-", "color": SLATE, "lw": 0.6} if alignment == "center" else None
+                ax.annotate(name, (x, y), xytext=offset, textcoords="offset points", ha=alignment, fontsize=8,
+                            arrowprops=connector)
+        if index == 0 and len(weights) == 1:
+            ax.set_xticks(sorted(weights))
         if index == 2:
             ax.set_xlim(min(all_x) - (max(all_x) - min(all_x)) * 0.12,
                         max(all_x) + (max(all_x) - min(all_x)) * 0.05)
@@ -182,7 +174,7 @@ def ablation(results, out, preview):
         area = float(row["area_improvement_pct"])
         bars.append(ax.scatter(energy, number - 0.12, color=GREEN, marker="o", zorder=3, s=40))
         bars.append(ax.scatter(area, number + 0.12, color=BLUE, marker="D", zorder=3, s=37))
-    labels = [r["ablation"].replace("_", " ").capitalize() for r in rows]
+    labels = [r["ablation"].replace("_", " ").capitalize().replace("xor", "XOR") for r in rows]
     ax.set_yticks(range(len(rows)), labels)
     ax.invert_yaxis()
     ax.axvline(0, color=INK, lw=0.9)
@@ -193,22 +185,25 @@ def ablation(results, out, preview):
 
 
 def lifecycle(results, out, preview):
+    cohort = {r["physical_identity"] for r in read(results, "pareto_frontier")}
     eligible = [r for r in read(results, "lifecycle_carbon") if r["profile"] == "nominal" and
-                r["workload"] == "uniform" and r["seed"] == "17" and r["model"] == "allocated" and
-                r["operation_boundary"] == "CONCURRENT_CODEC"]
+                r["workload"] == "uniform" and r["model"] == "allocated" and r["physical_identity"] in cohort]
     if len(eligible) < 2:
         return
     fig, ax = plt.subplots(figsize=(6.9, 4.1), layout="constrained")
-    fig.suptitle("Conditional carbon under nominal allocation", fontsize=13, fontweight="bold", x=0.06, ha="left")
+    fig.suptitle("Nominal lifecycle scenario for 64-bit ECC at 100 MHz", fontsize=13, fontweight="bold", x=0.06, ha="left")
+    retime = {row["candidate_id"] for row in read(results, "candidate_registry") if row.get("control") == "output_retiming"}
     for row in eligible:
-        x = float(row["allocated_embodied_kg_co2e"]) * 1e6
-        y = float(row["operational_kg_co2e"]) * 1e6
+        x = float(row["allocated_embodied_kg_co2e"]) * 1e3
+        y = float(row["operational_kg_co2e"]) * 1e3
         ax.scatter(x, y, color=BLUE if row["candidate_id"] == "secded_comb" else GREEN, s=48,
                    alpha=0.85, edgecolor="white", linewidth=0.65)
         if row["candidate_id"] == "secded_comb":
-            ax.annotate("Extended Hamming", (x, y), xytext=(-8, 5), textcoords="offset points",
+            ax.annotate("Extended Hamming", (x, y), xytext=(-8, 4), textcoords="offset points",
                         ha="right", fontsize=8)
-    axis(ax, "Allocated manufacturing (mg CO₂e)", "Operational (mg CO₂e)")
+        if row["candidate_id"] in retime:
+            ax.annotate("Retimed Hsiao", (x, y), xytext=(7, 5), textcoords="offset points", fontsize=8)
+    axis(ax, "Allocated manufacturing (g CO₂e)", "Operational (g CO₂e)")
     save(fig, out, "conditional_carbon", preview)
 
 
@@ -282,7 +277,7 @@ def operation_power(results, out, preview):
         return
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.1, 3.8), layout="constrained",
                                      gridspec_kw={"width_ratios": [2.5, 1]})
-    fig.suptitle("Exclusive codec power by operation", fontsize=14, fontweight="bold", x=0.055, ha="left")
+    fig.suptitle("Exclusive codec operation energy and idle power", fontsize=14, fontweight="bold", x=0.055, ha="left")
     cases = ("read_clean", "write_clean", "read_correct_data", "read_correct_check", "read_detect_double")
     offsets = (-0.23, 0, 0.23)
     colors = (SLATE, BLUE, GREEN)
@@ -292,9 +287,11 @@ def operation_power(results, out, preview):
         left.bar(positions, values, width=0.22, color=color, label=label, zorder=3)
         if "idle" in records[raw]:
             right.bar([label], [float(records[raw]["idle"]["idle_w"]) * 1e6], width=0.60, color=color, zorder=3)
-    left.set_xticks(range(len(cases)), ["Read", "Write", "Data fix", "Check fix", "Double detect"])
-    left.legend(frameon=False, fontsize=8)
-    axis(left, "Isolated stimulus class", "Method B energy (pJ/operation)")
+    left.set_xticks(range(len(cases)), ["Clean read", "Clean write", "Data-bit\ncorrection", "Check-bit\ncorrection",
+                                      "Double-bit\ndetection"])
+    left.margins(y=0.18)
+    left.legend(loc="upper center", ncol=3, frameon=False, fontsize=8)
+    axis(left, "", "Method B energy (pJ/operation)")
     axis(right, "Clocked idle", "Method B power (µW)")
     save(fig, out, "operation_and_idle", preview)
 

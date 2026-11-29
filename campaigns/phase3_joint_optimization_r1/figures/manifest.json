@@ -1,11 +1,13 @@
 {
   "figures_sha256": {
     "codec_architectures.svg": "743eb861f8b0cc43fd71d8cc2809044d7bd771e98774e556a41f9918b47abe43",
-    "conditional_carbon.svg": "dd5c820998eac9136e3e4b4be34caab6419bc2b1b30ddb4faf4bb1fc2f480115",
+    "conditional_carbon.svg": "df47be3907a0dcc4fcf57a647d04ffe6dbf334fa6dc995d64f341c50cf986248",
+    "held_out_effects.svg": "21c7b48cd59dd8022100e0c999a46f634ed6ed339986cbd3c73f21415ba593d8",
+    "operation_and_idle.svg": "b488995b927363a829acea01cf349c9dfa88f5a3fc791de579e5d16951f50916",
     "optimization_budget.svg": "99e2cf2359df3e2041f4ccdbe0b642c1ee9ee1d5c101a9d936c5fe199751891c",
-    "paired_ablation.svg": "efa36bf487156238a872b5123c52de5d8b72932e8bb4283029a01b8fff0dda5f",
+    "paired_ablation.svg": "d138a0b201141ec97ada886b091f7caeba56cd7d21ed73a7bcadbb75ac879f35",
     "retiming_effects.svg": "9e6f5aabbb9a4dfbc7080dc317bb35a1361864942b961949c9c257498e5d2bb5",
-    "routed_screening_and_pareto.svg": "f9264d323ae68e7a2349bf592083cdd1b27fd5d04a621b106cba1faf54d6a1af"
+    "routed_screening_and_pareto.svg": "396736542d19d7771cddc7080fdf7ad73f46fd0ac37ed21db1a131190abbe794"
   },
-  "source_results_manifest_sha256": "670389303e25802aedc9fc5e0c59b95d69215844c39a6bb75daa3fea37953ae3"
+  "source_results_manifest_sha256": "b6bca4ac376cfccb7cdd8685a67d7b9284f5398ede182c10bde6df0d97e7290f"
 }

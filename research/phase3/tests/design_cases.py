@@ -14,7 +14,7 @@ from formal import prove_service, qualify
 from matrix import balanced, hamming, minimum, systematic
 from power import trim_window
 from rtl import construct, emit
-from scripts.gate04.generate_traces import secded_encode
+from scripts.gate04.generate_traces import hsiao_rows, secded_encode
 from workload import IDLE, OP_CLASSES, development_batches, materialize, workload
 
 
@@ -30,6 +30,10 @@ def test_existing_hamming_wire_positions_match_on_every_basis_vector():
     code = hamming(64)
     assert all(code.encode(1 << i) == secded_encode(1 << i) for i in range(64))
     assert code.properties()["minimum_distance_exact"] == 4
+
+
+def test_existing_hsiao_stored_codewords_match_on_every_basis_vector():
+    assert minimum(64).generator == tuple(hsiao_rows())
 
 
 @pytest.mark.parametrize("k, r", [(32, 7), (64, 8)])
