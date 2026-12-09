@@ -1,0 +1,146 @@
+{
+  "id": "open_node_ecc_leakage_r1",
+  "parent_commit": "33f0ac0",
+  "question": "Does the ordering of these two exact 72,64 SECDED implementations persist across the four independently mapped and routed platforms?",
+  "boundary": "Standard-cell encoder and decoder with independent channels and registered I/O. One useful payload is 64 bits. No SRAM macro or I/O pad.",
+  "service": {
+    "error_universe": "All weight-one corrections and weight-two detections per sampled 72-bit codeword. Higher weights recorded outside the service.",
+    "clock_to_clock_latency_cycles": 1,
+    "initiation_interval_cycles": 1,
+    "reset": "Synchronous active-low. Clears valid, data, codeword echo and error outputs."
+  },
+  "rtl": {
+    "common": [
+      "scripts/gate04/rtl/gate04_boundaries.sv"
+    ],
+    "extended_hamming": {
+      "top": "gate04_secded_comb_72_64",
+      "sources": [
+        "scripts/gate03r/rtl/secded_characterization_tops.sv"
+      ],
+      "codeword": "Hamming parity at powers of two in one-based positions 1–71 and overall parity at position 72."
+    },
+    "hsiao": {
+      "top": "gate04_hsiao_72_64",
+      "sources": [
+        "green_ecc_physical_simulation/rtl/hsiao_secded_72_64/hsiao_secded_72_64_v1_encoder.sv",
+        "green_ecc_physical_simulation/rtl/hsiao_secded_72_64/hsiao_secded_72_64_v1_syndrome.sv",
+        "green_ecc_physical_simulation/rtl/hsiao_secded_72_64/hsiao_secded_72_64_v1_decoder.sv"
+      ],
+      "codeword": "Systematic payload in bits 63:0 and eight check bits in 71:64. The pinned Hsiao v1 matrix defines the stored format."
+    }
+  },
+  "flow": {
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "seed": 17,
+    "period_ns": 10,
+    "input_output_delay_ns": 1,
+    "external_output_load_fF": 1,
+    "core_utilization_percent": 35,
+    "core_margin_um": 10,
+    "place_density": 0.55,
+    "threads_per_route": 1,
+    "lec_check": "disabled; separate functional checks recorded",
+    "finish_targets": [
+      "6_final.odb",
+      "6_final.v",
+      "6_final.spef",
+      "6_final.sdc"
+    ]
+  },
+  "platform": {
+    "asap7": {
+      "node_nm": 7,
+      "process": "predictive FinFET",
+      "library": "ASAP7 7.5-track RVT NLDM",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25,
+      "time_unit": "ps",
+      "load_unit": "fF",
+      "config_sha256": "2b3874dca3845bc02a9a323d61a08aa11db669c6fc76a3ef146b79e4e7b6818c",
+      "libraries": {
+        "lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz": "fe9f1c18e88ab129d63ad82adc256f3a85c7e38e47dabbe0a96749b41087dea1",
+        "lib/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.gz": "8d6db2c2f83c3c162be54a5e102b2d379fcaaaef2db5f0b1d4152c395d01fea1",
+        "lib/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.gz": "bbe6d904d58c7367de1ed7639e4eae386c65fa0a5af26ae62dc5e4e2ec52b08b",
+        "lib/NLDM/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib": "57a0b403485b99ebd676942af4673ac086b86c7c75fbdc3e5c0038501dd22ba3",
+        "lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz": "073ac4b6b08f272b6953b0ad54d1d9743767a7d15a0e2964ed86cf44c3dbe00e"
+      },
+      "sensitivity": {
+        "corner": "SS",
+        "voltage_v": 0.63,
+        "temperature_c": 100,
+        "libraries": {
+          "lib/NLDM/asap7sc7p5t_AO_RVT_SS_nldm_211120.lib.gz": "9ac9c70139da3c4c72b2ed6113f011d8d96de2b30f9b261a237d2ed58ffa1ff5",
+          "lib/NLDM/asap7sc7p5t_INVBUF_RVT_SS_nldm_220122.lib.gz": "339371d339fc0e3f4f50fa493ce82b984743af46d26823263dcca7a391e64408",
+          "lib/NLDM/asap7sc7p5t_OA_RVT_SS_nldm_211120.lib.gz": "6912520ffc1ae5bf69103d0286bcb7867fc90de80365dfc8ec0d6b55a9113f27",
+          "lib/NLDM/asap7sc7p5t_SEQ_RVT_SS_nldm_220123.lib": "c6a6d9ad22bfb1bc9cf1c4ac66d09ce575ca18648ce4e50597d92174bc290d78",
+          "lib/NLDM/asap7sc7p5t_SIMPLE_RVT_SS_nldm_211120.lib.gz": "71e55ce94cde9d10ad726cf7131e7356501aa1c380ae4e138f47c2f8ca7ca7db"
+        }
+      }
+    },
+    "sky130hd": {
+      "node_nm": 130,
+      "process": "planar bulk CMOS",
+      "library": "SkyWater HD",
+      "corner": "TT",
+      "voltage_v": 1.8,
+      "temperature_c": 25,
+      "time_unit": "ns",
+      "load_unit": "pF",
+      "config_sha256": "5d0f165f8f292cd2ec3c326905d5b942df8979a871aaf465c01d69e799d443bf",
+      "libraries": {
+        "lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9"
+      }
+    },
+    "gf180": {
+      "node_nm": 180,
+      "process": "planar bulk CMOS",
+      "library": "GF180MCU 9-track 5 V",
+      "corner": "TT",
+      "voltage_v": 5,
+      "temperature_c": 25,
+      "time_unit": "ns",
+      "load_unit": "pF",
+      "config_sha256": "86d36ee9e1989992d7315357964774cd8c45329aabb688f24ab465cc2e8aa2bf",
+      "libraries": {
+        "lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib.gz": "75de8f18d2ecc8564a8ff73e48f1507cb184fd0915ba15f4ff72785cbeb243d2"
+      }
+    },
+    "ihp-sg13g2": {
+      "node_nm": 130,
+      "process": "planar CMOS logic in SiGe BiCMOS",
+      "library": "IHP SG13G2 stdcell 1.2 V",
+      "corner": "typical",
+      "voltage_v": 1.2,
+      "temperature_c": 25,
+      "time_unit": "ns",
+      "load_unit": "pF",
+      "config_sha256": "e17863c0383c752f1830d156ed1f1035941dedf02c5c654be090dfe332534b6d",
+      "libraries": {
+        "lib/sg13g2_stdcell_typ_1p20V_25C.lib": "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396"
+      }
+    }
+  },
+  "activity": {
+    "layout_stage": "No applied trace. Default OpenSTA power is a vectorless diagnostic for the identified post-route cell population.",
+    "qualified_operation_energy": null,
+    "windows": [],
+    "device_gate_current_spliced_into_cell_power": false
+  },
+  "criteria": {
+    "route": "Final detailed route log and zero remaining route markers, with final netlist, database, SDC and extracted SPEF retained.",
+    "setup_hold": "Check signed WNS, TNS and violation counts separately at the declared clock.",
+    "leakage": "Store the aggregate Liberty leakage estimate under its activity method. Gate, junction and channel currents require separate compact-model evidence.",
+    "failure": "Retain original reports, exit status and failure reason. Preserve null measurements."
+  },
+  "budget": {
+    "wall_seconds": 1500,
+    "route_timeout_seconds": 290,
+    "workers": 2,
+    "job_cores": 1,
+    "job_memory_mib": 3072,
+    "minimum_free_bytes": 5368709120,
+    "persistent_bytes": 2147483648
+  }
+}
