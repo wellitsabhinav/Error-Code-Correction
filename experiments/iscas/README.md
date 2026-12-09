@@ -2,9 +2,13 @@
 
 **Evidence-Qualified Reliability–Energy Decision Boundaries for SRAM Protection**
 
-Abhinav Choudhary and Anuj Grover. Manuscript identification supplied by the project owner; publication status unverified. [Research context and citation](../../docs/papers.md)
+Manuscript by Abhinav Choudhary and Anuj Grover. [Research context and citation](../../docs/papers.md)
 
-**Start:** [Reproduce the claims](reproduction.md) · [Claim-to-evidence map](claims.md) · [Generated tables and figure](generated/) · [Limitations](../../docs/limitations.md)
+[Reproduce the claims](reproduction.md#sparse-checkout) · [Claim-to-evidence map](claims.md) · [Tables and figure](generated/) · [Limitations](../../docs/limitations.md)
+
+The primary energy comparison covers two SECDED implementations in one SRAM22 organization at SKY130HD, TT, 25 °C, 1.8 V, and 10 ns. It uses energy estimates for the ECC logic from post-route tools.
+
+The open-node follow-up evaluates registered, standalone ECC cores on four platforms and reports routed timing, clocked-idle leakage, and separate ASAP7 device currents. [Open-node experiment](../../campaigns/open_node_ecc_leakage_r1/README.md)
 
 ## Scope and architecture population
 
@@ -20,7 +24,7 @@ flowchart LR
     D -->|Missing| X
 ```
 
-**Fail closed:** failed or missing evidence remains visible and is never repaired using measurements from another implementation or boundary.
+The analysis records each exclusion and uses measurements from the implementation that produced them.
 
 ## Frozen experiment conditions
 
