@@ -22,9 +22,12 @@ Four matched seed pairs met routing, setup, hold, and operation-coverage require
 
 From an existing checkout, run `python scripts/reproduce_iscas.py --check`. The check needs Python 3.10–3.12 and the two campaign directories listed in the reproduction guide. [Physical regeneration instructions](experiments/iscas/regeneration.md)
 
+## Cross-platform ECC study
+
+GREENS extends the registered SECDED comparison to ASAP7, SKY130HD, IHP SG13G2 and GF180MCU. The study includes routed timing, operation-specific energy, transistor-level SRAM charge response and conditional deployment carbon. [Results and reproduction](campaigns/open_node_ecc_workload_ppas_r1/README.md)
+
 ## Repository map
 
-- Routed ECC logic across ASAP7, SKY130HD, IHP SG13G2, and GF180MCU. [Technology-node study](campaigns/open_node_ecc_leakage_r1/README.md)
 - Architecture, methods, results, and contributor workflow. [Documentation](docs/README.md)
 - Codec and wrapper implementations. [ASIC sources and benches](asic/docs/README_asic.md)
 - Original measurements, manifests, and failed or partial runs. [Campaign records](campaigns/) · [ISCAS evidence index](experiments/iscas/evidence/README.md)
