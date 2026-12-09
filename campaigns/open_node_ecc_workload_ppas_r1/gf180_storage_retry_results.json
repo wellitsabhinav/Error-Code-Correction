@@ -1,0 +1,62 @@
+{
+  "case": {
+    "corner": "typical",
+    "id": "open_node_gf180_native_wsl_r1",
+    "platform": "gf180",
+    "temperature_c": 25,
+    "voltage_v": 5
+  },
+  "charge_brackets": [
+    {
+      "bias": "hold",
+      "pulse_width_ps": 50,
+      "qualified_charge_bracket_fc": [
+        80.5,
+        81.0
+      ],
+      "status": "BRACKETED",
+      "stepped_charge_bracket_fc": [
+        80.5,
+        81.0
+      ]
+    },
+    {
+      "bias": "hold",
+      "pulse_width_ps": 200,
+      "qualified_charge_bracket_fc": [
+        84.5,
+        85.0
+      ],
+      "status": "BRACKETED",
+      "stepped_charge_bracket_fc": [
+        84.5,
+        85.0
+      ]
+    }
+  ],
+  "solver_sha256": "820658317b0b54035208da41936fd6871ce924036e5ea4113a4168b821b7fc45",
+  "trials": 44,
+  "unsuccessful_trials": 0,
+  "zero_pulse_measures": {
+    "hold": {
+      "ivbl": -1.001005e-11,
+      "ivbr": -1.002594e-11,
+      "ivdd": -3.024239e-11,
+      "ivwl": -1.132744e-19,
+      "qbmax": 1.988976e-08,
+      "qbmin": 1.988976e-08,
+      "qmax": 5.0,
+      "qmin": 5.0
+    },
+    "read": {
+      "ivbl": -1.001002e-11,
+      "ivbr": -0.0002281697,
+      "ivdd": -1.417365e-08,
+      "ivwl": 2.500336e-20,
+      "qbmax": 0.5211629,
+      "qbmin": 0.5211629,
+      "qmax": 4.999798,
+      "qmin": 4.999798
+    }
+  }
+}

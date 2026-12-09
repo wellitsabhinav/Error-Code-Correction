@@ -1,0 +1,182 @@
+{
+  "id": "open_node_6t_storage_r2",
+  "boundary": "Six schematic transistors with ideal voltage sources on supply, bitlines and wordline. Diffusion dimensions and interconnect use the explicit circuit deck with no layout extraction, bitline array or field particle model.",
+  "solvers": {
+    "ngspice": {
+      "version": "ngspice-42",
+      "target": "Ubuntu 24.04 amd64 in WSL",
+      "binary_sha256": "820658317b0b54035208da41936fd6871ce924036e5ea4113a4168b821b7fc45"
+    },
+    "xyce": {
+      "version": "XyceNF Release 7.10.0",
+      "target": "Windows x86_64 executable",
+      "binary_sha256": "e1f572cd2406bc04b8fbbddba85931346e6ab2b5f0750563848fcabecb10dfe1"
+    }
+  },
+  "origins": {
+    "sky130": {
+      "repository": "https://github.com/google/skywater-pdk-libs-sky130_fd_pr",
+      "revision": "f62031a1be9aefe902d6d54cddd6f59b57627436",
+      "family": "BSIM4 4.5"
+    },
+    "gf180": {
+      "repository": "https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_pr",
+      "revision": "9f992d5a9186d1f7820c58f039c484ad35b2edea",
+      "family": "BSIM4 4.5"
+    },
+    "asap7": {
+      "repository": "https://github.com/The-OpenROAD-Project/asap7_pdk_r1p7",
+      "revision": "58d72c9d291e186a77468586ab0c43d8a21eda6a",
+      "family": "BSIM-CMG 107"
+    }
+  },
+  "planar_model_sha256": {
+    "sky130/models/parameters/invariant.spice": "9f47fd02e7d4010fc3eccc59420bf8f2ec86aa8b5ee68d677d150a6ff405f12e",
+    "sky130/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.corner.spice": "0c03b2e5727c414942f1d2b27e19a68724fb84be90b2c73b361ad41779311130",
+    "sky130/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice": "3d706d50cf2e57175aea78bcf27e4ee07d9f750b154a4b06e6090531364a831b",
+    "sky130/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice": "24a3b29d7d7f26f99098811c31eb5497950a3aed520ab83768a96f35467fe818",
+    "sky130/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.corner.spice": "641d251a08bf9ddcfc67ba4bd4698ae1978d09447eb6ebf90055fdf3d21917ab",
+    "sky130/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.pm3.spice": "bf40d8c358fc11998f60f3734208dce44c206b0007a51c7bb5680f55d41a5c55",
+    "sky130/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__mismatch.corner.spice": "f4d560668712678ea60641de923fce7691e64acda951949f840986837c31741a",
+    "gf180/models/ngspice/design.ngspice": "8d9721a5bf8f079d3fddbd03339af9a0c84d4feb06db8e06465fbd02c7500508",
+    "gf180/models/ngspice/sm141064.ngspice": "73fc67d38747d95ce03f3c2ba5f0a25c98f56a293363a9df4c971a3a28a3dcda"
+  },
+  "cell_geometry": {
+    "sky130": {
+      "pullup_model": "sky130_fd_pr__pfet_01v8",
+      "nmos_model": "sky130_fd_pr__nfet_01v8",
+      "pullup_length_um": 0.16,
+      "nmos_length_um": 0.16,
+      "pullup_width_um": 0.45,
+      "access_width_um": 0.45,
+      "pulldown_width_um": 0.9
+    },
+    "gf180": {
+      "pullup_model": "pmos_6p0_sab",
+      "nmos_model": "nmos_6p0_sab",
+      "pullup_length_um": 0.6,
+      "nmos_length_um": 0.75,
+      "pullup_width_um": 0.65,
+      "access_width_um": 0.65,
+      "pulldown_width_um": 1.3
+    },
+    "asap7": {
+      "pullup_model": "pmos_sram",
+      "nmos_model": "nmos_sram",
+      "gate_length_nm": 20,
+      "pullup_fins": 1,
+      "access_fins": 1,
+      "pulldown_fins": 2
+    }
+  },
+  "circuit": {
+    "launch_ns": 2,
+    "read_rise_start_ns": 0.5,
+    "read_rise_time_ps": 20,
+    "settle_observe_ns": [
+      6,
+      8
+    ],
+    "high_threshold_fraction": 0.65,
+    "low_threshold_fraction": 0.35,
+    "pulse_widths_ps": [
+      50,
+      200
+    ],
+    "step_ps": 2,
+    "refine_step_ps": 1,
+    "initial_charge_fc": 0.0625,
+    "max_charge_fc": 256,
+    "relative_bracket_width": 0.01,
+    "min_bracket_width_fc": 0.002,
+    "budget_seconds": 540,
+    "per_trial_seconds": 20,
+    "workers": 4
+  },
+  "cases": [
+    {
+      "id": "asap7_tt",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25
+    },
+    {
+      "id": "asap7_tt_low_voltage",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.63,
+      "temperature_c": 25
+    },
+    {
+      "id": "asap7_tt_hot",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 100
+    },
+    {
+      "id": "asap7_ss_hot_low_voltage",
+      "platform": "asap7",
+      "corner": "SS",
+      "voltage_v": 0.63,
+      "temperature_c": 100
+    },
+    {
+      "id": "asap7_tt_pulldown_1fin",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25,
+      "pulldown_fins": 1
+    },
+    {
+      "id": "asap7_tt_extra_capacitance",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25,
+      "added_ff_per_node": 0.5
+    },
+    {
+      "id": "asap7_tt_gate_channel_disabled",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25,
+      "disabled_switch": "igcmod"
+    },
+    {
+      "id": "asap7_tt_gidl_disabled",
+      "platform": "asap7",
+      "corner": "TT",
+      "voltage_v": 0.7,
+      "temperature_c": 25,
+      "disabled_switch": "gidlmod"
+    },
+    {
+      "id": "sky130_tt",
+      "platform": "sky130",
+      "corner": "TT",
+      "voltage_v": 1.8,
+      "temperature_c": 25
+    },
+    {
+      "id": "gf180_typical",
+      "platform": "gf180",
+      "corner": "typical",
+      "voltage_v": 5,
+      "temperature_c": 25
+    }
+  ],
+  "read_pulse_cases": [
+    "asap7_tt",
+    "sky130_tt"
+  ],
+  "interpretations": {
+    "bracket": "Observed charge boundary under the declared triangular pulse and terminal classification. Both endpoints rerun at the refined maximum step. No field rate or universal threshold follows.",
+    "hold_power": "The signed sum of power supplied by the ideal cell rail and bitline voltage sources, averaged independently after settling.",
+    "read_disturb": "Low-node displacement with ideal precharged bitlines and the wordline held high. Bitlines do not discharge.",
+    "model_intervention": "Disable one nominal BSIM-CMG branch for the two SRAM flavors only. Do not fit parameters or treat the intervention as a process corner."
+  }
+}
