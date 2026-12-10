@@ -1,0 +1,286 @@
+{
+  "GO-1_hardware": "PASS",
+  "GO-2_joint_strategy": "NO_MATERIAL_IMPROVEMENT",
+  "GO-3_lifecycle_selection": "NO_MATERIAL_CHANGE",
+  "GO-4_independent": "PASS_RETIMING",
+  "admitted_zero_delay_workloads": 187,
+  "artifacts": [
+    "candidate_registry.csv",
+    "matrix_properties.csv",
+    "formal_qualification.csv",
+    "graph_features.csv",
+    "synthesis_results.csv",
+    "physical_results.csv",
+    "energy_results.csv",
+    "idle_power_results.csv",
+    "workload_results.csv",
+    "optimization_history.csv",
+    "baseline_comparison.csv",
+    "joint_vs_sequential.csv",
+    "ablation_results.csv",
+    "held_out_validation.csv",
+    "lifecycle_carbon.csv",
+    "pareto_frontier.csv"
+  ],
+  "best_new_vs_strongest_control_percent": {
+    "area": 10.835232231164548,
+    "energy": 12.344505881991413
+  },
+  "best_optimized_physical_identity": {
+    "area": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+    "energy": "route-p3-2332bd7829a6d326f096-seed17-10ns"
+  },
+  "best_sequential_or_random": "S2",
+  "campaign_id": "GREENS-PHASE3-JOINT-OPTIMIZATION-R1",
+  "carbon_choices": [
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "allocated",
+      "options": 11,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "fixed",
+      "options": 11,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "marginal",
+      "options": 11,
+      "profile": "higher_use_carbon_intense",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "allocated",
+      "options": 11,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "fixed",
+      "options": 11,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "marginal",
+      "options": 11,
+      "profile": "low_use_clean_grid",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "allocated",
+      "options": 11,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "fixed",
+      "options": 11,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    },
+    {
+      "act_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "carbon_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "energy_choice": "route-p3-2332bd7829a6d326f096-seed17-10ns",
+      "exact_oracle_regret_act_policy_kg_co2e": 0.0,
+      "exact_oracle_regret_energy_policy_kg_co2e": 0.0,
+      "model": "marginal",
+      "options": 11,
+      "profile": "nominal",
+      "scoped_carbon_improvement_pct": 0.0
+    }
+  ],
+  "evidence_class": "CAMPAIGN_RESEARCH_DECISION",
+  "hardware_decision": "GO_IN_DECLARED_SCOPE",
+  "held_out_placement_material_energy_pass": false,
+  "held_out_workloads_material_energy_pass": false,
+  "holdout_pair": {
+    "comparator": "p3-0c233250693651e0c54d",
+    "selected": "p3-11197ce8538e1aa59e17"
+  },
+  "initial_optimization_mapped_unique": 19,
+  "initial_optimization_routed_unique": 7,
+  "joint_vs_best_equal_budget_direct_energy_pct": -0.3078702369488136,
+  "new_physical_admitted": 45,
+  "new_physical_jobs": 46,
+  "new_physical_runtime_seconds": 9621.247000000032,
+  "peak_sampled_retained_storage": {
+    "checkout_drive_free_bytes": 26816397312,
+    "raw_drive_free_bytes": 76390699008,
+    "retained_bytes": 6233635373,
+    "utc": "2026-11-29T08:33:11.369067+00:00"
+  },
+  "publication_decision": "NO_GO_FOR_JOINT_NOVELTY",
+  "retimed_heldout_energy_and_area_pass": true,
+  "stages": {
+    "complete": true,
+    "phase3_deadline_utc": "2026-11-30T03:30:25.585594+00:00",
+    "stages": {
+      "equal-budget-floorplan": {
+        "elapsed_seconds": 866.2030000000013,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27457933312,
+          "raw_drive_free_bytes": 76462907392,
+          "retained_bytes": 6162215628,
+          "utc": "2026-11-29T06:23:52.414454+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "equal-budget-held-out": {
+        "elapsed_seconds": 869.2810000000027,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27714097152,
+          "raw_drive_free_bytes": 79565979648,
+          "retained_bytes": 3068056665,
+          "utc": "2026-11-29T05:01:24.313195+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "exclusive-controls": {
+        "elapsed_seconds": 672.2649999999994,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27741814784,
+          "raw_drive_free_bytes": 79126765568,
+          "retained_bytes": 3506936873,
+          "utc": "2026-11-29T05:12:37.118712+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "existing-hsiao": {
+        "elapsed_seconds": 478.23399999999674,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27740807168,
+          "raw_drive_free_bytes": 78826639360,
+          "retained_bytes": 3806060505,
+          "utc": "2026-11-29T05:20:36.002503+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "macro-integration": {
+        "elapsed_seconds": 587.2029999999941,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27742572544,
+          "raw_drive_free_bytes": 77899743232,
+          "retained_bytes": 4730209503,
+          "utc": "2026-11-29T05:40:44.724777+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "pipeline-and-width": {
+        "elapsed_seconds": 620.1719999999987,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27740700672,
+          "raw_drive_free_bytes": 78398730240,
+          "retained_bytes": 4232519751,
+          "utc": "2026-11-29T05:30:56.899120+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "retiming": {
+        "elapsed_seconds": 246.76499999999942,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27728629760,
+          "raw_drive_free_bytes": 80588894208,
+          "retained_bytes": 2050148713,
+          "utc": "2026-11-29T04:33:28.433917+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "retiming-held-out": {
+        "elapsed_seconds": 805.8440000000046,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27723546624,
+          "raw_drive_free_bytes": 80130555904,
+          "retained_bytes": 2506655935,
+          "utc": "2026-11-29T04:46:54.540081+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "single-factor-diagnostics": {
+        "elapsed_seconds": 1637.0149999999994,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27459969024,
+          "raw_drive_free_bytes": 76912300032,
+          "retained_bytes": 5714686156,
+          "utc": "2026-11-29T06:09:25.570611+00:00"
+        },
+        "status": "COMPLETED"
+      },
+      "supplemental-promotion": {
+        "elapsed_seconds": 82.375,
+        "reason": null,
+        "sampled_storage": {
+          "checkout_drive_free_bytes": 27741261824,
+          "raw_drive_free_bytes": 77844594688,
+          "retained_bytes": 4785056719,
+          "utc": "2026-11-29T05:42:07.699229+00:00"
+        },
+        "status": "COMPLETED"
+      }
+    }
+  },
+  "standalone_synthesis_jobs": 26,
+  "standalone_synthesis_runtime_seconds": 350.4679999999935,
+  "strongest_control_physical_identity": {
+    "area": "phase2plus-secded_comb-seed17-10ns",
+    "energy": "route-p3-0c233250693651e0c54d-seed17-10ns"
+  },
+  "threshold_percent": {
+    "area": 5,
+    "energy": 5,
+    "lifecycle": 5,
+    "mixed_residual": 5
+  }
+}

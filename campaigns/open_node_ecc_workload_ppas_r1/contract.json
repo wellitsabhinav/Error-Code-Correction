@@ -1,0 +1,126 @@
+{
+  "id": "open_node_ecc_workload_ppas_r1",
+  "question": "Which equivalent SECDED implementations are feasible under measured codec workloads, and what carbon cost leaves an admissible design?",
+  "parent": {
+    "campaign": "open_node_ecc_leakage_r1",
+    "archive_sha256": "ac68ab7f783477b038ce78f29bf7070fad8b5fdcc2352e9cb2d56fab821d9aa0",
+    "table_sha256": "18d1d238e2d158aa9fbabf1ca54d220e6d900a00596130b5574de7f240645217",
+    "contract_sha256": "aa901af073048f8719248660153971934aff91a3cea2bdfc51b07e4a7a10d13e"
+  },
+  "service": {
+    "payload_bits": 64,
+    "codeword_bits": 72,
+    "latency_cycles": 1,
+    "initiation_interval_cycles": 1,
+    "required": "One-bit correction and two-bit detection. Detection completes a protection request even if payload delivery is unavailable.",
+    "interface": "One registered codec channel receives useful traffic at a time. The other channel is held at a constant code or data value. The clock and shared valid pipeline are included.",
+    "reset": "Synchronous active-low",
+    "operation_energy_boundary": "Registered codec and clocked harness. SRAM macro, pad and whole-array operations use a separate boundary."
+  },
+  "execution": {
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "physical_seed": 17,
+    "clock_period_ns": 10,
+    "io_delay_ns": 1,
+    "output_load_fF": 1,
+    "layout_policy": "Hash-identical parent routed ODB, netlist, constraints and SPEF. No new placement or route.",
+    "sensitivity": "ASAP7 SS at 0.63 V and 100 °C with the same TT SPEF. Replay each workload with the SS libraries and check setup and hold again.",
+    "warmup_cycles": 16,
+    "window_cycles": 256,
+    "stimulus_seed": 20261209,
+    "minimum_vcd_pin_coverage": 0.9995,
+    "budget_seconds": 900,
+    "workers": 2,
+    "max_case_seconds": 140,
+    "container_memory_mib": 3072
+  },
+  "operations": {
+    "encode": {
+      "active": true,
+      "channel": "encoder",
+      "weight": 0
+    },
+    "decode_clean": {
+      "active": true,
+      "channel": "decoder",
+      "weight": 0
+    },
+    "decode_correct": {
+      "active": true,
+      "channel": "decoder",
+      "weight": 1
+    },
+    "decode_detect": {
+      "active": true,
+      "channel": "decoder",
+      "weight": 2
+    },
+    "idle_zero": {
+      "active": false,
+      "channel": "none",
+      "weight": 0
+    },
+    "idle_pattern": {
+      "active": false,
+      "channel": "none",
+      "weight": 0,
+      "payload_hex": "0123456789abcdef"
+    }
+  },
+  "workload_mixes": {
+    "encode_heavy": {
+      "encode": 0.9,
+      "decode_clean": 0.1
+    },
+    "decode_heavy": {
+      "encode": 0.1,
+      "decode_clean": 0.9
+    },
+    "balanced": {
+      "encode": 0.5,
+      "decode_clean": 0.5
+    },
+    "fault_stress": {
+      "encode": 0.1,
+      "decode_clean": 0.2,
+      "decode_correct": 0.6,
+      "decode_detect": 0.1
+    }
+  },
+  "traffic": "SHA-256-derived payloads cycle through a fixed 256-request set. Warm-up uses the last 16 requests, so a one-cycle pipeline produces the same 256-response set in the measured window. Fault-mask locations are deterministic test conditions, with no field incidence model.",
+  "deployment": {
+    "years": 5,
+    "reference_utilization": 0.25,
+    "utilizations": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "grid_source": "research/phase2_plus/sustainability/sources.csv",
+    "grid_ids": [
+      "grid_low",
+      "grid_mid",
+      "grid_high"
+    ],
+    "nominal_grid": "grid_mid",
+    "budget_examples_kg": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "idle_anchors": [
+      "idle_zero",
+      "idle_pattern"
+    ],
+    "embodied_allocation": "Unprovided within each node. Solve permissible embodied burden, pairwise carbon break-even and robustness across declared grid, duty and idle states."
+  },
+  "admission": {
+    "signal": "Signal-route markers equal zero. Independently require setup and hold WNS, TNS and endpoint violations at the replay corner.",
+    "activity": "One complete cohort has six checked windows, exact waveform duration and useful count, stated annotation coverage, exact physical inputs and distinguishable power components.",
+    "physical_decisions": "A separate full-flow gate excludes unresolved GF180 power-grid failures from the primary decision sets. Keep its measured signal-level data for diagnostics.",
+    "unknown": "Mark unavailable macro, physical field-fault rate, foundry signoff and embodied carbon quantities null. Preserve all measured, failed and incomplete cases."
+  }
+}

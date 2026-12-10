@@ -1,0 +1,794 @@
+{
+  "cases": [
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ]
+        },
+        {
+          "bias": "read",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.3359375,
+            0.337890625
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.3359375,
+            0.337890625
+          ]
+        },
+        {
+          "bias": "read",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            1.0859375,
+            1.09375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            1.0859375,
+            1.09375
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -6.895237e-12,
+        "ivbr": -7.668054e-12,
+        "ivdd": -1.95357e-11,
+        "ivwl": 3.768399e-13,
+        "qbmax": 1.906052e-08,
+        "qbmin": 1.906052e-08,
+        "qmax": 0.6999999,
+        "qmin": 0.6999999
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 2.38692937e-11,
+      "id": "asap7_tt",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 60,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -2.553377e-13,
+        "ivbr": -2.037372e-05,
+        "ivdd": -3.583004e-11,
+        "ivwl": -1.696277e-13,
+        "qbmax": 0.07227694,
+        "qbmin": 0.07227694,
+        "qmax": 0.6999997,
+        "qmin": 0.6999997
+      },
+      "read_low_node_rise_v": 0.07227692093948,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 60,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.56640625,
+            0.5703125
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.56640625,
+            0.5703125
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            1.734375,
+            1.75
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            1.734375,
+            1.75
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -5.10123e-12,
+        "ivbr": -5.829745e-12,
+        "ivdd": -1.552311e-11,
+        "ivwl": 2.7985e-13,
+        "qbmax": 1.968263e-08,
+        "qbmin": 1.968263e-08,
+        "qmax": 0.6299999,
+        "qmin": 0.6299999
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 1.666607355e-11,
+      "id": "asap7_tt_low_voltage",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 30,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -2.092089e-13,
+        "ivbr": -1.427781e-05,
+        "ivdd": -2.311775e-11,
+        "ivwl": -1.218148e-13,
+        "qbmax": 0.05809598,
+        "qbmin": 0.05809598,
+        "qmax": 0.6299998,
+        "qmin": 0.6299998
+      },
+      "read_low_node_rise_v": 0.05809596031737,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 30,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.63
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.60546875,
+            0.609375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.60546875,
+            0.609375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.0,
+            2.015625
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.0,
+            2.015625
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -7.135889e-12,
+        "ivbr": -3.773104e-11,
+        "ivdd": -2.669731e-10,
+        "ivwl": 6.60356e-13,
+        "qbmax": 8.008453e-07,
+        "qbmin": 8.008453e-07,
+        "qmax": 0.6999992,
+        "qmin": 0.6999992
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 2.182880203e-10,
+      "id": "asap7_tt_hot",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 32,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -3.559851e-13,
+        "ivbr": -1.964245e-05,
+        "ivdd": -8.051984e-10,
+        "ivwl": -2.973702e-13,
+        "qbmax": 0.07712094,
+        "qbmin": 0.07712094,
+        "qmax": 0.6999926,
+        "qmin": 0.6999926
+      },
+      "read_low_node_rise_v": 0.0771201391547,
+      "read_state": "RECOVERED",
+      "temperature_c": 100,
+      "trials": 32,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.3984375,
+            0.40234375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.3984375,
+            0.40234375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            1.203125,
+            1.2109375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            1.203125,
+            1.2109375
+          ]
+        }
+      ],
+      "corner": "SS",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -3.972661e-12,
+        "ivbr": -2.217118e-11,
+        "ivdd": -1.807624e-10,
+        "ivwl": 4.590938e-13,
+        "qbmax": 7.802246e-07,
+        "qbmin": 7.802246e-07,
+        "qmax": 0.6299993,
+        "qmin": 0.6299993
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 1.3035093183e-10,
+      "id": "asap7_ss_hot_low_voltage",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 29,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -2.022514e-13,
+        "ivbr": -1.096445e-05,
+        "ivdd": -3.616612e-10,
+        "ivwl": -2.106991e-13,
+        "qbmax": 0.06078065,
+        "qbmin": 0.06078065,
+        "qmax": 0.6299959,
+        "qmin": 0.6299959
+      },
+      "read_low_node_rise_v": 0.0607798697754,
+      "read_state": "RECOVERED",
+      "temperature_c": 100,
+      "trials": 29,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.63
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": null,
+          "status": "STEP_SENSITIVE",
+          "stepped_charge_bracket_fc": [
+            0.64453125,
+            0.6484375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.171875,
+            2.1875
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.171875,
+            2.1875
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -6.895237e-12,
+        "ivbr": -7.668053e-12,
+        "ivdd": -1.399439e-11,
+        "ivwl": 3.768399e-13,
+        "qbmax": 3.541871e-08,
+        "qbmin": 3.541871e-08,
+        "qmax": 0.6999999,
+        "qmin": 0.6999999
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 1.9990376e-11,
+      "id": "asap7_tt_pulldown_1fin",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 32,
+      "platform": "asap7",
+      "pulldown_fins": 1,
+      "read": {
+        "ivbl": -2.553456e-13,
+        "ivbr": -1.528843e-05,
+        "ivdd": -7.379218e-11,
+        "ivwl": -1.291653e-13,
+        "qbmax": 0.1185738,
+        "qbmin": 0.1185738,
+        "qmax": 0.6999992,
+        "qmin": 0.6999992
+      },
+      "read_low_node_rise_v": 0.11857376458128999,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 32,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "added_ff_per_node": 0.5,
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            1.0078125,
+            1.015625
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            1.0078125,
+            1.015625
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.5625,
+            2.578125
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.5625,
+            2.578125
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -6.895237e-12,
+        "ivbr": -7.668054e-12,
+        "ivdd": -1.95357e-11,
+        "ivwl": 3.768399e-13,
+        "qbmax": 1.906052e-08,
+        "qbmin": 1.906052e-08,
+        "qmax": 0.6999999,
+        "qmin": 0.6999999
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 2.38692937e-11,
+      "id": "asap7_tt_extra_capacitance",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 33,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -2.553377e-13,
+        "ivbr": -2.037372e-05,
+        "ivdd": -3.583004e-11,
+        "ivwl": -1.696277e-13,
+        "qbmax": 0.07227694,
+        "qbmin": 0.07227694,
+        "qmax": 0.6999997,
+        "qmin": 0.6999997
+      },
+      "read_low_node_rise_v": 0.07227692093948,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 33,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ]
+        }
+      ],
+      "corner": "TT",
+      "disabled_switch": "igcmod",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -6.769624e-12,
+        "ivbr": -7.54244e-12,
+        "ivdd": -1.785963e-11,
+        "ivwl": 6.319236e-22,
+        "qbmax": 1.591335e-08,
+        "qbmin": 1.591335e-08,
+        "qmax": 0.6999999,
+        "qmin": 0.6999999
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 2.2520185799999998e-11,
+      "id": "asap7_tt_gate_channel_disabled",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 0,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 0,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 32,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -2.553375e-13,
+        "ivbr": -2.037372e-05,
+        "ivdd": -3.452451e-11,
+        "ivwl": -1.203654e-22,
+        "qbmax": 0.07227694,
+        "qbmin": 0.07227694,
+        "qmax": 0.6999997,
+        "qmin": 0.6999997
+      },
+      "read_low_node_rise_v": 0.07227692408665,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 32,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            0.6796875,
+            0.68359375
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            2.234375,
+            2.25
+          ]
+        }
+      ],
+      "corner": "TT",
+      "disabled_switch": "gidlmod",
+      "engine": "xyce",
+      "hold": {
+        "ivbl": -1.256133e-13,
+        "ivbr": -8.984298e-13,
+        "ivdd": -7.350368e-12,
+        "ivwl": 3.7684e-13,
+        "qbmax": 1.906046e-08,
+        "qbmin": 1.906046e-08,
+        "qmax": 0.7,
+        "qmin": 0.7
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 5.862087769999999e-12,
+      "id": "asap7_tt_gidl_disabled",
+      "model_flags": {
+        "nmos_sram": {
+          "gidlmod": 0,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 0,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "model_warnings": 32,
+      "platform": "asap7",
+      "read": {
+        "ivbl": -4.069568e-18,
+        "ivbr": -2.037372e-05,
+        "ivdd": -2.836793e-11,
+        "ivwl": -1.696277e-13,
+        "qbmax": 0.07227693,
+        "qbmin": 0.07227693,
+        "qmax": 0.6999997,
+        "qmin": 0.6999997
+      },
+      "read_low_node_rise_v": 0.07227691093954,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 32,
+      "unsuccessful_trials": 0,
+      "voltage_v": 0.7
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            6.8125,
+            6.875
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            6.8125,
+            6.875
+          ]
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": [
+            11.375,
+            11.4375
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            11.375,
+            11.4375
+          ]
+        },
+        {
+          "bias": "read",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": [
+            4.53125,
+            4.5625
+          ],
+          "status": "BRACKETED",
+          "stepped_charge_bracket_fc": [
+            4.53125,
+            4.5625
+          ]
+        },
+        {
+          "bias": "read",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": null,
+          "status": "STEP_SENSITIVE",
+          "stepped_charge_bracket_fc": [
+            6.75,
+            6.8125
+          ]
+        }
+      ],
+      "corner": "TT",
+      "engine": "ngspice",
+      "hold": {
+        "ivbl": -1.81e-12,
+        "ivbr": -1.836267e-12,
+        "ivdd": -1.537767e-11,
+        "ivwl": 4.945538e-21,
+        "qbmax": 9.578549e-09,
+        "qbmin": 9.578548e-09,
+        "qmax": 1.8,
+        "qmin": 1.8
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 3.4243086599999994e-11,
+      "id": "sky130_tt",
+      "model_flags": null,
+      "model_warnings": 0,
+      "platform": "sky130",
+      "read": {
+        "ivbl": -1.81e-12,
+        "ivbr": -0.0001640163,
+        "ivdd": -1.617088e-11,
+        "ivwl": -6.981009e-20,
+        "qbmax": 0.1550671,
+        "qbmin": 0.1550671,
+        "qmax": 1.8,
+        "qmin": 1.8
+      },
+      "read_low_node_rise_v": 0.155067090421451,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 69,
+      "unsuccessful_trials": 1,
+      "voltage_v": 1.8
+    },
+    {
+      "charge_brackets": [
+        {
+          "bias": "hold",
+          "pulse_width_ps": 50,
+          "qualified_charge_bracket_fc": null,
+          "status": "UNBRACKETED",
+          "stepped_charge_bracket_fc": null
+        },
+        {
+          "bias": "hold",
+          "pulse_width_ps": 200,
+          "qualified_charge_bracket_fc": null,
+          "status": "UNBRACKETED",
+          "stepped_charge_bracket_fc": null
+        }
+      ],
+      "corner": "typical",
+      "engine": "ngspice",
+      "hold": {
+        "ivbl": -1.001005e-11,
+        "ivbr": -1.002594e-11,
+        "ivdd": -3.024239e-11,
+        "ivwl": -1.132744e-19,
+        "qbmax": 1.988976e-08,
+        "qbmin": 1.988976e-08,
+        "qmax": 5.0,
+        "qmin": 5.0
+      },
+      "hold_state": "RECOVERED",
+      "hold_terminal_power_w": 2.513919e-10,
+      "id": "gf180_typical",
+      "model_flags": null,
+      "model_warnings": 2,
+      "platform": "gf180",
+      "read": {
+        "ivbl": -1.001002e-11,
+        "ivbr": -0.0002281697,
+        "ivdd": -1.417365e-08,
+        "ivwl": 2.500336e-20,
+        "qbmax": 0.5211629,
+        "qbmin": 0.5211629,
+        "qmax": 4.999798,
+        "qmin": 4.999798
+      },
+      "read_low_node_rise_v": 0.52116288011024,
+      "read_state": "RECOVERED",
+      "temperature_c": 25,
+      "trials": 4,
+      "unsuccessful_trials": 2,
+      "voltage_v": 5
+    }
+  ],
+  "contract_sha256": "d45d3343d85eacf640dd811d10325b0390604715a44a89d94f4b79c0543c11c4",
+  "field_soft_error_rate": null,
+  "id": "open_node_6t_storage_r2",
+  "silicon_critical_charge_c": null,
+  "solvers": {
+    "ngspice": "820658317b0b54035208da41936fd6871ce924036e5ea4113a4168b821b7fc45",
+    "xyce": "e1f572cd2406bc04b8fbbddba85931346e6ab2b5f0750563848fcabecb10dfe1"
+  }
+}

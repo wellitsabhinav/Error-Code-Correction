@@ -1,0 +1,69 @@
+{
+  "id": "gf180_pdn_recovery_r2",
+  "question": "Does restoring the GF180 nominal via-cut resistance let the original ORFS final report and both rails complete for each matched workload?",
+  "preceding_campaign": "gf180_pdn_recovery_r1 preserved the stock failure, the successful repaired finish stages, and the rejected connectivity-check switch. This experiment uses the installed tool's interface and starts a separate measurement identity.",
+  "parent": {
+    "archive_sha256": "ac68ab7f783477b038ce78f29bf7070fad8b5fdcc2352e9cb2d56fab821d9aa0",
+    "workload_contract_sha256": "30bafdfe342a83ec68e6eee9fc4ea5688745ad12dec6bb6b0a38f60892543da9",
+    "workload_table_sha256": "c68325b34c055b721a7d5523c9bfe6ee49ff0bcd188669a9ca0808a722bd2da5"
+  },
+  "flow": {
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "platform": "gf180",
+    "metal_option": "5LM_1TM",
+    "top_metal": "9K",
+    "track_option": "9t",
+    "corner": "TC",
+    "voltage_v": 5,
+    "temperature_c": 25,
+    "seed": 17,
+    "clock_period_ns": 10,
+    "io_delay_ns": 1,
+    "output_load_ff": 1,
+    "boundary": "Fixed-routed, standard-cell ECC logic, with no macros. Resume the paired ORFS 6_report stages from exact filled checkpoints.",
+    "res_ohm_per_cut": {
+      "Via1": 4.5,
+      "Via2": 4.5,
+      "Via3": 4.5,
+      "Via4": 4.5
+    },
+    "resistance_source": "The pinned technology LEF supplies the named single-cut via resistances on these four cut layers. The nominal OpenDB cut-layer defaults are zero.",
+    "source_type": "BUMPS",
+    "package_and_source_boundary": "PDNSim default bump placement without a package or board model. Each workload uses its average Liberty current for a static solve."
+  },
+  "checkpoints": {
+    "extended_hamming": {
+      "6_1_fill.odb": "59ac32669532a0c5b4a9eaa098dd5b7b7f422684e56a3c29d6f15222e3fd0521",
+      "6_1_fill.sdc": "b20c877eae0c4eb1533cad4a94f67fb67e961411ec94138c8fbff75e1bca0f49"
+    },
+    "hsiao": {
+      "6_1_fill.odb": "ee2e300a257bd180bde7ac82bf38c1cc78dd817a38485f9ec20be023166f1cc2",
+      "6_1_fill.sdc": "fb061743e3bb3353d01fcbf58a76e2249b4475abb18ffa5deacb29b1164e16a7"
+    }
+  },
+  "tool_files_sha256": {
+    "platforms/gf180/config.mk": "86d36ee9e1989992d7315357964774cd8c45329aabb688f24ab465cc2e8aa2bf",
+    "platforms/gf180/setRC.tcl": "6be67945e3c76ffcb2d8bebd9c17c8996f9d40ce91d8cda2be00605e5ad90539",
+    "platforms/gf180/lef/gf180mcu_5LM_1TM_9K_9t_tech.lef": "126f13f69fb7a05bcf6a3a5df0c2092709e2bc2b1e75f0cad0add837f25231e2",
+    "platforms/gf180/lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_5v00.lib.gz": "75de8f18d2ecc8564a8ff73e48f1507cb184fd0915ba15f4ff72785cbeb243d2",
+    "platforms/gf180/openROAD/rcx/gf180mcu_1p5m_1tm_9k_sp_smim_OPTB_typ.rules": "39ca464e9e5b588c2bf8a81e2dfd2b8430f1f6da2d909ea5ee56610366a64128",
+    "platforms/gf180/openROAD/pdn/pdn_grid_strategy_9t_6M.cfg": "efdb2b8a14136776ffb9748cc775e2d65a9c0c26a03aae8a14d068ca4ec57fd9",
+    "scripts/final_report.tcl": "8121c0507695d1a71b12302f89bf2f70305299783794aca9efdc5a0a730e59d8",
+    "scripts/final_outputs.tcl": "5b871bdce38cea1f68842932f5ad70bb40587095742201d91b1a6c7b815c9328",
+    "scripts/load.tcl": "5e4fb7eada46f8309e0bb3135584c1ce572b66939bb2445a7c6ea63ebb69114f"
+  },
+  "verification": {
+    "control": "The stock final-report stage must reproduce PSM-0021 on the same checkpoint. Keep that attempt.",
+    "needed": "The repaired final report must exit successfully and solve VDD and VSS. The stock and repaired shapes, mapped logic, SDC and SPEF body must agree. Every workload needs fresh verification, setup and hold, zero detailed route markers, sufficient activity and both rail solves on the repaired identity.",
+    "known_limits": "Static power-grid drop is a scope-specific tool result. Package loss, dynamic droop, EM qualification, foundry signoff and macro energy are unavailable."
+  },
+  "budgets": {
+    "campaign_seconds": 720,
+    "finish_seconds": 75,
+    "simulation_seconds": 40,
+    "replay_seconds": 140,
+    "workers": 2,
+    "container_cores": 1,
+    "container_memory_mib": 3072
+  }
+}

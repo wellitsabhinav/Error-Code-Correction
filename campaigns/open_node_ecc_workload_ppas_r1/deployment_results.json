@@ -1,0 +1,1395 @@
+{
+  "active_service_rate_hz": 100000000.0,
+  "campaign": "open_node_ecc_workload_ppas_r1",
+  "comparisons": [
+    {
+      "comparison_status": "PRIMARY",
+      "corner": "nominal",
+      "delta_hsiao_minus_extended_energy_j": {
+        "decode_clean": -1.6638150554999983e-14,
+        "decode_correct": -1.582142431200004e-14,
+        "decode_detect": -3.547000233099986e-14,
+        "encode": -1.9616563804999904e-14
+      },
+      "encode_fraction_at_clean_decode_crossover": null,
+      "mixes": {
+        "balanced": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 4397.945621695937,
+              "active_j_per_service": 1.114899896493e-12,
+              "clocked_idle_w": 7.35893700039e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8708.639635631529,
+              "operational_gco2e_per_billion_requests": 3.227214620677852e-07,
+              "operational_kgco2e": 0.0012730393514187922,
+              "operational_range_kgco2e": [
+                0.0003731657147327459,
+                0.0031141388569729603
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008726960648581208,
+                "0.1": 0.09872696064858122,
+                "1": 0.9987269606485812,
+                "10": 9.99872696064858
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.00688586114302704,
+                "0.1": 0.09688586114302705,
+                "1": 0.996885861143027,
+                "10": 9.996885861143028
+              }
+            },
+            "hsiao": {
+              "active_j": 4326.438635827991,
+              "active_j_per_service": 1.096772539313e-12,
+              "clocked_idle_w": 7.236580131575e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8563.841293507172,
+              "operational_gco2e_per_billion_requests": 3.1739540876464114e-07,
+              "operational_kgco2e": 0.00125202966895388,
+              "operational_range_kgco2e": [
+                0.00036698816331631837,
+                0.003063505515319564
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.00874797033104612,
+                "0.1": 0.09874797033104613,
+                "1": 0.9987479703310461,
+                "10": 9.998747970331046
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.006936494484680436,
+                "0.1": 0.09693649448468045,
+                "1": 0.9969364944846805,
+                "10": 9.99693649448468
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.1009682464912275e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            6.1775514164275525e-06,
+            5.063334165339613e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "decode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 4639.976737382399,
+              "active_j_per_service": 1.1762559224738e-12,
+              "clocked_idle_w": 7.35893700039e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8708.639635631529,
+              "operational_gco2e_per_billion_requests": 3.2868095754175426e-07,
+              "operational_kgco2e": 0.0012965477732149579,
+              "operational_range_kgco2e": [
+                0.0003761271359634296,
+                0.0032855185343926823
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008703452226785043,
+                "0.1": 0.09870345222678505,
+                "1": 0.998703452226785,
+                "10": 9.998703452226785
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.006714481465607318,
+                "0.1": 0.09671448146560732,
+                "1": 0.9967144814656074,
+                "10": 9.996714481465608
+              }
+            },
+            "hsiao": {
+              "active_j": 4573.1693302133635,
+              "active_j_per_service": 1.1593199305938001e-12,
+              "clocked_idle_w": 7.236580131575e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8563.841293507172,
+              "operational_gco2e_per_billion_requests": 3.234706212525416e-07,
+              "operational_kgco2e": 0.0012759945596549007,
+              "operational_range_kgco2e": [
+                0.00037000708720361195,
+                0.0032382129147933013
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008724005440345099,
+                "0.1": 0.09872400544034511,
+                "1": 0.9987240054403451,
+                "10": 9.998724005440344
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.006761787085206699,
+                "0.1": 0.0967617870852067,
+                "1": 0.9967617870852067,
+                "10": 9.996761787085207
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.0553213560057203e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            6.120048759817665e-06,
+            4.730561959938101e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "encode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 4155.914506009475,
+              "active_j_per_service": 1.0535438705122e-12,
+              "clocked_idle_w": 7.35893700039e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8708.639635631529,
+              "operational_gco2e_per_billion_requests": 3.167619665938161e-07,
+              "operational_kgco2e": 0.0012495309296226265,
+              "operational_range_kgco2e": [
+                0.00037020429350206223,
+                0.002942759179553238
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008750469070377374,
+                "0.1": 0.09875046907037738,
+                "1": 0.9987504690703773,
+                "10": 9.998750469070377
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007057240820446762,
+                "0.1": 0.09705724082044677,
+                "1": 0.9970572408204468,
+                "10": 9.997057240820446
+              }
+            },
+            "hsiao": {
+              "active_j": 4079.707941442619,
+              "active_j_per_service": 1.0342251480321999e-12,
+              "clocked_idle_w": 7.236580131575e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8563.841293507172,
+              "operational_gco2e_per_billion_requests": 3.1132019627674073e-07,
+              "operational_kgco2e": 0.0012280647782528591,
+              "operational_range_kgco2e": [
+                0.00036396923942902485,
+                0.002888798115845827
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008771935221747141,
+                "0.1": 0.09877193522174714,
+                "1": 0.9987719352217471,
+                "10": 9.998771935221747
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007111201884154173,
+                "0.1": 0.09711120188415417,
+                "1": 0.9971112018841541,
+                "10": 9.997111201884154
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.1466151369767348e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            6.235054073037386e-06,
+            5.3961063707410814e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "fault_stress": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 4731.714557108556,
+              "active_j_per_service": 1.1995118911726e-12,
+              "clocked_idle_w": 7.35893700039e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8708.639635631529,
+              "operational_gco2e_per_billion_requests": 3.309398039710623e-07,
+              "operational_kgco2e": 0.0013054582447246494,
+              "operational_range_kgco2e": [
+                0.0003772496128244032,
+                0.0033504771158844285
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008694541755275351,
+                "0.1": 0.09869454175527535,
+                "1": 0.9986945417552754,
+                "10": 9.998694541755276
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.006649522884115572,
+                "0.1": 0.09664952288411557,
+                "1": 0.9966495228841156,
+                "10": 9.996649522884116
+              }
+            },
+            "hsiao": {
+              "active_j": 4659.411593375898,
+              "active_j_per_service": 1.1811827498608e-12,
+              "clocked_idle_w": 7.236580131575e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 8563.841293507172,
+              "operational_gco2e_per_billion_requests": 3.255941514256114e-07,
+              "operational_kgco2e": 0.0012843712491286095,
+              "operational_range_kgco2e": [
+                0.0003710623220579709,
+                0.003299280150709732
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.00871562875087139,
+                "0.1": 0.09871562875087139,
+                "1": 0.9987156287508714,
+                "10": 9.99871562875087
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.006700719849290268,
+                "0.1": 0.09670071984929027,
+                "1": 0.9967007198492903,
+                "10": 9.99670071984929
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.1086995596039876e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            6.187290766432308e-06,
+            5.1196965174696556e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        }
+      },
+      "platform": "asap7"
+    },
+    {
+      "comparison_status": "PRIMARY",
+      "corner": "ss_fixed_tt_rc",
+      "delta_hsiao_minus_extended_energy_j": {
+        "decode_clean": -1.3848039088800159e-14,
+        "decode_correct": -1.3550670701100012e-14,
+        "decode_detect": -2.8479116736299877e-14,
+        "encode": -1.5340920072099917e-14
+      },
+      "encode_fraction_at_clean_decode_crossover": null,
+      "mixes": {
+        "balanced": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 3587.0190240385186,
+              "active_j_per_service": 9.093261905946e-13,
+              "clocked_idle_w": 6.20125210844e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7338.62375764898,
+              "operational_gco2e_per_billion_requests": 2.6902044608188806e-07,
+              "operational_kgco2e": 0.001061204953659224,
+              "operational_range_kgco2e": [
+                0.0003124841715779061,
+                0.002539930295716574
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008938795046340776,
+                "0.1": 0.09893879504634079,
+                "1": 0.9989387950463408,
+                "10": 9.99893879504634
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.0074600697042834264,
+                "0.1": 0.09746006970428343,
+                "1": 0.9974600697042835,
+                "10": 9.997460069704283
+              }
+            },
+            "hsiao": {
+              "active_j": 3529.4481804375177,
+              "active_j_per_service": 8.9473171101415e-13,
+              "clocked_idle_w": 6.098969970481e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7217.58205276692,
+              "operational_gco2e_per_billion_requests": 2.646224963750504e-07,
+              "operational_kgco2e": 0.0010438563614506614,
+              "operational_range_kgco2e": [
+                0.0003070732836193586,
+                0.002499164989251176
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008956143638549338,
+                "0.1": 0.09895614363854935,
+                "1": 0.9989561436385493,
+                "10": 9.99895614363855
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.0075008350107488245,
+                "0.1": 0.09750083501074883,
+                "1": 0.9975008350107488,
+                "10": 9.997500835010749
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 1.73485922085625e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            5.147511463071328e-06,
+            4.0765306465398096e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "decode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 3773.0610341357656,
+              "active_j_per_service": 9.564887150190802e-13,
+              "clocked_idle_w": 6.20125210844e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7338.62375764898,
+              "operational_gco2e_per_billion_requests": 2.736013302958787e-07,
+              "operational_kgco2e": 0.0010792751676181526,
+              "operational_range_kgco2e": [
+                0.0003147605266529072,
+                0.0026716646786555287
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008920724832381847,
+                "0.1": 0.09892072483238186,
+                "1": 0.9989207248323818,
+                "10": 9.998920724832383
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007328335321344472,
+                "0.1": 0.09732833532134448,
+                "1": 0.9973283353213445,
+                "10": 9.997328335321345
+              }
+            },
+            "hsiao": {
+              "active_j": 3717.8457775806933,
+              "active_j_per_service": 9.4249138783195e-13,
+              "clocked_idle_w": 6.098969970481e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7217.58205276692,
+              "operational_gco2e_per_billion_requests": 2.692613818518081e-07,
+              "operational_kgco2e": 0.0010621553729908274,
+              "operational_range_kgco2e": [
+                0.000309378460961566,
+                0.002632567338504794
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008937844627009172,
+                "0.1": 0.09893784462700918,
+                "1": 0.9989378446270092,
+                "10": 9.99893784462701
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007367432661495206,
+                "0.1": 0.09736743266149521,
+                "1": 0.9973674326614952,
+                "10": 9.997367432661495
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 1.7119794627325213e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            5.1186891958651735e-06,
+            3.9097340150734926e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "encode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 3400.9770139412726,
+              "active_j_per_service": 8.6216366617012e-13,
+              "clocked_idle_w": 6.20125210844e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7338.62375764898,
+              "operational_gco2e_per_billion_requests": 2.6443956186789754e-07,
+              "operational_kgco2e": 0.0010431347397002954,
+              "operational_range_kgco2e": [
+                0.000310207816502905,
+                0.00240819591277762
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008956865260299705,
+                "0.1": 0.0989568652602997,
+                "1": 0.9989568652602997,
+                "10": 9.9989568652603
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.00759180408722238,
+                "0.1": 0.09759180408722239,
+                "1": 0.9975918040872224,
+                "10": 9.997591804087222
+              }
+            },
+            "hsiao": {
+              "active_j": 3341.0505832943422,
+              "active_j_per_service": 8.469720341963501e-13,
+              "clocked_idle_w": 6.098969970481e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7217.58205276692,
+              "operational_gco2e_per_billion_requests": 2.599836108982927e-07,
+              "operational_kgco2e": 0.0010255573499104952,
+              "operational_range_kgco2e": [
+                0.0003047681062771513,
+                0.0023657626399975584
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008974442650089506,
+                "0.1": 0.0989744426500895,
+                "1": 0.9989744426500895,
+                "10": 9.99897444265009
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007634237360002441,
+                "0.1": 0.09763423736000244,
+                "1": 0.9976342373600025,
+                "10": 9.997634237360002
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 1.757738978980022e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            5.1763337302775905e-06,
+            4.24332727800617e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "fault_stress": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 3843.473030221,
+              "active_j_per_service": 9.7433848713996e-13,
+              "clocked_idle_w": 6.20125210844e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7338.62375764898,
+              "operational_gco2e_per_billion_requests": 2.7533507420228904e-07,
+              "operational_kgco2e": 0.0010861142672057694,
+              "operational_range_kgco2e": [
+                0.0003156220670358873,
+                0.002721522669605745
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008913885732794231,
+                "0.1": 0.09891388573279424,
+                "1": 0.9989138857327943,
+                "10": 9.998913885732794
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007278477330394256,
+                "0.1": 0.09727847733039426,
+                "1": 0.9972784773303942,
+                "10": 9.997278477330394
+              }
+            },
+            "hsiao": {
+              "active_j": 3783.190069913696,
+              "active_j_per_service": 9.590564732207001e-13,
+              "clocked_idle_w": 6.098969970481e-05,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 7217.58205276692,
+              "operational_gco2e_per_billion_requests": 2.7087034445690023e-07,
+              "operational_kgco2e": 0.0010685022477791343,
+              "operational_range_kgco2e": [
+                0.00031017799441853533,
+                0.002678836941937756
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.008931497752220866,
+                "0.1": 0.09893149775222088,
+                "1": 0.9989314977522209,
+                "10": 9.99893149775222
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": 0.007321163058062245,
+                "0.1": 0.09732116305806225,
+                "1": 0.9973211630580623,
+                "10": 9.997321163058063
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 1.761201942663518e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            5.180696121875883e-06,
+            4.2685727667989004e-05
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        }
+      },
+      "platform": "asap7"
+    },
+    {
+      "comparison_status": "PRIMARY",
+      "corner": "nominal",
+      "delta_hsiao_minus_extended_energy_j": {
+        "decode_clean": -6.11925497700013e-14,
+        "decode_correct": 1.0723248123999806e-13,
+        "decode_detect": -1.557823270599997e-13,
+        "encode": 4.9429945649997406e-14
+      },
+      "encode_fraction_at_clean_decode_crossover": 0.5531655160885,
+      "mixes": {
+        "balanced": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 152027.46173716625,
+              "active_j_per_service": 3.853967646137e-11,
+              "clocked_idle_w": 0.00311682629399,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368848.34045707056,
+              "operational_gco2e_per_billion_requests": 1.2825445921993798e-05,
+              "operational_kgco2e": 0.050592536528488934,
+              "operational_range_kgco2e": [
+                0.015399521095708095,
+                0.10764904040357674
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04940746347151107,
+                "1": 0.9494074634715111,
+                "10": 9.94940746347151
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8923509595964233,
+                "10": 9.892350959596424
+              }
+            },
+            "hsiao": {
+              "active_j": 152004.26176493015,
+              "active_j_per_service": 3.853379515931e-11,
+              "clocked_idle_w": 0.003113682148978,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368476.2591922055,
+              "operational_gco2e_per_billion_requests": 1.2815712972010207e-05,
+              "operational_kgco2e": 0.05055414296068866,
+              "operational_range_kgco2e": [
+                0.015385579198391734,
+                0.10763261274820403
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04944585703931135,
+                "1": 0.9494458570393114,
+                "10": 9.949445857039311
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.892367387251796,
+                "10": 9.892367387251795
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 3.8393567800276696e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            2.8386800654291167e-06,
+            0.00024085244985336263
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "decode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 156976.13521214237,
+              "active_j_per_service": 3.9794188458474e-11,
+              "clocked_idle_w": 0.00311682629399,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368848.34045707056,
+              "operational_gco2e_per_billion_requests": 1.294729635883794e-05,
+              "operational_kgco2e": 0.051073199946708024,
+              "operational_range_kgco2e": [
+                0.015460071602410301,
+                0.11115314383834177
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04892680005329198,
+                "1": 0.948926800053292,
+                "10": 9.948926800053291
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8888468561616583,
+                "10": 9.888846856161658
+              }
+            },
+            "hsiao": {
+              "active_j": 156778.386216833,
+              "active_j_per_service": 3.9744058158246e-11,
+              "clocked_idle_w": 0.003113682148978,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368476.2591922055,
+              "operational_gco2e_per_billion_requests": 1.293326551471772e-05,
+              "operational_kgco2e": 0.05101785247590699,
+              "operational_range_kgco2e": [
+                0.015443993974812904,
+                0.11101311986278774
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.048982147524093016,
+                "1": 0.948982147524093,
+                "10": 9.948982147524093
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8889868801372123,
+                "10": 9.888986880137212
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 5.5347470801034304e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            1.607762759739742e-05,
+            0.00025321208187149835
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "encode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 147078.7882621901,
+              "active_j_per_service": 3.7285164464266e-11,
+              "clocked_idle_w": 0.00311682629399,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368848.34045707056,
+              "operational_gco2e_per_billion_requests": 1.2703595485149655e-05,
+              "operational_kgco2e": 0.05011187311026984,
+              "operational_range_kgco2e": [
+                0.015338970589005886,
+                0.1041449369688117
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04988812688973016,
+                "1": 0.9498881268897301,
+                "10": 9.94988812688973
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8958550630311883,
+                "10": 9.895855063031188
+              }
+            },
+            "hsiao": {
+              "active_j": 147230.1373130273,
+              "active_j_per_service": 3.7323532160374e-11,
+              "clocked_idle_w": 0.003113682148978,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368476.2591922055,
+              "operational_gco2e_per_billion_requests": 1.2698160429302693e-05,
+              "operational_kgco2e": 0.05009043344547034,
+              "operational_range_kgco2e": [
+                0.015327164421970563,
+                0.1042521056336203
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04990956655452967,
+                "1": 0.9499095665545296,
+                "10": 9.94990956655453
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8957478943663797,
+                "10": 9.89574789436638
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.143966479950521e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            -0.00010716866480860177,
+            0.00022849281783526854
+          ],
+          "primary_pareto": [
+            "extended_hamming",
+            "hsiao"
+          ]
+        },
+        "fault_stress": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 158160.56818874768,
+              "active_j_per_service": 4.0094447787854e-11,
+              "clocked_idle_w": 0.00311682629399,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368848.34045707056,
+              "operational_gco2e_per_billion_requests": 1.2976460472482087e-05,
+              "operational_kgco2e": 0.05118824362580009,
+              "operational_range_kgco2e": [
+                0.015474563974406738,
+                0.11199182832269071
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04881175637419992,
+                "1": 0.9488117563741999,
+                "10": 9.9488117563742
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8880081716773093,
+                "10": 9.88800817167731
+              }
+            },
+            "hsiao": {
+              "active_j": 158324.1380958858,
+              "active_j_per_service": 4.0135913528503e-11,
+              "clocked_idle_w": 0.003113682148978,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 368476.2591922055,
+              "operational_gco2e_per_billion_requests": 1.2971326328927356e-05,
+              "operational_kgco2e": 0.051167990969719745,
+              "operational_range_kgco2e": [
+                0.015462907338158824,
+                0.1121076504468064
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.04883200903028026,
+                "1": 0.9488320090302802,
+                "10": 9.94883200903028
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8878923495531936,
+                "10": 9.887892349553194
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 2.0252656080341214e-05,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            -0.00011582212411569148,
+            0.0002276274719045096
+          ],
+          "primary_pareto": [
+            "extended_hamming",
+            "hsiao"
+          ]
+        }
+      },
+      "platform": "ihp-sg13g2"
+    },
+    {
+      "comparison_status": "PRIMARY",
+      "corner": "nominal",
+      "delta_hsiao_minus_extended_energy_j": {
+        "decode_clean": -4.633190110300018e-13,
+        "decode_correct": -1.1954223736999996e-13,
+        "decode_detect": -4.711118526700032e-13,
+        "encode": -4.326179623599971e-13
+      },
+      "encode_fraction_at_clean_decode_crossover": null,
+      "mixes": {
+        "balanced": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 143055.44191400235,
+              "active_j_per_service": 3.6265227245165e-11,
+              "clocked_idle_w": 0.002848664531484,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 337113.809320348,
+              "operational_gco2e_per_billion_requests": 1.1823134688091973e-05,
+              "operational_kgco2e": 0.04663871940411641,
+              "operational_range_kgco2e": [
+                0.014124858056351493,
+                0.10129604790202959
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.053361280595883596,
+                "1": 0.9533612805958835,
+                "10": 9.953361280595884
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8987039520979704,
+                "10": 9.89870395209797
+              }
+            },
+            "hsiao": {
+              "active_j": 141288.34062453662,
+              "active_j_per_service": 3.581725875847e-11,
+              "clocked_idle_w": 0.002792885294184,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 330512.8385990287,
+              "operational_gco2e_per_billion_requests": 1.1617088919420132e-05,
+              "operational_kgco2e": 0.045825930660436595,
+              "operational_range_kgco2e": [
+                0.01386093273254314,
+                0.10004478213771799
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05417406933956341,
+                "1": 0.9541740693395634,
+                "10": 9.954174069339564
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.899955217862282,
+                "10": 9.899955217862281
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 0.000812788743679814,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            0.0002162172934066682,
+            0.001527355730029975
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "decode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 148455.03982154006,
+              "active_j_per_service": 3.763405070640101e-11,
+              "clocked_idle_w": 0.002848664531484,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 337113.809320348,
+              "operational_gco2e_per_billion_requests": 1.1956088168887019e-05,
+              "operational_kgco2e": 0.047163180999808624,
+              "operational_range_kgco2e": [
+                0.014190925941198381,
+                0.10511944616619656
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05283681900019138,
+                "1": 0.9528368190001913,
+                "10": 9.952836819000192
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8948805538338034,
+                "10": 9.894880553833804
+              }
+            },
+            "hsiao": {
+              "active_j": 146639.49596139885,
+              "active_j_per_service": 3.7173801800238e-11,
+              "clocked_idle_w": 0.002792885294184,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 330512.8385990287,
+              "operational_gco2e_per_billion_requests": 1.1748849606140459e-05,
+              "operational_kgco2e": 0.046345687041342266,
+              "operational_range_kgco2e": [
+                0.01392640788840615,
+                0.103833878729093
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05365431295865774,
+                "1": 0.9536543129586578,
+                "10": 9.953654312958658
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.896166121270907,
+                "10": 9.896166121270907
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 0.0008174939584663574,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            0.00022214458324543163,
+            0.0015307858973091643
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "encode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 137655.84400646476,
+              "active_j_per_service": 3.489640378392901e-11,
+              "clocked_idle_w": 0.002848664531484,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 337113.809320348,
+              "operational_gco2e_per_billion_requests": 1.1690181207296928e-05,
+              "operational_kgco2e": 0.046114257808424194,
+              "operational_range_kgco2e": [
+                0.014058790171504602,
+                0.09747264963786266
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05388574219157581,
+                "1": 0.9538857421915758,
+                "10": 9.953885742191575
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.0025273503621373455,
+                "1": 0.9025273503621374,
+                "10": 9.902527350362137
+              }
+            },
+            "hsiao": {
+              "active_j": 135937.1852876744,
+              "active_j_per_service": 3.4460715716702004e-11,
+              "clocked_idle_w": 0.002792885294184,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 330512.8385990287,
+              "operational_gco2e_per_billion_requests": 1.1485328232699802e-05,
+              "operational_kgco2e": 0.04530617427953091,
+              "operational_range_kgco2e": [
+                0.013795457576680126,
+                0.09625568554634294
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.054693825720469096,
+                "1": 0.9546938257204691,
+                "10": 9.954693825720469
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.003744314453657069,
+                "1": 0.9037443144536571,
+                "10": 9.903744314453657
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 0.0008080835288932844,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            0.00021029000356791866,
+            0.001523925562750772
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        },
+        "fault_stress": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 150204.73286580457,
+              "active_j_per_service": 3.8077606121075e-11,
+              "clocked_idle_w": 0.002848664531484,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 337113.809320348,
+              "operational_gco2e_per_billion_requests": 1.1999170595493842e-05,
+              "operational_kgco2e": 0.04733312824804455,
+              "operational_range_kgco2e": [
+                0.01421233466839351,
+                0.10635838533589424
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05266687175195545,
+                "1": 0.9526668717519554,
+                "10": 9.952666871751955
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8936416146641057,
+                "10": 9.893641614664105
+              }
+            },
+            "hsiao": {
+              "active_j": 149199.77270685558,
+              "active_j_per_service": 3.7822843994944e-11,
+              "clocked_idle_w": 0.002792885294184,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 330512.8385990287,
+              "operational_gco2e_per_billion_requests": 1.1811890912351782e-05,
+              "operational_kgco2e": 0.046594366081954074,
+              "operational_range_kgco2e": [
+                0.013957734678306355,
+                0.10564678365868073
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": 0.05340563391804593,
+                "1": 0.9534056339180459,
+                "10": 9.953405633918045
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.8943532163413193,
+                "10": 9.894353216341319
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": 0.0007387621660904786,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": [
+            0.00012296395619470699,
+            0.0014733893213201565
+          ],
+          "primary_pareto": [
+            "hsiao"
+          ]
+        }
+      },
+      "platform": "sky130hd"
+    },
+    {
+      "comparison_status": "DIAGNOSTIC",
+      "corner": "nominal",
+      "delta_hsiao_minus_extended_energy_j": {
+        "decode_clean": 1.2421607971200045e-11,
+        "decode_correct": 1.9984170794500085e-11,
+        "decode_detect": 1.0444670915599951e-11,
+        "encode": 1.9207149744000008e-11
+      },
+      "encode_fraction_at_clean_decode_crossover": null,
+      "mixes": {
+        "balanced": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 2793912.8097630693,
+              "active_j_per_service": 7.082700356841e-10,
+              "clocked_idle_w": 0.04462714120746,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5281220.517632024,
+              "operational_gco2e_per_billion_requests": 0.000198832783874984,
+              "operational_kgco2e": 0.7843356825516493,
+              "operational_range_kgco2e": [
+                0.2280438539874567,
+                1.9783401597681725
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.21566431744835068,
+                "10": 9.21566431744835
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 8.021659840231827
+              }
+            },
+            "hsiao": {
+              "active_j": 2856295.7900426444,
+              "active_j_per_service": 7.240844145417001e-10,
+              "clocked_idle_w": 0.04631945490837,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5481490.613311415,
+              "operational_gco2e_per_billion_requests": 0.00020530005075082336,
+              "operational_kgco2e": 0.8098471101967729,
+              "operational_range_kgco2e": [
+                0.23615849088573673,
+                2.022512889404491
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.1901528898032271,
+                "10": 9.190152889803228
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 7.97748711059551
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": null,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": null,
+          "primary_pareto": []
+        },
+        "decode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 2982741.171426184,
+              "active_j_per_service": 7.5613891333338e-10,
+              "clocked_idle_w": 0.04462714120746,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5281220.517632024,
+              "operational_gco2e_per_billion_requests": 0.00020348227600122,
+              "operational_kgco2e": 0.8026765341420126,
+              "operational_range_kgco2e": [
+                0.23035430203707352,
+                2.1120475288299327
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.19732346585798743,
+                "10": 9.197323465857988
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 7.887952471170067
+              }
+            },
+            "hsiao": {
+              "active_j": 3034417.3810532936,
+              "active_j_per_service": 7.692390754818601e-10,
+              "clocked_idle_w": 0.04631945490837,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5481490.613311415,
+              "operational_gco2e_per_billion_requests": 0.0002096859116862382,
+              "operational_kgco2e": 0.8271480158287039,
+              "operational_range_kgco2e": [
+                0.23833793405264525,
+                2.148638907219646
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.1728519841712961,
+                "10": 9.172851984171295
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 7.851361092780354
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": null,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": null,
+          "primary_pareto": []
+        },
+        "encode_heavy": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 2605084.448099955,
+              "active_j_per_service": 6.604011580348201e-10,
+              "clocked_idle_w": 0.04462714120746,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5281220.517632024,
+              "operational_gco2e_per_billion_requests": 0.00019418329174874797,
+              "operational_kgco2e": 0.7659948309612862,
+              "operational_range_kgco2e": [
+                0.2257334059378399,
+                1.8446327907064128
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.23400516903871382,
+                "10": 9.234005169038713
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 8.155367209293587
+              }
+            },
+            "hsiao": {
+              "active_j": 2678174.199031995,
+              "active_j_per_service": 6.789297536015401e-10,
+              "clocked_idle_w": 0.04631945490837,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5481490.613311415,
+              "operational_gco2e_per_billion_requests": 0.00020091418981540854,
+              "operational_kgco2e": 0.792546204564842,
+              "operational_range_kgco2e": [
+                0.23397904771882824,
+                1.8963868715893346
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.20745379543515796,
+                "10": 9.207453795435159
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 8.103613128410665
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": null,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": null,
+          "primary_pareto": []
+        },
+        "fault_stress": {
+          "architecture": {
+            "extended_hamming": {
+              "active_j": 3030928.6342553226,
+              "active_j_per_service": 7.683546617627e-10,
+              "clocked_idle_w": 0.04462714120746,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5281220.517632024,
+              "operational_gco2e_per_billion_requests": 0.0002046687885941063,
+              "operational_kgco2e": 0.8073569703671711,
+              "operational_range_kgco2e": [
+                0.23094390959670588,
+                2.1461685624495552
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.19264302963282887,
+                "10": 9.192643029632828
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 7.853831437550445
+              }
+            },
+            "hsiao": {
+              "active_j": 3099724.226463552,
+              "active_j_per_service": 7.857946678996e-10,
+              "clocked_idle_w": 0.04631945490837,
+              "completed_requests": 3944700000000000.0,
+              "idle_j": 5481490.613311415,
+              "operational_gco2e_per_billion_requests": 0.00021129395224142787,
+              "operational_kgco2e": 0.8334912534067606,
+              "operational_range_kgco2e": [
+                0.23913700932013052,
+                2.1948819948820146
+              ],
+              "reference_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": 0.16650874659323944,
+                "10": 9.166508746593239
+              },
+              "robust_max_embodied_kgco2e": {
+                "0.001": null,
+                "0.01": null,
+                "0.1": null,
+                "1": null,
+                "10": 7.805118005117985
+              }
+            }
+          },
+          "extra_hsiao_embodied_to_tie_kgco2e": null,
+          "extra_hsiao_embodied_to_tie_range_kgco2e": null,
+          "primary_pareto": []
+        }
+      },
+      "platform": "gf180"
+    }
+  ],
+  "deployment_seconds": 157788000.0,
+  "field_fault_rate": null,
+  "foundry_signoff_pass": null,
+  "full_lifecycle_kgco2e": null,
+  "grid_kgco2e_per_kwh": {
+    "grid_high": 0.63728049693231,
+    "grid_low": 0.11012134121912,
+    "grid_mid": 0.34966710055508
+  },
+  "marginal_embodied_kgco2e": null,
+  "reference_grid": "grid_mid",
+  "reference_idle_anchor": "idle_zero",
+  "reference_utilization": 0.25,
+  "scenarios_per_case_and_mix": 24,
+  "silicon_measured_fmax_hz": null,
+  "source_sha256": "6706efbd7448833297ca305cb3969120b496323e869fcba8576d491191c5ae5f",
+  "whole_memory_energy_j": null
+}

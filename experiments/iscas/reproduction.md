@@ -1,30 +1,30 @@
 # Reproduce GREENS ISCAS claims from frozen evidence
 
-This workflow verifies and derives the supplied headline claim set. It does not regenerate RTL-to-GDS, install a PDK, or require a C++ compiler. The manuscript PDF/source is outside the repository; original publication numbering/layout cannot be checked here.
+This workflow checks the reported ISCAS results from retained campaign files. The numerical check uses Python’s standard library.
 
-## Environment and clone
+## Sparse checkout
 
-Use Python 3.10–3.12. This claim-reproduction command consumes repository-contained files and needs no development branches or historical checkout. The repository retains substantial physical evidence (about 11.1 GB of uncompressed tracked files in the original inventory), so allow sufficient disk space.
+Use Python 3.10–3.12. The checkout below fetches the reproduction script, reference tables, and the two campaigns used by the check.
 
 ```bash
-git -c core.longpaths=true clone --depth 1 https://github.com/wellitsabhinav/Error-Code-Correction.git GREENS
+git clone --depth 1 --filter=blob:none --sparse --config core.longpaths=true https://github.com/wellitsabhinav/Error-Code-Correction.git GREENS
 cd GREENS
-git config core.longpaths true
+git sparse-checkout set scripts experiments/iscas campaigns/iscas_sustainability_extension/green_v3_2_matched_openram_orfs_validation campaigns/iscas_sustainability_extension/green_v3_3_activity_complete_e5
+python scripts/reproduce_iscas.py --check
+```
+
+This materializes about 130 MB of tracked files. Git uses the repository attributes for campaign line endings and enables long paths for this clone. Use the full checkout to follow links to other campaigns or run the full repository checks.
+
+## Generate tables and the figure
+
+The figure requires the plotting dependencies. Run from the root.
+
+```bash
 python -m venv .venv
 # Bash/WSL: source .venv/bin/activate
 # PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-```
-
-The clone command supports retained long paths without changing global settings. Git attributes preserve the exact campaign bytes. Do not bulk-normalize or reseal evidence. Full historical development validators separately require complete Git history and the authorized mixed-newline restoration helper; neither is needed for this claim command.
-
-## Exact commands
-
-Run from the root:
-
-```bash
 python scripts/reproduce_iscas.py
-python scripts/reproduce_iscas.py --check
 ```
 
 Equivalent analysis target: `make reproduce-iscas`. To intentionally refresh reviewer derivations after a documented analysis change:
@@ -34,6 +34,29 @@ python scripts/reproduce_iscas.py --output experiments/iscas/generated
 ```
 
 Frozen campaigns are read-only inputs to this entry point. Its default output is ignored `tmp/reproduce-iscas/`; `experiments/iscas/generated/` intentionally tracks small reviewer derivations. `--check` uses a temporary directory and compares CSV/JSON bytes; SVG styling is excluded from byte comparison because plotting-library versions may differ.
+
+## Export separate archives
+
+A maintainer can export the artifact from an ISCAS sparse checkout or a full checkout. The exporter uses tracked files from the current revision, copies the materialized campaign bytes, and runs the numerical check on the two extracted archives before saving the export.
+
+```bash
+python scripts/export_iscas_artifact.py --output tmp/iscas-artifact
+```
+
+| File | Contents |
+|---|---|
+| `greens-iscas-reproducer.zip` | Python reproducer, reference tables, license, and environment requirements |
+| `greens-iscas-evidence.zip` | The two complete ISCAS campaign directories, including files from failed and partial runs |
+| `SHA256SUMS` | SHA-256 digests of both ZIP files |
+
+Extract both ZIPs into the same empty directory. Then run the check from that directory. The archives record their GREENS source revision and use repository-relative paths.
+
+```bash
+python -m zipfile -e tmp/iscas-artifact/greens-iscas-reproducer.zip tmp/iscas-review
+python -m zipfile -e tmp/iscas-artifact/greens-iscas-evidence.zip tmp/iscas-review
+cd tmp/iscas-review
+python scripts/reproduce_iscas.py --check
+```
 
 ## Expected outputs
 
@@ -58,6 +81,8 @@ Negative Hsiao-minus-Extended-Hamming energy favors Hsiao within the ECC-logic b
 The 46/23 historical aggregate includes six read records from seed 11. Its Hsiao hold failure and incomplete idle/write activity exclude that pair from primary decisions. The historical setup-only `timing_feasible` flag is preserved.
 
 ## Additional inexpensive checks
+
+Run these from a full checkout with the repository dependencies installed.
 
 ```bash
 python scripts/check_artifact.py

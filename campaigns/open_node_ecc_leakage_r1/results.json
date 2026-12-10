@@ -1,0 +1,1347 @@
+{
+  "asap7_device_sweeps": [
+    {
+      "artifacts": {
+        "solver.command.json": "b18b34d803c08000df0bd678f456d56b8db2f9f3e193aadb18ff3ad3431c0302",
+        "solver.log": "d712b4834df65792a0efdc78130b8cf9b80c777705f6c3b0d2249e98e3ebc31a",
+        "sweep.cir": "1830811f2cdbeb3847169d94133e8a0e09c08a1e97c12261db0870e259db2d73",
+        "sweep.cir.csv": "bb9b27099b707bd5d810ccd76c505aed0964db33d9fd9cd33d56b0f360fe37ea"
+      },
+      "corner": "TT",
+      "drain_v": 0.7,
+      "exit_code": 0,
+      "fins": 1,
+      "model": "nmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": 2.521661690924139e-11,
+          "gate_into_device_a": -1.256133337711079e-13,
+          "gate_v": 0.0,
+          "model_gidl_a": 6.03700709767032e-12
+        },
+        {
+          "drain_into_device_a": 2.879108456882297e-06,
+          "gate_into_device_a": 6.211069706669483e-15,
+          "gate_v": 0.35,
+          "model_gidl_a": 2.753427577433651e-12
+        },
+        {
+          "drain_into_device_a": 3.785012683010574e-05,
+          "gate_into_device_a": 2.888174418547513e-13,
+          "gate_v": 0.7,
+          "model_gidl_a": 9.34409935926569e-90
+        }
+      ],
+      "status": "MODEL_PORT_WARNING",
+      "temperature_c": 25
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "f3b39f31996bb77e5cf94c0b891968d1fd41cb0d38e43f88a9e9b0a49bd7bf8a",
+        "solver.log": "9281f4a666ce79dc047c47a59a0fd093a3df72df6a083fd62b503f5db20f2b0f",
+        "sweep.cir": "d0fcf372031c7d58bea5eccc9a47f7ef00d97eefa5686944f79ab90a196e7c6b",
+        "sweep.cir.csv": "21ccd92f87239684baf540baf18948e25191b095fe87f4612f88b27a7615706f"
+      },
+      "corner": "TT",
+      "drain_v": 0.7,
+      "exit_code": 0,
+      "fins": 2,
+      "model": "nmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": 5.043323380280103e-11,
+          "gate_into_device_a": -2.512266675421897e-13,
+          "gate_v": 0.0,
+          "model_gidl_a": 1.207401419533938e-11
+        },
+        {
+          "drain_into_device_a": 5.758216586015408e-06,
+          "gate_into_device_a": 1.242213871516644e-14,
+          "gate_v": 0.35,
+          "model_gidl_a": 5.506855060660588e-12
+        },
+        {
+          "drain_into_device_a": 7.570024491086664e-05,
+          "gate_into_device_a": 5.776347773607656e-13,
+          "gate_v": 0.7,
+          "model_gidl_a": 1.868819692048267e-89
+        }
+      ],
+      "status": "MODEL_PORT_WARNING",
+      "temperature_c": 25
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "58ab6957ea22a6b01aacd23a5f0d4033730c8b622b85054b9a1ba8a8cb281365",
+        "solver.log": "47ea6b7fb560f422cf521968751d8f7b4854ec7803545279508c80f64bcc5930",
+        "sweep.cir": "c96c266abee6b5aa7527a7418d6ecb17f904ff97fb1e6fa4c85787f6eb2fbf57",
+        "sweep.cir.csv": "9a21f4b5ee2b5d8119b51d9656ca17fb795aa7bcf9db570c76e7f3978f839d63"
+      },
+      "corner": "TT",
+      "drain_v": -0.7,
+      "exit_code": 0,
+      "fins": 1,
+      "model": "pmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": -2.259698098004113e-11,
+          "gate_into_device_a": 1.218441629626297e-14,
+          "gate_v": 0.0,
+          "model_gidl_a": -1.868820051657939e-89
+        },
+        {
+          "drain_into_device_a": -2.320294778612632e-06,
+          "gate_into_device_a": -1.090949941266769e-13,
+          "gate_v": -0.35,
+          "model_gidl_a": -1.868820040635616e-89
+        },
+        {
+          "drain_into_device_a": -3.287712245697455e-05,
+          "gate_into_device_a": -2.764602519102316e-13,
+          "gate_v": -0.7,
+          "model_gidl_a": -1.868819895477117e-89
+        }
+      ],
+      "status": "DEVICE_MODEL_ESTIMATE",
+      "temperature_c": 25
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "4e0f30cc4c6c29f2dc521dac07de937f9b92c6f737922019a532d7766aecd06d",
+        "solver.log": "b6a0ced116c83e90301f3d4d7c2e23a94a28da8f9677566aa0a3d230db5c7641",
+        "sweep.cir": "09cfbae181146678e8c8fd89d8d9d0b5bc4f5f3daad423c5f6c5114bf0aa03c3",
+        "sweep.cir.csv": "320f08b8cbbca19a8bfd8f7656675001fd4007ed2067b7debd73818b69262d52"
+      },
+      "corner": "TT",
+      "drain_v": -0.7,
+      "exit_code": 0,
+      "fins": 2,
+      "model": "pmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": -4.51939619530133e-11,
+          "gate_into_device_a": 2.436883259252752e-14,
+          "gate_v": 0.0,
+          "model_gidl_a": -3.737640103315662e-89
+        },
+        {
+          "drain_into_device_a": -4.640589363926925e-06,
+          "gate_into_device_a": -2.181899823196496e-13,
+          "gate_v": -0.35,
+          "model_gidl_a": -3.737640059226372e-89
+        },
+        {
+          "drain_into_device_a": -6.575423671652404e-05,
+          "gate_into_device_a": -5.52920532707334e-13,
+          "gate_v": -0.7,
+          "model_gidl_a": -3.737639478592447e-89
+        }
+      ],
+      "status": "DEVICE_MODEL_ESTIMATE",
+      "temperature_c": 25
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "4e0f30cc4c6c29f2dc521dac07de937f9b92c6f737922019a532d7766aecd06d",
+        "solver.log": "f5c12bdb42a0f71d5b2ad24555ab0541ce16eea58bcd84f41a874511bc2c442c",
+        "sweep.cir": "f2aa13c34c843278ba005bb0510aa9415e9b5852c20a63ffaeb71eb1dfdf8d8f",
+        "sweep.cir.csv": "e9610fb39b112261f20cef993cf180e67cd95f7ad7c06e068d7ae61716771327"
+      },
+      "corner": "SS",
+      "drain_v": 0.63,
+      "exit_code": 0,
+      "fins": 1,
+      "model": "nmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": 2.394924529090218e-10,
+          "gate_into_device_a": -1.530316680281914e-13,
+          "gate_v": 0.0,
+          "model_gidl_a": 3.369842546696012e-12
+        },
+        {
+          "drain_into_device_a": 1.524304583684478e-06,
+          "gate_into_device_a": 7.747807313127913e-15,
+          "gate_v": 0.315,
+          "model_gidl_a": 1.554352505371797e-12
+        },
+        {
+          "drain_into_device_a": 2.277586982735669e-05,
+          "gate_into_device_a": 3.585491536648619e-13,
+          "gate_v": 0.63,
+          "model_gidl_a": 7.167350878914236e-90
+        }
+      ],
+      "status": "MODEL_PORT_WARNING",
+      "temperature_c": 100
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "f3b39f31996bb77e5cf94c0b891968d1fd41cb0d38e43f88a9e9b0a49bd7bf8a",
+        "solver.log": "7be7e6d875c9fd0df2fa538cd2f987af4dcf02cec7ab937ba05907bd3a5200e5",
+        "sweep.cir": "79482924d7f087ae0467912d2c65393e69a6c8856a373659d69cb177782724cc",
+        "sweep.cir.csv": "87570dbbb458d114a6a0765a630df4e6e880bdf8b21174bf2ebff004a48a6658"
+      },
+      "corner": "SS",
+      "drain_v": 0.63,
+      "exit_code": 0,
+      "fins": 2,
+      "model": "nmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": 4.78984905795311e-10,
+          "gate_into_device_a": -3.060633360560704e-13,
+          "gate_v": 0.0,
+          "model_gidl_a": 6.739685093384137e-12
+        },
+        {
+          "drain_into_device_a": 3.048609075062353e-06,
+          "gate_into_device_a": 1.549561414862801e-14,
+          "gate_v": 0.315,
+          "model_gidl_a": 3.108704978148151e-12
+        },
+        {
+          "drain_into_device_a": 4.555173559982822e-05,
+          "gate_into_device_a": 7.170982203622911e-13,
+          "gate_v": 0.63,
+          "model_gidl_a": 1.433470072142915e-89
+        }
+      ],
+      "status": "MODEL_PORT_WARNING",
+      "temperature_c": 100
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "f3b39f31996bb77e5cf94c0b891968d1fd41cb0d38e43f88a9e9b0a49bd7bf8a",
+        "solver.log": "b0ff19a6891433e33b2c72d046743a922d59a7253bd7535faccb1376733ed633",
+        "sweep.cir": "d23509a195af5d6be66a40396dcb476ab26f583979ae7e088d3b24060674f156",
+        "sweep.cir.csv": "f3ab43aa09af9518a3a61d622513e9671d1197b02de06feab8fa57270593efb2"
+      },
+      "corner": "SS",
+      "drain_v": -0.63,
+      "exit_code": 0,
+      "fins": 1,
+      "model": "pmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": -5.076637262798117e-10,
+          "gate_into_device_a": 2.107867606766167e-14,
+          "gate_v": 0.0,
+          "model_gidl_a": -1.433470279420488e-89
+        },
+        {
+          "drain_into_device_a": -1.655302230258305e-06,
+          "gate_into_device_a": -1.82540890922848e-13,
+          "gate_v": -0.315,
+          "model_gidl_a": -1.433470271890465e-89
+        },
+        {
+          "drain_into_device_a": -1.816391926465189e-05,
+          "gate_into_device_a": -4.661241047193414e-13,
+          "gate_v": -0.63,
+          "model_gidl_a": -1.433470196769196e-89
+        }
+      ],
+      "status": "DEVICE_MODEL_ESTIMATE",
+      "temperature_c": 100
+    },
+    {
+      "artifacts": {
+        "solver.command.json": "4e0f30cc4c6c29f2dc521dac07de937f9b92c6f737922019a532d7766aecd06d",
+        "solver.log": "b6220eae9c2fcb378ebdd59eb0b55735c047460616e519e0496d6c5642dd6589",
+        "sweep.cir": "9d72cafaf82b4870faebed11605596f1a0ee1b8df09d0488db3452fb0597aa84",
+        "sweep.cir.csv": "515180ee74ef037bad028803c3a32a8ff35d609a9e17c0425ef862360cdefae8"
+      },
+      "corner": "SS",
+      "drain_v": -0.63,
+      "exit_code": 0,
+      "fins": 2,
+      "model": "pmos_rvt",
+      "points": [
+        {
+          "drain_into_device_a": -1.015327452544277e-09,
+          "gate_into_device_a": 4.215735213538922e-14,
+          "gate_v": 0.0,
+          "model_gidl_a": -2.866940558836357e-89
+        },
+        {
+          "drain_into_device_a": -3.31060437544264e-06,
+          "gate_into_device_a": -3.650817755721368e-13,
+          "gate_v": -0.315,
+          "model_gidl_a": -2.866940528716265e-89
+        },
+        {
+          "drain_into_device_a": -3.632783557380534e-05,
+          "gate_into_device_a": -9.322482283833743e-13,
+          "gate_v": -0.63,
+          "model_gidl_a": -2.866940228231211e-89
+        }
+      ],
+      "status": "DEVICE_MODEL_ESTIMATE",
+      "temperature_c": 100
+    }
+  ],
+  "asap7_model_audit": {
+    "FF": {
+      "model_switches": {
+        "nmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "sha256": "cdb1f67e81cbfb49cd9f570c276dcdbab860cd1f06deb1878d0e1137911c5b56",
+      "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/asap7_pdk_r1p7/58d72c9d291e186a77468586ab0c43d8a21eda6a/models/hspice/7nm_FF_160803.pm"
+    },
+    "SS": {
+      "model_switches": {
+        "nmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "sha256": "ae06193a1a31e72d759a852dabda5b4c02b631068a34a02731e7285fa7e7b302",
+      "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/asap7_pdk_r1p7/58d72c9d291e186a77468586ab0c43d8a21eda6a/models/hspice/7nm_SS_160803.pm"
+    },
+    "TT": {
+      "model_switches": {
+        "nmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "nmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_lvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_rvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_slvt": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        },
+        "pmos_sram": {
+          "gidlmod": 1,
+          "igbmod": 0,
+          "igcmod": 1,
+          "shmod": 0
+        }
+      },
+      "sha256": "684708eec0f7d5960be1df6a045de811c8dd2d6b0e1ed7d0f805a3f697f262fc",
+      "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/asap7_pdk_r1p7/58d72c9d291e186a77468586ab0c43d8a21eda6a/models/hspice/7nm_TT_160803.pm"
+    }
+  },
+  "campaign": "open_node_ecc_leakage_r1",
+  "layout_attempts": [
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": {
+        "annotated_pins": null,
+        "hold_tns_ns": null,
+        "hold_violations": null,
+        "hold_wns_ns": 0.08676542663600001,
+        "internal_w": 5.546413376578e-05,
+        "leakage_w": 3.442709839874e-06,
+        "setup_tns_ns": null,
+        "setup_violations": null,
+        "setup_wns_ns": 8.581887695312,
+        "stdcell_area_um2": null,
+        "switching_w": 2.05280357477e-05,
+        "total_w": 7.943487435114e-05,
+        "unannotated_pins": null
+      },
+      "attempt": "open_node_ecc_leakage_asap7_extended_long",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 5.838263314217e-05,
+            "leakage_w": 3.209365218027e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.488579891884e-05,
+            "total_w": 7.35893700039e-05,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "297b166186cf33b0755f37a2cdd524d3a5aba19b596b8c7d7299c3e2c10fb796",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 5.830337613588e-05,
+            "leakage_w": 3.276143445419e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.488579891884e-05,
+            "total_w": 7.35167923267e-05,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "fcd64f6781e56946fbc1ab1f331ce3407281c92f6c2e7343fdc02666da3ed299",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 7,
+      "operation_energy_j": null,
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 265.05,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.05731399536100001,
+        "internal_w": 7.051294232951e-05,
+        "leakage_w": 2.417394853182e-07,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 8.72389453125,
+        "stdcell_area_um2": 265.0,
+        "switching_w": 2.673764902283e-05,
+        "total_w": 9.74923314061e-05,
+        "unannotated_pins": null
+      },
+      "vias": 13743,
+      "voltage_v": 0.7,
+      "wirelength_um": 8803
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_asap7_retry",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": false,
+      "full_flow_exit": 124,
+      "held": [],
+      "hold_timing_pass": null,
+      "node_nm": 7,
+      "operation_energy_j": null,
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "route_markers": null,
+      "seed": 17,
+      "setup_timing_pass": null,
+      "signal_route_clean": null,
+      "stdcell_area_um2": null,
+      "temperature_c": 25,
+      "vectorless_extracted": null,
+      "vias": null,
+      "voltage_v": 0.7,
+      "wirelength_um": null
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": {
+        "annotated_pins": null,
+        "hold_tns_ns": null,
+        "hold_violations": null,
+        "hold_wns_ns": 0.071748329163,
+        "internal_w": 5.470980249811e-05,
+        "leakage_w": 3.303009634692e-06,
+        "setup_tns_ns": null,
+        "setup_violations": null,
+        "setup_wns_ns": 8.375456054688,
+        "stdcell_area_um2": null,
+        "switching_w": 1.914010499604e-05,
+        "total_w": 7.71529157646e-05,
+        "unannotated_pins": null
+      },
+      "attempt": "open_node_ecc_leakage_asap7_retry",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 5.748591138399e-05,
+            "leakage_w": 3.093643954344e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.457052167098e-05,
+            "total_w": 7.236580131575e-05,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "13726f26b851ea4190a421dd070a5c283551b7241a725dd727646991af8201cb",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 5.740965207224e-05,
+            "leakage_w": 3.159264849728e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.457052167098e-05,
+            "total_w": 7.229610491777e-05,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "1c472cd3fd2eaeeea7ff848b679ecfd24147d788b0a58f580430874ac3a4c86c",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 7,
+      "operation_energy_j": null,
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 257.483,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.04873500824,
+        "internal_w": 6.952936382731e-05,
+        "leakage_w": 2.290295100238e-07,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 8.604564453125,
+        "stdcell_area_um2": 257.0,
+        "switching_w": 2.491667510185e-05,
+        "total_w": 9.467507334193e-05,
+        "unannotated_pins": null
+      },
+      "vias": 12413,
+      "voltage_v": 0.7,
+      "wirelength_um": 8089
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_ihp_retry",
+      "clock_period_ns": 10,
+      "core_margin_um": 20.0,
+      "corner": "typical",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.002689014421776,
+            "leakage_w": 2.820451754815e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0004249912744854,
+            "total_w": 0.00311682629399,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "f50cac6469e21dca0ca0ffb9f84c34be0d063bffecfb609909686d9bf6fc83e4",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.002871714532375,
+            "leakage_w": 2.845164317478e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0004249912744854,
+            "total_w": 0.003299551084638,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "b1236c9a8cf4275d987edd6b667db3868caa7782b9eee11efdc0bb8749c70a0e",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 35001.6,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.258448511,
+        "internal_w": 0.002973424037918,
+        "leakage_w": 2.835393161149e-06,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 6.867084026,
+        "stdcell_area_um2": 35002.0,
+        "switching_w": 0.0006113381823525,
+        "total_w": 0.003587597515434,
+        "unannotated_pins": null
+      },
+      "vias": 9944,
+      "voltage_v": 1.2,
+      "wirelength_um": 61135
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_ihp_retry",
+      "clock_period_ns": 10,
+      "core_margin_um": 20.0,
+      "corner": "typical",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.002688917564228,
+            "leakage_w": 2.742293872871e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0004220223927405,
+            "total_w": 0.003113682148978,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "760eb5483e1e273d8a8139683801c1049ed6efec5808d3fa5320eee3cdcfab63",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.002865244634449,
+            "leakage_w": 2.768642843876e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0004220223927405,
+            "total_w": 0.003290035529062,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "27c32ebcc1edb5aaa8156cb555d09217822a442d49eb3296a8cf0a540d57bcf1",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 34769.3,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.260979503,
+        "internal_w": 0.002978757023811,
+        "leakage_w": 2.759655899354e-06,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 7.450548172,
+        "stdcell_area_um2": 34769.0,
+        "switching_w": 0.0005912311607972,
+        "total_w": 0.003572747809812,
+        "unannotated_pins": null
+      },
+      "vias": 9418,
+      "voltage_v": 1.2,
+      "wirelength_um": 61846
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "ERROR: ABC failed with status 86"
+      ],
+      "extracted_artifacts_present": false,
+      "full_flow_exit": 2,
+      "held": [],
+      "hold_timing_pass": null,
+      "node_nm": 7,
+      "operation_energy_j": null,
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "route_markers": null,
+      "seed": 17,
+      "setup_timing_pass": null,
+      "signal_route_clean": null,
+      "stdcell_area_um2": null,
+      "temperature_c": 25,
+      "vectorless_extracted": null,
+      "vias": null,
+      "voltage_v": 0.7,
+      "wirelength_um": null
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "ERROR: ABC failed with status 86"
+      ],
+      "extracted_artifacts_present": false,
+      "full_flow_exit": 2,
+      "held": [],
+      "hold_timing_pass": null,
+      "node_nm": 7,
+      "operation_energy_j": null,
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "route_markers": null,
+      "seed": 17,
+      "setup_timing_pass": null,
+      "signal_route_clean": null,
+      "stdcell_area_um2": null,
+      "temperature_c": 25,
+      "vectorless_extracted": null,
+      "vias": null,
+      "voltage_v": 0.7,
+      "wirelength_um": null
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002284240443259,
+            "leakage_w": 6.56002141497e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0005644175689667,
+            "total_w": 0.002848664531484,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "5b5f04dfeb3e5afb87a88381322f0d306dc1dc0cbca147714c27850315e0e44e",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002284240443259,
+            "leakage_w": 6.201805291539e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0005644175689667,
+            "total_w": 0.002848664298654,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "f43ecc9237cdfc403f2d113e1d74d345e3dd42b0ba635fc573f1a70c781c996c",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "sky130hd",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 16500.8,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.434898615,
+        "internal_w": 0.002546069212258,
+        "leakage_w": 6.468492852463e-09,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 5.60130167,
+        "stdcell_area_um2": 16501.0,
+        "switching_w": 0.0008570409845561,
+        "total_w": 0.003403116716072,
+        "unannotated_pins": null
+      },
+      "vias": 9203,
+      "voltage_v": 1.8,
+      "wirelength_um": 42940
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 0,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002229518489912,
+            "leakage_w": 6.412660624733e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0005633602850139,
+            "total_w": 0.002792885294184,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "729106571d7fda8c44d4253d0f14ad47a1e038f20a256472688f9417f82031e5",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002229518489912,
+            "leakage_w": 6.01073635309e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0005633602850139,
+            "total_w": 0.002792884828523,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "6e3f3478753ccf2ae318c4d0b0788fa387fda3da7cf6dfcf3e5a1e97f5770cd1",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "sky130hd",
+      "power_grid_solver_failed": false,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 16428.3,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.443301469,
+        "internal_w": 0.002491052728146,
+        "leakage_w": 6.245212347267e-09,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 6.335021019,
+        "stdcell_area_um2": 16428.0,
+        "switching_w": 0.00084672489902,
+        "total_w": 0.003337783971801,
+        "unannotated_pins": null
+      },
+      "vias": 9038,
+      "voltage_v": 1.8,
+      "wirelength_um": 41544
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "[ERROR PSM-0021] Resistance map constains invalid values."
+      ],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 2,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.03505190089345,
+            "leakage_w": 5.583776214735e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.009574680589139,
+            "total_w": 0.04462714120746,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "c7af60ddfa0c33ceb1ba1d062c361b6e0c240ccc59c1a85d1ffff97d86674caa",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.03526690229774,
+            "leakage_w": 5.653921562043e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.009574680589139,
+            "total_w": 0.04484215006232,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "abdd0834f29246131f8812f53a7a8b354d62f7e01b5a491837c2dedb90f556fb",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 180,
+      "operation_energy_j": null,
+      "platform": "gf180",
+      "power_grid_solver_failed": true,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 78584.0,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.655915916,
+        "internal_w": 0.04753949120641,
+        "leakage_w": 5.565971150645e-07,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 0.290590674,
+        "stdcell_area_um2": 78584.0,
+        "switching_w": 0.01463727839291,
+        "total_w": 0.06217732653022,
+        "unannotated_pins": null
+      },
+      "vias": 8224,
+      "voltage_v": 5,
+      "wirelength_um": 83732
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "TT",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "[ERROR PSM-0021] Resistance map constains invalid values."
+      ],
+      "extracted_artifacts_present": true,
+      "full_flow_exit": 2,
+      "held": [
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.03633705899119,
+            "leakage_w": 5.520442414308e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.009981844574213,
+            "total_w": 0.04631945490837,
+            "unannotated_pins": 2
+          },
+          "state": 0,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "484e5b87951ef40bc0ececdc2c0a86f2d59f8fdef86654259109cc78aef98418",
+          "window_ps": 2560000
+        },
+        {
+          "activity_exit": 0,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.03654456883669,
+            "leakage_w": 5.595592824648e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.009981844574213,
+            "total_w": 0.04652697220445,
+            "unannotated_pins": 2
+          },
+          "state": 1,
+          "useful_operations": 0,
+          "verification": "PASS",
+          "waveform_sha256": "58b0c88c5701b425568133325a30a4337e126e562aa568ee90b56ce28f9401d3",
+          "window_ps": 2560000
+        }
+      ],
+      "hold_timing_pass": true,
+      "node_nm": 180,
+      "operation_energy_j": null,
+      "platform": "gf180",
+      "power_grid_solver_failed": true,
+      "route_markers": 0,
+      "seed": 17,
+      "setup_timing_pass": true,
+      "signal_route_clean": true,
+      "stdcell_area_um2": 78412.0,
+      "temperature_c": 25,
+      "vectorless_extracted": {
+        "annotated_pins": null,
+        "hold_tns_ns": 0.0,
+        "hold_violations": 0,
+        "hold_wns_ns": 0.659326613,
+        "internal_w": 0.04827498272061,
+        "leakage_w": 5.48054401861e-07,
+        "setup_tns_ns": 0.0,
+        "setup_violations": 0,
+        "setup_wns_ns": 0.065193184,
+        "stdcell_area_um2": 78412.0,
+        "switching_w": 0.01475077681243,
+        "total_w": 0.06302630901337,
+        "unannotated_pins": null
+      },
+      "vias": 8056,
+      "voltage_v": 5,
+      "wirelength_um": 84080
+    },
+    {
+      "architecture": "extended_hamming",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "typical",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "[ERROR PDN-0351] PDN rings do not fit inside the die area by 6.42 um in X and 5.16 um in Y. Either reduce the ring area or increase the core to die spacing to accommodate. Use -allow_out_of_die if this is intentional."
+      ],
+      "extracted_artifacts_present": false,
+      "full_flow_exit": 2,
+      "held": [],
+      "hold_timing_pass": null,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "route_markers": null,
+      "seed": 17,
+      "setup_timing_pass": null,
+      "signal_route_clean": null,
+      "stdcell_area_um2": null,
+      "temperature_c": 25,
+      "vectorless_extracted": null,
+      "vias": null,
+      "voltage_v": 1.2,
+      "wirelength_um": null
+    },
+    {
+      "architecture": "hsiao",
+      "asap7_ss_with_tt_rc": null,
+      "attempt": "open_node_ecc_leakage_r1",
+      "clock_period_ns": 10,
+      "core_margin_um": 10,
+      "corner": "typical",
+      "device_gate_component_of_cell_power_w": null,
+      "errors": [
+        "[ERROR PDN-0351] PDN rings do not fit inside the die area by 6.45 um in X and 5.25 um in Y. Either reduce the ring area or increase the core to die spacing to accommodate. Use -allow_out_of_die if this is intentional."
+      ],
+      "extracted_artifacts_present": false,
+      "full_flow_exit": 2,
+      "held": [],
+      "hold_timing_pass": null,
+      "node_nm": 130,
+      "operation_energy_j": null,
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "route_markers": null,
+      "seed": 17,
+      "setup_timing_pass": null,
+      "signal_route_clean": null,
+      "stdcell_area_um2": null,
+      "temperature_c": 25,
+      "vectorless_extracted": null,
+      "vias": null,
+      "voltage_v": 1.2,
+      "wirelength_um": null
+    }
+  ],
+  "rtl_service_checks": {
+    "extended_hamming": "PASS",
+    "hsiao": "PASS"
+  }
+}

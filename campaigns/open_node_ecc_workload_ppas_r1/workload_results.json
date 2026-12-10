@@ -1,0 +1,2298 @@
+{
+  "campaign": "open_node_ecc_workload_ppas_r1",
+  "cases": [
+    {
+      "architecture": "extended_hamming",
+      "corner": "TT",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "07fa016be5faf1a68b85dbde57c4ce2ec40325d090a8f8921879a1283e5bf6cd",
+        "6_final.sdc": "3fc78c3a47a6d42b061c40da6d6a3ff3615bdcb5b7e16bc071f24fd5a6e0ab92",
+        "6_final.spef": "6b58542d4b322e117ccb13f0ba57edf12507b9a7008f54181b7260172921f26f",
+        "6_final.v": "c44e2b8eb65f2a18a076e385a6e4b1f444891b3018eea865969c4249d6fe59cb",
+        "cell_models.v": "45b91211a40931aa905b702bef8ff600d8ac4d0a2343530aca245577343ab4de"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_asap7_extended_long",
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 265.05,
+      "temperature_c": 25,
+      "top": "gate04_secded_comb_72_64",
+      "voltage_v": 0.7,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.760751370573e-13,
+            "leakage": 2.6378003781250002e-15,
+            "switching": 3.128819298581e-13,
+            "total": 1.191594928969e-12
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 8.760751370573e-05,
+            "leakage_w": 2.637800378125e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 3.128819298581e-05,
+            "total_w": 0.0001191594928969,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "12d0e461feda2673e607f643ac51897af12f26d46480838025bfceaa93b89a29",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.85137487785e-13,
+            "leakage": 2.614935965539e-15,
+            "switching": 3.329816536279e-13,
+            "total": 1.220734120579e-12
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 8.85137487785e-05,
+            "leakage_w": 2.614935965539e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 3.329816536279e-05,
+            "total_w": 0.0001220734120579,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "3cebf42c704031a7d62eb2097a70e3321462960e753af04ce7c22f837bee11fa",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.904264541342999e-13,
+            "leakage": 2.610852902762e-15,
+            "switching": 3.562821802916e-13,
+            "total": 1.249319466297e-12
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 8.904264541343e-05,
+            "leakage_w": 2.610852902762e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 3.562821802916e-05,
+            "total_w": 0.0001249319466297,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "dde45b793cad7db68fd224c4e5ce8a69eafeeb71d4276315d522cf4979566230",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 7.903672667453e-13,
+            "leakage": 2.821178100021e-15,
+            "switching": 2.4501641746610003e-13,
+            "total": 1.038204864017e-12
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 7.903672667453e-05,
+            "leakage_w": 2.821178100021e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 2.450164174661e-05,
+            "total_w": 0.0001038204864017,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a50fcb6e720d780584b925d859cc0d37fd7fc29d0d44fd6eb8f999eb8ec3e298",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 5.830337613588e-05,
+            "leakage_w": 3.276143445419e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.488579891884e-05,
+            "total_w": 7.35167923267e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "f4e1b952aa6436b77ecd3d666ddaa0dc965fc50ec7b732b2b0eea12b1f00c4a2",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.05731399536100001,
+            "internal_w": 5.838263314217e-05,
+            "leakage_w": 3.209365218027e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.72389453125,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.488579891884e-05,
+            "total_w": 7.35893700039e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "dd259cd30f496dae93966a68e7ec53b0414133a0798df53e10d950151d6f4887",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "extended_hamming",
+      "corner": "SS",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "07fa016be5faf1a68b85dbde57c4ce2ec40325d090a8f8921879a1283e5bf6cd",
+        "6_final.sdc": "3fc78c3a47a6d42b061c40da6d6a3ff3615bdcb5b7e16bc071f24fd5a6e0ab92",
+        "6_final.spef": "6b58542d4b322e117ccb13f0ba57edf12507b9a7008f54181b7260172921f26f",
+        "6_final.v": "c44e2b8eb65f2a18a076e385a6e4b1f444891b3018eea865969c4249d6fe59cb",
+        "cell_models.v": "45b91211a40931aa905b702bef8ff600d8ac4d0a2343530aca245577343ab4de"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_asap7_extended_long",
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "replay_corner": "ss_fixed_tt_rc",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 265.05,
+      "temperature_c": 100,
+      "top": "gate04_secded_comb_72_64",
+      "voltage_v": 0.63,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.894207035657e-13,
+            "leakage": 3.740484771697e-14,
+            "switching": 2.414538539597e-13,
+            "total": 9.682793461252e-13
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 6.894207035657e-05,
+            "leakage_w": 3.740484771697e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 2.414538539597e-05,
+            "total_w": 9.682793461252e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "12d0e461feda2673e607f643ac51897af12f26d46480838025bfceaa93b89a29",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.966239016037001e-13,
+            "leakage": 3.711088766067e-14,
+            "switching": 2.569103344285e-13,
+            "total": 9.906451305142e-13
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 6.966239016037e-05,
+            "leakage_w": 3.711088766067e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 2.569103344285e-05,
+            "total_w": 9.906451305142e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "3cebf42c704031a7d62eb2097a70e3321462960e753af04ce7c22f837bee11fa",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 7.007941167103001e-13,
+            "leakage": 3.7009142488390004e-14,
+            "switching": 2.7477910407470003e-13,
+            "total": 1.012582361e-12
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 7.007941167103e-05,
+            "leakage_w": 3.700914248839e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 2.747791040747e-05,
+            "total_w": 0.0001012582361,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "dde45b793cad7db68fd224c4e5ce8a69eafeeb71d4276315d522cf4979566230",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.216861947905e-13,
+            "leakage": 4.015652393718e-14,
+            "switching": 1.8853033907360002e-13,
+            "total": 8.50373035064e-13
+          },
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 6.216861947905e-05,
+            "leakage_w": 4.015652393718e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.885303390736e-05,
+            "total_w": 8.50373035064e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a50fcb6e720d780584b925d859cc0d37fd7fc29d0d44fd6eb8f999eb8ec3e298",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 4.586600334733e-05,
+            "leakage_w": 4.530387741397e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.14353679237e-05,
+            "total_w": 6.183175719343e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "f4e1b952aa6436b77ecd3d666ddaa0dc965fc50ec7b732b2b0eea12b1f00c4a2",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996580612070439,
+          "power": {
+            "annotated_pins": 5847,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.08676542663600001,
+            "internal_w": 4.591478864313e-05,
+            "leakage_w": 4.662364517571e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.581887695312,
+            "stdcell_area_um2": 265.0,
+            "switching_w": 1.14353679237e-05,
+            "total_w": 6.20125210844e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "dd259cd30f496dae93966a68e7ec53b0414133a0798df53e10d950151d6f4887",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "hsiao",
+      "corner": "TT",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "604906d6c1832a6d2c72e20e59ac60766f0fce99451d51be1f496d56627a1ad6",
+        "6_final.sdc": "93a5e570838108c950e6c539c8064bb30e7ea8c0182f1c5e94200b97f0d17ce8",
+        "6_final.spef": "622cb9a7a04e10b8fcfd8ded779690422f000705b125518701d222b75d98b131",
+        "6_final.v": "6de067edfcf251a8a5daf9c64d83f7f0d41f27e3d48ff0c48edecf707b073df2",
+        "cell_models.v": "45b91211a40931aa905b702bef8ff600d8ac4d0a2343530aca245577343ab4de"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_asap7_retry",
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 257.483,
+      "temperature_c": 25,
+      "top": "gate04_hsiao_72_64",
+      "voltage_v": 0.7,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.647654613014e-13,
+            "leakage": 2.5217855181840003e-15,
+            "switching": 3.076695429627e-13,
+            "total": 1.174956778414e-12
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 8.647654613014e-05,
+            "leakage_w": 2.521785518184e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 3.076695429627e-05,
+            "total_w": 0.0001174956778414,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c1e88338250f24cb3a1664a20a30b26c1f82ac9a7e78d1ef0aa0682d15cb221c",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.747789979680001e-13,
+            "leakage": 2.49015386089e-15,
+            "switching": 3.276435381849e-13,
+            "total": 1.204912696267e-12
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 8.74778997968e-05,
+            "leakage_w": 2.49015386089e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 3.276435381849e-05,
+            "total_w": 0.0001204912696267,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "d830590298a9daa34ae71a72912553a0d540e382cf11744b87cea0db2bc0930b",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 8.773522858974001e-13,
+            "leakage": 2.497572211269e-15,
+            "switching": 3.3399966923750004e-13,
+            "total": 1.2138494639660001e-12
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 8.773522858974e-05,
+            "leakage_w": 2.497572211269e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 3.339996692375e-05,
+            "total_w": 0.0001213849463966,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c4bd140a7597063be7518cf37c020a29d960e6dd6fb11c61c47e752102ae3009",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 7.715691026533e-13,
+            "leakage": 2.7333209118299998e-15,
+            "switching": 2.442859295115e-13,
+            "total": 1.018588300212e-12
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 7.715691026533e-05,
+            "leakage_w": 2.73332091183e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 2.442859295115e-05,
+            "total_w": 0.0001018588300212,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a0c4564915e04fc64c6b8bb6332e3b53d4c25cee8d5f7295dff91c587e625b77",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 5.740965207224e-05,
+            "leakage_w": 3.159264849728e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.457052167098e-05,
+            "total_w": 7.229610491777e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "0a4c3d27e808e4c40295817aeb72c0a73f4214973eb72e2d279e355d6a79a797",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.04873500824,
+            "internal_w": 5.748591138399e-05,
+            "leakage_w": 3.093643954344e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.604564453125,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.457052167098e-05,
+            "total_w": 7.236580131575e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "9011d308d4553fe02ef4c8bd20fbb35073fb1f58ffb9377739cc508bfa562fc6",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "hsiao",
+      "corner": "SS",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "604906d6c1832a6d2c72e20e59ac60766f0fce99451d51be1f496d56627a1ad6",
+        "6_final.sdc": "93a5e570838108c950e6c539c8064bb30e7ea8c0182f1c5e94200b97f0d17ce8",
+        "6_final.spef": "622cb9a7a04e10b8fcfd8ded779690422f000705b125518701d222b75d98b131",
+        "6_final.v": "6de067edfcf251a8a5daf9c64d83f7f0d41f27e3d48ff0c48edecf707b073df2",
+        "cell_models.v": "45b91211a40931aa905b702bef8ff600d8ac4d0a2343530aca245577343ab4de"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_asap7_retry",
+      "platform": "asap7",
+      "power_grid_solver_failed": false,
+      "replay_corner": "ss_fixed_tt_rc",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 257.483,
+      "temperature_c": 100,
+      "top": "gate04_hsiao_72_64",
+      "voltage_v": 0.63,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.810306513216e-13,
+            "leakage": 3.603153345466e-14,
+            "switching": 2.373691131652e-13,
+            "total": 9.544313070364e-13
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 6.810306513216e-05,
+            "leakage_w": 3.603153345466e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 2.373691131652e-05,
+            "total_w": 9.544313070364e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c1e88338250f24cb3a1664a20a30b26c1f82ac9a7e78d1ef0aa0682d15cb221c",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.889473297633e-13,
+            "leakage": 3.550131168595e-14,
+            "switching": 2.526458592911e-13,
+            "total": 9.770944598131e-13
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 6.889473297633e-05,
+            "leakage_w": 3.550131168595e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 2.526458592911e-05,
+            "total_w": 9.770944598131e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "d830590298a9daa34ae71a72912553a0d540e382cf11744b87cea0db2bc0930b",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.910153024364e-13,
+            "leakage": 3.560139020919e-14,
+            "switching": 2.57486517512e-13,
+            "total": 9.841032442637e-13
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 6.910153024364e-05,
+            "leakage_w": 3.560139020919e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 2.57486517512e-05,
+            "total_w": 9.841032442637e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c4bd140a7597063be7518cf37c020a29d960e6dd6fb11c61c47e752102ae3009",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.071251118556e-13,
+            "leakage": 3.968014880229e-14,
+            "switching": 1.882268043119e-13,
+            "total": 8.350321149919001e-13
+          },
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 6.071251118556e-05,
+            "leakage_w": 3.968014880229e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.882268043119e-05,
+            "total_w": 8.350321149919e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a0c4564915e04fc64c6b8bb6332e3b53d4c25cee8d5f7295dff91c587e625b77",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 4.516005719779e-05,
+            "leakage_w": 4.384357453091e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.120388969866e-05,
+            "total_w": 6.074830525904e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "0a4c3d27e808e4c40295817aeb72c0a73f4214973eb72e2d279e355d6a79a797",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996246246246246,
+          "power": {
+            "annotated_pins": 5326,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.071748329163,
+            "internal_w": 4.520706715994e-05,
+            "leakage_w": 4.578742846206e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 8.375456054688,
+            "stdcell_area_um2": 257.0,
+            "switching_w": 1.120388969866e-05,
+            "total_w": 6.098969970481e-05,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "9011d308d4553fe02ef4c8bd20fbb35073fb1f58ffb9377739cc508bfa562fc6",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "extended_hamming",
+      "corner": "typical",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "db092520352dbf5628879a5e8dba071671fe0ad2e1809f12e27b9b5047130db7",
+        "6_final.sdc": "b20c877eae0c4eb1533cad4a94f67fb67e961411ec94138c8fbff75e1bca0f49",
+        "6_final.spef": "09e9390aaa1433498cd12f7ce6e85d15aeb5855655c526017780e0e4e854818d",
+        "6_final.v": "8d0f006ddad523614987c59a0ef976fa40eacf0b25999c51227ac4de5032ff4b",
+        "cell_models.v": "601dd96941023bc843ee0d80b54ff561b90218bcb4b08a6a82a2a0b222583d5f"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_ihp_retry",
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 35001.6,
+      "temperature_c": 25,
+      "top": "gate04_secded_comb_72_64",
+      "voltage_v": 1.2,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.334000241011e-11,
+            "leakage": 2.8399838356560003e-14,
+            "switching": 6.739414529875e-12,
+            "total": 4.010781645775e-11
+          },
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.003334000241011,
+            "leakage_w": 2.839983835656e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0006739414529875,
+            "total_w": 0.004010781645775,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "3509bbcfc6baa4eb3de65f120fdb6a5ae77105ed3ec193d42be2421286b633a9",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.345812903717e-11,
+            "leakage": 2.8398792437660002e-14,
+            "switching": 7.001289632171e-12,
+            "total": 4.048781935126e-11
+          },
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.003345812903717,
+            "leakage_w": 2.839879243766e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0007001289632171,
+            "total_w": 0.004048781935126,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "36d0a5bff17f835430ba2ff77159450afd9de4bf20cdf5e5776dfce97f0b4892",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.353254403919e-11,
+            "leakage": 2.839683475031e-14,
+            "switching": 7.269452326000001e-12,
+            "total": 4.0830392390490004e-11
+          },
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.003353254403919,
+            "leakage_w": 2.839683475031e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0007269452326,
+            "total_w": 0.004083039239049,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "38391a8ebd055922160dc032e273b5885ea250c45e4c257dc9bab46beaae08b6",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.11562535353e-11,
+            "leakage": 2.834990937117e-14,
+            "switching": 5.786933470517e-12,
+            "total": 3.697153646499e-11
+          },
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.00311562535353,
+            "leakage_w": 2.834990937117e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0005786933470517,
+            "total_w": 0.003697153646499,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "0b3057ab6e75896ab4d4b49ce491b92d5abff98c734e3142df3aebedd1eed9b5",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.002871714532375,
+            "leakage_w": 2.845164317478e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0004249912744854,
+            "total_w": 0.003299551084638,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "63213d1f7faf06ec4376614bd018211521c690417db24bbca5130eac02ad6ac1",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996550534667127,
+          "power": {
+            "annotated_pins": 5796,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.258448511,
+            "internal_w": 0.002689014421776,
+            "leakage_w": 2.820451754815e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.867084026,
+            "stdcell_area_um2": 35002.0,
+            "switching_w": 0.0004249912744854,
+            "total_w": 0.00311682629399,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "c5d57abbbe92bc945682a4a7a1e81f106b787a1b8f5c98160cc974a8a077e090",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "hsiao",
+      "corner": "typical",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "0db8afd56ffb821a55ca2f5e84901ea7d8cc8b0ee418837611224d36ae2a1742",
+        "6_final.sdc": "fb061743e3bb3353d01fcbf58a76e2249b4475abb18ffa5deacb29b1164e16a7",
+        "6_final.spef": "92ad9933317b13db0446fabc3f8ab80ce6aa10080bb7f60b46657bc38071dbbb",
+        "6_final.v": "d40eafa88d0a8f4b12927a6b7cffc70f19afd72216a139fff5e597687103e8f3",
+        "cell_models.v": "601dd96941023bc843ee0d80b54ff561b90218bcb4b08a6a82a2a0b222583d5f"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_ihp_retry",
+      "platform": "ihp-sg13g2",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 34769.3,
+      "temperature_c": 25,
+      "top": "gate04_hsiao_72_64",
+      "voltage_v": 1.2,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.3254933077839995e-11,
+            "leakage": 2.764503733488e-14,
+            "switching": 6.764042191207001e-12,
+            "total": 4.004662390798e-11
+          },
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.003325493307784,
+            "leakage_w": 2.764503733488e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0006764042191207,
+            "total_w": 0.004004662390798,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "966093f8c23ef6c193c40530d9aa860a3766dcc45dedb0f4fe9f89b690b7a005",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.345071803778e-11,
+            "leakage": 2.76514356301e-14,
+            "switching": 7.1166816633190006e-12,
+            "total": 4.05950518325e-11
+          },
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.003345071803778,
+            "leakage_w": 2.76514356301e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0007116681663319,
+            "total_w": 0.00405950518325,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "326da6513110bdc99485058d313c5f342871d48274e39a3099020066fd8d3f5c",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.347848076373e-11,
+            "leakage": 2.7651983600660002e-14,
+            "switching": 7.168476004153e-12,
+            "total": 4.0674610063430005e-11
+          },
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.003347848076373,
+            "leakage_w": 2.765198360066e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0007168476004153,
+            "total_w": 0.004067461006343,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a96449ff6cda9b843b90019192af3e4efe851b61b1db8288aebb5aaa34afcc1a",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 3.117341548204e-11,
+            "leakage": 2.757488573479e-14,
+            "switching": 5.819976795465e-12,
+            "total": 3.702096641064e-11
+          },
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.003117341548204,
+            "leakage_w": 2.757488573479e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0005819976795465,
+            "total_w": 0.003702096641064,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "a6bea4417f93c081b7c0ff341c04502caac1692c382fcf7e934afdb55b3a0057",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.002865244634449,
+            "leakage_w": 2.768642843876e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0004220223927405,
+            "total_w": 0.003290035529062,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "34dcc428a0178a78b9313bd516ea8cd32d75962850e5f5231237b15709cbb48c",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9996449494052903,
+          "power": {
+            "annotated_pins": 5631,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.260979503,
+            "internal_w": 0.002688917564228,
+            "leakage_w": 2.742293872871e-06,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 7.450548172,
+            "stdcell_area_um2": 34769.0,
+            "switching_w": 0.0004220223927405,
+            "total_w": 0.003113682148978,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "de1d19de9b4a43d93ec6755ad5399bf133bfeb6ddb0f46a2664c5ac6bdfdb9af",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "extended_hamming",
+      "corner": "TT",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "079fead5f2aa529b30c8375db472930e13127996a4794bf875ef1b3b5a7acfdf",
+        "6_final.sdc": "b20c877eae0c4eb1533cad4a94f67fb67e961411ec94138c8fbff75e1bca0f49",
+        "6_final.spef": "6b67f7ef5b06dbf208809ebf7086157fc8a05cc3babe58a0db72e91e5eeef37d",
+        "6_final.v": "e3e414ba3345df10b039def2421f5347d5dbc651f7d5d4dec4ab71e9f8a53fc5",
+        "cell_models.v": "edd2348533dd2ebe24711455eb3b08fc516db0e31272292719ece3b0e138a11a"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_r1",
+      "platform": "sky130hd",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 16500.8,
+      "temperature_c": 25,
+      "top": "gate04_secded_comb_72_64",
+      "voltage_v": 1.8,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.811222802848e-11,
+            "leakage": 6.430469046137e-17,
+            "switching": 9.863963350654e-12,
+            "total": 3.797625657171e-11
+          },
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002811222802848,
+            "leakage_w": 6.430469046137e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0009863963350654,
+            "total_w": 0.003797625657171,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "f72a0871b9d30ccc4456323918b3642a2e154a9c64cfb7211e078d6b5fe3173f",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.827835734934e-11,
+            "leakage": 6.461448265327e-17,
+            "switching": 1.026110025123e-11,
+            "total": 3.853952279314e-11
+          },
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002827835734934,
+            "leakage_w": 6.461448265327e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.001026110025123,
+            "total_w": 0.003853952279314,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "4f20c6afc4df16ddb7a29f10fb92e3e632c00aa6d62d2edf71f5d48bfd95a5ec",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.8410237282510003e-11,
+            "leakage": 6.437148147853e-17,
+            "switching": 1.062190975063e-11,
+            "total": 3.903221338987e-11
+          },
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002841023728251,
+            "leakage_w": 6.437148147853e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.001062190975063,
+            "total_w": 0.003903221338987,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "b70b315da5a063c940a0b3d0cfaca37464a215f2cb826f008d4bec82c2c66b79",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.6357942260800002e-11,
+            "leakage": 6.46607789534e-17,
+            "switching": 8.196189883165e-12,
+            "total": 3.455419791862e-11
+          },
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.00263579422608,
+            "leakage_w": 6.46607789534e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0008196189883165,
+            "total_w": 0.003455419791862,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "61dc6b23b8081607d0354d007ec74f4594a0d4981d2611c330039456a6fc3eb2",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002284240443259,
+            "leakage_w": 6.201805291539e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0005644175689667,
+            "total_w": 0.002848664298654,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "739c68811ce920ff68ebbe27f9aac6d72a5976559e4e41b8317b2c23b58ebbf5",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995883079456567,
+          "power": {
+            "annotated_pins": 4856,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.434898615,
+            "internal_w": 0.002284240443259,
+            "leakage_w": 6.56002141497e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 5.60130167,
+            "stdcell_area_um2": 16501.0,
+            "switching_w": 0.0005644175689667,
+            "total_w": 0.002848664531484,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "d04342be731954250d91c8befe7f2e3ea32e77fdf8b333224aee2909b7bff3fc",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "hsiao",
+      "corner": "TT",
+      "decision_eligible": true,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 0,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "8c86aea226173a6512d8b4ee188aaeb1bb016de45bcd427a8ded0da39b8f9202",
+        "6_final.sdc": "fb061743e3bb3353d01fcbf58a76e2249b4475abb18ffa5deacb29b1164e16a7",
+        "6_final.spef": "b93a128777c70a51935126274c1b4a2f1578bf54a039aed2b1bc795fbb5fb71b",
+        "6_final.v": "53d8096ea8cf5b6858a838f50bb35b8d79cb9441e8e41c26276e95a7219a19d9",
+        "cell_models.v": "edd2348533dd2ebe24711455eb3b08fc516db0e31272292719ece3b0e138a11a"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_r1",
+      "platform": "sky130hd",
+      "power_grid_solver_failed": false,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 16428.3,
+      "temperature_c": 25,
+      "top": "gate04_hsiao_72_64",
+      "voltage_v": 1.8,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.7536954730750002e-11,
+            "leakage": 6.258529250402e-17,
+            "switching": 9.975919965655e-12,
+            "total": 3.751293756068e-11
+          },
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002753695473075,
+            "leakage_w": 6.258529250402e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0009975919965655,
+            "total_w": 0.003751293756068,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "3f3aee7c101efd4da99f5328bb934976f7febd13fd7bffb5f3e86ec9abdba123",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.7821310795840003e-11,
+            "leakage": 6.237777849805e-17,
+            "switching": 1.059860689566e-11,
+            "total": 3.841998055577e-11
+          },
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002782131079584,
+            "leakage_w": 6.237777849805e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.001059860689566,
+            "total_w": 0.003841998055577,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c0e89e65dded1d3b3c2961dcf734eb9ef61cd5df5a0e71e3b2c0b6af814355db",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.785884775221e-11,
+            "leakage": 6.229749605069e-17,
+            "switching": 1.070219208486e-11,
+            "total": 3.85611015372e-11
+          },
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002785884775221,
+            "leakage_w": 6.229749605069e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.001070219208486,
+            "total_w": 0.00385611015372,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "d333a4411e020f1b6d789c76c6896b13735919edd838af0adc0ebd7ed303a8a9",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 2.582403831184e-11,
+            "leakage": 6.324269108404e-17,
+            "switching": 8.297479362227e-12,
+            "total": 3.412157995626e-11
+          },
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002582403831184,
+            "leakage_w": 6.324269108404e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0008297479362227,
+            "total_w": 0.003412157995626,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "9ffff007dba2b0296adc627f295792e66a9b2629d100f6d5d4b1cbe7a762b8b4",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002229518489912,
+            "leakage_w": 6.01073635309e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0005633602850139,
+            "total_w": 0.002792884828523,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "562ed43e697029656ed6c93a100aff5c3260bb779e08453e4cb70bfa93423d26",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995872884853487,
+          "power": {
+            "annotated_pins": 4844,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.443301469,
+            "internal_w": 0.002229518489912,
+            "leakage_w": 6.412660624733e-09,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 6.335021019,
+            "stdcell_area_um2": 16428.0,
+            "switching_w": 0.0005633602850139,
+            "total_w": 0.002792885294184,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "56c8f3bccb6494405c8168eeed59e0eacf9fd79c6a965b166f4af7273287558b",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "extended_hamming",
+      "corner": "TT",
+      "decision_eligible": false,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 2,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "8425ac83d3156d9bb8479091b106edd76f9b270a7e9d2ddb5e91557db3794796",
+        "6_final.sdc": "b20c877eae0c4eb1533cad4a94f67fb67e961411ec94138c8fbff75e1bca0f49",
+        "6_final.spef": "62dba82ebdf466780b521c7819acba0d2c580765d75c507fbf8346301eba9d76",
+        "6_final.v": "8bca26a016f19a69fdc7165e9f580ed50628f0af0e9c2ee22e9f53c6bb25f054",
+        "cell_models.v": "e203e291306cb9a4fe358a77601fe0c6d14ab6e815fb023e63e156dec630ae64"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_r1",
+      "platform": "gf180",
+      "power_grid_solver_failed": true,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 78584.0,
+      "temperature_c": 25,
+      "top": "gate04_secded_comb_72_64",
+      "voltage_v": 5,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.056260317564001e-10,
+            "leakage": 5.6263564829350004e-15,
+            "switching": 1.6247440129520001e-10,
+            "total": 7.681061327457001e-10
+          },
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.06056260317564,
+            "leakage_w": 5.626356482935e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.01624744012952,
+            "total_w": 0.07681061327457,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "1b78b5ae8ee4653a2a17849459fa88fec4521dcfed6ce860ada29d1bb2a4eea9",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.132083386183e-10,
+            "leakage": 5.635836828333e-15,
+            "switching": 1.7064236104490001e-10,
+            "total": 7.838563621043999e-10
+          },
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.06132083386183,
+            "leakage_w": 5.635836828333e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.01706423610449,
+            "total_w": 0.07838563621044,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "34d914a08ad7cf213ff66a788223a07a63ce7037b1eae95379f7cc430b631515",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.181407347322e-10,
+            "leakage": 5.631061412714e-15,
+            "switching": 1.776158809662e-10,
+            "total": 7.957622408867001e-10
+          },
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.06181407347322,
+            "leakage_w": 5.631061412714e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.01776158809662,
+            "total_w": 0.07957622408867,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "2aa6ab8c9c2cf906cf1844d7ad90382d3877857f86f112b14572840b9e43f49a",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 5.148256197572001e-10,
+            "leakage": 5.607496404991e-15,
+            "switching": 1.336027402431e-10,
+            "total": 6.484339386225e-10
+          },
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.05148256197572,
+            "leakage_w": 5.607496404991e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.01336027402431,
+            "total_w": 0.06484339386225,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "2525c4e6f69fa715371d3f82c47d7705562e8edb104e43f2e75905a5ef5bfa99",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.03526690229774,
+            "leakage_w": 5.653921562043e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.009574680589139,
+            "total_w": 0.04484215006232,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "9778ef0896ebc1ed951bcf97c5a3072531c08bd4743387623db09a85569d1139",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995702621400946,
+          "power": {
+            "annotated_pins": 4652,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.655915916,
+            "internal_w": 0.03505190089345,
+            "leakage_w": 5.583776214735e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.290590674,
+            "stdcell_area_um2": 78584.0,
+            "switching_w": 0.009574680589139,
+            "total_w": 0.04462714120746,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "112481252a4fdfc0a7a10072adca7272e75954db51660f04bbfbfe465466530e",
+            "window_ns": 2560
+          }
+        }
+      }
+    },
+    {
+      "architecture": "hsiao",
+      "corner": "TT",
+      "decision_eligible": false,
+      "field_fault_rate": null,
+      "foundry_signoff_pass": null,
+      "full_flow_exit": 2,
+      "full_lifecycle_kgco2e": null,
+      "inputs_sha256": {
+        "6_final.odb": "a4896318205dfb99b71b93576557a15186496f1872de5c87bea99601f1c38cea",
+        "6_final.sdc": "fb061743e3bb3353d01fcbf58a76e2249b4475abb18ffa5deacb29b1164e16a7",
+        "6_final.spef": "449b20d430ff7d882096ad97f0b2e24c9f12f16623ae53f2bba2cfc0e646b42c",
+        "6_final.v": "f3e5d626b4db0725dffd2a2c56796dc98a30d7f7360efa197d7bf090517f260a",
+        "cell_models.v": "e203e291306cb9a4fe358a77601fe0c6d14ab6e815fb023e63e156dec630ae64"
+      },
+      "marginal_embodied_kgco2e": null,
+      "parent_attempt": "open_node_ecc_leakage_r1",
+      "platform": "gf180",
+      "power_grid_solver_failed": true,
+      "replay_corner": "nominal",
+      "route_markers": 0,
+      "seed": 17,
+      "silicon_measured_fmax_hz": null,
+      "stdcell_area_um2": 78412.0,
+      "temperature_c": 25,
+      "top": "gate04_hsiao_72_64",
+      "voltage_v": 5,
+      "whole_memory_energy_j": null,
+      "window_cohort_qualified": true,
+      "windows": {
+        "decode_clean": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.159817054868e-10,
+            "leakage": 5.5708903801130004e-15,
+            "switching": 1.645404659212e-10,
+            "total": 7.805277407169001e-10
+          },
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.06159817054868,
+            "leakage_w": 5.570890380113e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.01645404659212,
+            "total_w": 0.07805277407169,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "c773939b50bb16ea528917cda51aeaa41fb9fb73bcff6cfd97e0585466e74389",
+            "window_ns": 2560
+          }
+        },
+        "decode_correct": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.267283111811001e-10,
+            "leakage": 5.578494324254e-15,
+            "switching": 1.771066710353e-10,
+            "total": 8.038405328989e-10
+          },
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.06267283111811,
+            "leakage_w": 5.578494324254e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.01771066710353,
+            "total_w": 0.08038405328989,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "1d054fb6966e629e467e92c5949d8a0ce4779a15b42490283e8bea9573a5e108",
+            "window_ns": 2560
+          }
+        },
+        "decode_detect": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 6.269634515047e-10,
+            "leakage": 5.575957402471e-15,
+            "switching": 1.792378723621e-10,
+            "total": 8.062069118023e-10
+          },
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.06269634515047,
+            "leakage_w": 5.575957402471e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.01792378723621,
+            "total_w": 0.08062069118023,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "68087723b257a40e370c993fc404ed4517d8c073db9a2481aaba051755c788ce",
+            "window_ns": 2560
+          }
+        },
+        "encode": {
+          "hold_pass": true,
+          "operation_energy_j": {
+            "internal": 5.289509147405999e-10,
+            "leakage": 5.5419201316910006e-15,
+            "switching": 1.386846601963e-10,
+            "total": 6.676410883665e-10
+          },
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.05289509147406,
+            "leakage_w": 5.541920131691e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.01386846601963,
+            "total_w": 0.06676410883665,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 256,
+            "completed": 256,
+            "vcd_sha256": "79d3fc156e6f4200fd241c37c4f5ada07cfb744aefe2699747ca021e324dc2d1",
+            "window_ns": 2560
+          }
+        },
+        "idle_pattern": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.03654456883669,
+            "leakage_w": 5.595592824648e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.009981844574213,
+            "total_w": 0.04652697220445,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "5477ee7940033eec30ae3a84adc4bdeddc8e61aa2ab34fef967cae3c82f698ae",
+            "window_ns": 2560
+          }
+        },
+        "idle_zero": {
+          "hold_pass": true,
+          "operation_energy_j": null,
+          "pin_coverage": 0.9995620757608934,
+          "power": {
+            "annotated_pins": 4565,
+            "hold_tns_ns": 0.0,
+            "hold_violations": 0,
+            "hold_wns_ns": 0.659326613,
+            "internal_w": 0.03633705899119,
+            "leakage_w": 5.520442414308e-07,
+            "setup_tns_ns": 0.0,
+            "setup_violations": 0,
+            "setup_wns_ns": 0.065193184,
+            "stdcell_area_um2": 78412.0,
+            "switching_w": 0.009981844574213,
+            "total_w": 0.04631945490837,
+            "unannotated_pins": 2
+          },
+          "qualified": true,
+          "replay_exit": 0,
+          "setup_pass": true,
+          "simulation": {
+            "admitted": 0,
+            "completed": 0,
+            "vcd_sha256": "dbc04ae38d5c49e8de2707fc6cb6804b96b91ae52f067fd2dc93f97a2beff08a",
+            "window_ns": 2560
+          }
+        }
+      }
+    }
+  ],
+  "contract_sha256": "30bafdfe342a83ec68e6eee9fc4ea5688745ad12dec6bb6b0a38f60892543da9",
+  "service": {
+    "extended_hamming": {
+      "correctable_one_bit_masks": 72,
+      "detectable_two_bit_masks": 2556,
+      "dimensions_nkr": [
+        72,
+        64,
+        8
+      ],
+      "minimum_distance": 4,
+      "tested_three_bit_masks_in_matrix": 59640,
+      "three_bit_syndromes_aliasing_single_bit": 45304
+    },
+    "hsiao": {
+      "correctable_one_bit_masks": 72,
+      "detectable_two_bit_masks": 2556,
+      "dimensions_nkr": [
+        72,
+        64,
+        8
+      ],
+      "minimum_distance": 4,
+      "tested_three_bit_masks_in_matrix": 59640,
+      "three_bit_syndromes_aliasing_single_bit": 34164
+    }
+  },
+  "simulator": "Icarus Verilog version 12.0 (devel) (s20150603-1391-gd480c4d7d)",
+  "simulator_sha256": {
+    "iverilog": "67ad019127af918172156ea3393ca297d61d889bb8b1efb202fcf6e985ca6e82",
+    "vvp": "7d18c437867e2ff41c7e4b7bb2d072e5f1e2cf08794b68405a93423e52334fc0"
+  },
+  "tool_image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987"
+}

@@ -11,7 +11,8 @@ This directory has two layers: stable public guides and detailed generated refer
 | First-time user | [Getting started](getting-started.md), then [Quickstart](quickstart.md) |
 | ISCAS reviewer | [Artifact overview](../experiments/iscas/README.md), [reproduce claims](../experiments/iscas/reproduction.md), [claim index](../experiments/iscas/claims.md) |
 | Broader artifact reviewer | [Reviewer guide](reviewer-guide.md), [Evidence model](evidence-model.md), [Evidence map](evidence-map.md) |
-| Research user | [Methodology](methodology.md), [Experiment pipeline](experiment-pipeline.md), [Results schema](results-schema.md) |
+| Research user | [Methodology](methodology.md), [Experiment pipeline](experiment-pipeline.md), [Results schema](results-schema.md), [PPAS characterization](../research/ppas/PPAS_METRIC_SPECIFICATION.md), [Cross-platform workload, storage and carbon study](../campaigns/open_node_ecc_workload_ppas_r1/README.md), [GF180 power-grid recovery](../campaigns/gf180_pdn_recovery_r1/README.md) |
+| Cross-stack ECC reviewer | [Hsiao, BCH and polar experiment](../campaigns/ecc_family_stack_r1/README.md), [experiment contract](../campaigns/ecc_family_stack_r1/contract.json) |
 | Physical-design user | [Physical design](physical-design.md), [Installation](INSTALLATION.md), [Troubleshooting](TROUBLESHOOTING.md) |
 | Contributor | [Developer guide](developer-guide.md), [Adding an ECC](adding-an-ecc.md), [Adding an experiment](adding-an-experiment.md) |
 

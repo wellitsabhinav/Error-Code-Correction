@@ -1,0 +1,185 @@
+{
+  "campaign": {
+    "campaign_id": "GREENS-PHASE4-CODEWORD-ISOLATION-R1",
+    "contract_sha256": "1cc42a586d4d86418b9f8a979771481744d9b29ac92aa140d0815268079f213f",
+    "deadline_utc": "2026-11-29T15:09:34.762301+00:00",
+    "init_raw_drive_free_bytes": 76390699008,
+    "initial_raw_drive_free_bytes": 76390699008,
+    "parent_commit": "0a8b6a92580538a6e071e8a6acc2ac6c14577055",
+    "started_utc": "2026-11-29T09:09:34.762301+00:00"
+  },
+  "comparison": {
+    "B6_equals_B4": true,
+    "C1_equals_B7": true,
+    "best_C1_development_proxy": {
+      "boundary_AI_operands": 500,
+      "boundary_IA_operands": 500,
+      "candidate_id": "C1",
+      "clamp_hex": "3c9a2b98347c5cac4a",
+      "completed_useful": 1000,
+      "input_edges": 35682,
+      "input_reduction_vs_zero_percent": -0.9106334841628959,
+      "internal_rtl_xor_edges": 71522,
+      "matched_parity_switching_proxy_pj": 1114.5811252746587,
+      "parity_proxy_pj_saved_per_op": 0.017386293705301113,
+      "parity_switching_reduction_vs_zero_percent": 1.535935877109279,
+      "proxy_saving_fraction_of_parent_total_percent": 0.03312289308149351,
+      "workload": "low_hd",
+      "xor_reduction_vs_zero_percent": -1.3088189467123714
+    },
+    "worst_C1_held_out_proxy": {
+      "boundary_AI_operands": 83,
+      "boundary_IA_operands": 83,
+      "candidate_id": "C1",
+      "clamp_hex": "3c9a2b98347c5cac4a",
+      "completed_useful": 225,
+      "input_edges": 6528,
+      "input_reduction_vs_zero_percent": -0.6785934608266502,
+      "internal_rtl_xor_edges": 14060,
+      "matched_parity_switching_proxy_pj": 240.23227981337993,
+      "parity_proxy_pj_saved_per_op": -0.00998919210960038,
+      "parity_switching_reduction_vs_zero_percent": -0.9444170634558599,
+      "proxy_saving_fraction_of_parent_total_percent": -0.006944834198897666,
+      "workload": "bursty",
+      "xor_reduction_vs_zero_percent": -1.8692943051731634
+    }
+  },
+  "contract_sha256": "1cc42a586d4d86418b9f8a979771481744d9b29ac92aa140d0815268079f213f",
+  "decision": "NO_GO_BEFORE_CANDIDATE_RTL",
+  "development_inactive_cycles": 2394,
+  "development_workloads": {
+    "correlated": "fb8aa8d74822d44de66a2d5ccf526a98a80d9e1822d8349e9236a7e130782164",
+    "low_hd": "28ed6aa3f80f9dcddd1ef34bb83d83e77246cdfd58e2009ff89971125dd4067f",
+    "mix_blocked": "d2d568b1989d8258929b5e5625b74f5037b2f5f506a78db4b61800dfc9ff63cc",
+    "mix_interleaved": "1a2e5d5883334058b5465869c2a79c3d25a29fd2fa033fa0613b810da2700c82",
+    "uniform": "79681a5b58d709ffa87118805da33b6a14b8e2286522431d155543a965b3922b"
+  },
+  "gates": {
+    "N1-G00": "CONFIRMED_BOUNDARY_ACTIVITY",
+    "N1-G01": "VERIFIED_LINEAR_FORMS",
+    "N1-G02": "FROZEN_EQUAL_BUDGET_SEARCH",
+    "N1-G03": "STOP_BEFORE_RTL",
+    "N1-G04": "GATED_BY_NO_GO",
+    "N1-G05": "GATED_BY_NO_GO",
+    "N1-G06": "GATED_BY_NO_GO",
+    "N1-G07": "GATED_BY_NO_GO",
+    "S00": "QUALIFIED_STATIC_LEAKAGE",
+    "S01": "ARCHIVED_CONTROLS_AND_SCREENING",
+    "S02": "QUALIFIED_COMPONENTS_ONLY",
+    "S03": "NO_DISTINCT_SUSTAINABILITY_SELECTION",
+    "S04": "ANALYTICAL_ONLY",
+    "S05": "GATED_BY_NO_GO",
+    "S06": "GATED_BY_NO_GO",
+    "S07": "GATED_BY_NO_GO",
+    "S08": "NO_GO_BEFORE_CANDIDATE_RTL"
+  },
+  "inherited_formal": {
+    "D0": {
+      "mask_counts": [
+        1,
+        72,
+        2556
+      ],
+      "receipt": "formal/p3-fdcbdcd8149375c41406/7bc63103b37f-8e4f64bfc08f/record.json",
+      "receipt_sha256": "6537ada3a6f7c53f7fd009ac16ecb1bf11cc3811ab0860f58cae05082bfd4bb1",
+      "rtl_sha256": "7bc63103b37f2c22072775ff792e3ab2401ae9970762724b29cf18d8a6202758",
+      "status": "PASS"
+    },
+    "D1": {
+      "mask_counts": [
+        1,
+        72,
+        2556
+      ],
+      "receipt": "formal/p3-cbb1d348f1c24a2081ce/7b89e59175e2-8e4f64bfc08f/record.json",
+      "receipt_sha256": "611c122d188f698f93a78cc0d620fe2bd1787db9beed719ca3613b3eb7bf63ad",
+      "rtl_sha256": "7b89e59175e2c26c3a48ee95b7a9ba1c1dd0d21df2fc5acbdec9c6343b05cea2",
+      "status": "PASS"
+    },
+    "E": {
+      "mask_counts": [
+        1,
+        72,
+        2556
+      ],
+      "receipt": "formal/p3-7f2159b5fb2dea9beb6a/5a13daafed38-8e4f64bfc08f/record.json",
+      "receipt_sha256": "0daf0dc942849f3db8e04549d03a5de31a87c738ce98106141ae6a8cdc3c272b",
+      "rtl_sha256": "5a13daafed3871b017dfad8378b8e40a3b66239fa3052d8b10d3bcc322bc2f82",
+      "status": "PASS"
+    }
+  },
+  "new_candidate_formal_proofs": 0,
+  "new_routes": 0,
+  "optimizer_check": {
+    "status": "PASS",
+    "tiny_exhaustive_domains": [
+      16,
+      8
+    ],
+    "uniform_vectors": 16
+  },
+  "parent_manifest_sha256": "b6bca4ac376cfccb7cdd8685a67d7b9284f5398ede182c10bde6df0d97e7290f",
+  "physical_controls": {
+    "D0": {
+      "physical_identity": "route-p3-fdcbdcd8149375c41406-seed17-10ns",
+      "placement_identity": "fc93b89ac986258beddca03ba08002adca0ea1a433fdc0fdb6900b347333d28b",
+      "receipt": "eda/route-p3-fdcbdcd8149375c41406-seed17-10ns/record.json",
+      "routed_odb_sha256": "40ac53478fc02063879793e4c7fe3a007ed92222de3d08f32dc0f982e690bc1c"
+    },
+    "D1": {
+      "physical_identity": "route-p3-cbb1d348f1c24a2081ce-seed17-10ns",
+      "placement_identity": "0d8817443b0b7faaf19d03ac12e22cb6f860200f6e30b9bb6c19bcea7b00e696",
+      "receipt": "eda/route-p3-cbb1d348f1c24a2081ce-seed17-10ns/record.json",
+      "routed_odb_sha256": "20d606b17dcac491689396f677e2beaf8f9d80a310d7eb24a10cea374787718e"
+    },
+    "E": {
+      "physical_identity": "route-p3-7f2159b5fb2dea9beb6a-seed17-10ns",
+      "placement_identity": "74f9f3a63baec994d64469a142584a8483645a03ec85c68db70b8b6ac4f195be",
+      "receipt": "eda/route-p3-7f2159b5fb2dea9beb6a-seed17-10ns/record.json",
+      "routed_odb_sha256": "65799215d33d5c46611cc75644b7b9a8e0ccd8845de14b5667fee202cc61d3a9"
+    }
+  },
+  "raw_artifacts": {
+    "campaign.json": "ee260006c9c2dcd2759c52920a170af841fd006c572dda6a7432b4702f96747a",
+    "replay-development-01/replay.json": "aeb6e9e8c00a00edcea26a16c039406af447a806b38975cf7e235ecb408a8667",
+    "replay-held_out-02/replay.json": "0f9c1d49767006e93c22fd1e9698e835dac42aa0c20a96050e9fe505574a97c1",
+    "s00-03/qualification.json": "68b9cbf466c9d80c6cb15b5fe36ef74d0a0d2151a9d649e67d4b08e40f832f89",
+    "screen-v2/development.json": "d06cddedcb4e0583625aa206f20160662a887b034bd402b9db62e253aed22480",
+    "screen-v2/held_out.json": "a578320776beb00b8e8c340bd722d52a957f2fc4f00c428726e3f88ee3d48cb1",
+    "screen-v2/selection.json": "7fec0c4653d39236e6659649e2068dfa7530f3278a06bd5855e7388e2401c8e5",
+    "screen-v2/superseded_pass.json": "5c92ca01587938a703db7614ce75abd08609c0522d6682933bfe3191770d4f06"
+  },
+  "rtl_coefficients": [
+    {
+      "internal_nodes": 141,
+      "module": "p3_parity",
+      "output_nodes": 8,
+      "vectors": 81
+    },
+    {
+      "internal_nodes": 149,
+      "module": "p3_syndrome",
+      "output_nodes": 8,
+      "vectors": 89
+    }
+  ],
+  "s00_d1_idle_agreement": {
+    "d1_combinational_cells": 545,
+    "liberty_evaluator_w": 2.000717821533e-09,
+    "opensta_replay_w": 2.000717777472157e-09,
+    "relative_error": 2.202251749027122e-08
+  },
+  "s00_static_agreement": true,
+  "selection_raw_sha256": "7fec0c4653d39236e6659649e2068dfa7530f3278a06bd5855e7388e2401c8e5",
+  "table_sha256": {
+    "boundary_opportunity.csv": "3735d4e469e646dd56329245884e160c276e45f0e75ea711ca0c4b06799132a8",
+    "boundary_switching.csv": "1e3d1cfd50d5e6a96a82246de439f53be4bd4349ca0289fbe6fa38b108616428",
+    "carbon_selection_regret.csv": "3295cbdbed0e7e882265965eafe96f08885e48adcf2feb28cd31be73bd448ef7",
+    "clamp_screening.csv": "7d53c34561cc49f2539ed762f9bb035fb39db78e9ca5532ba3a97d3b655bcb48",
+    "idle_duration_crossover.csv": "ddfbd999a72719ec832821c3a9972ad4a3ab3e71ff57cbf45a7a1e1c7e2c24bd",
+    "state_dependent_power_qualification.csv": "af8fe9944fd3f9cbf5328a8efbccdd82d8ff93e0ffbce0a5369a5046306e51a1",
+    "sustainability_cost_matrix.csv": "ac117b1cbce2f10df29b33b397c8850f642e244b8fb38db43d746905ad346d3e",
+    "sustainability_decision_matrix.csv": "bfdbf8df1b5629850df142c87707547b4ead4de3567bf9430ed9f76eecb2dc85",
+    "sustainability_objective_comparison.csv": "6b076711acac11ad87b5693d3446c3f7497cb0ec2e7e1074027601626900fe51"
+  }
+}

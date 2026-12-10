@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "campaign_id": "GREENS-PHASE4-CODEWORD-ISOLATION-R1",
+  "parent_commit": "0a8b6a92580538a6e071e8a6acc2ac6c14577055",
+  "parent_branch": "research/phase3-joint-ecc-optimization",
+  "branch": "research/phase4-codeword-isolation",
+  "hypothesis": "An ECC-valid inactive decoder codeword can jointly improve isolation transition energy, inactive power and scoped lifecycle carbon compared with conventional clamps, minimum-leakage vectors and retention at equal service.",
+  "budget": {
+    "wall_seconds": 21600,
+    "prior_art_seconds": 2700,
+    "additional_persistent_bytes": 2147483648,
+    "physical_workers": 1,
+    "new_development_routes_max": 4,
+    "new_held_out_layouts_max": 2
+  },
+  "raw_root": "G:/GREEN-ECC-PHY/experiments/phase4_n1",
+  "physical": {
+    "parent_raw": "G:/GREEN-ECC-PHY/experiments/phase3",
+    "platform": "sky130hd",
+    "pvt": "TT 1.8 V 25 C",
+    "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "activity": "Phase III Method B, zero-delay routed estimate, four drain cycles, Method C unavailable",
+    "seed": 17,
+    "clock_period_ns": 10,
+    "controls": {
+      "D0": "p3-fdcbdcd8149375c41406",
+      "D1": "p3-cbb1d348f1c24a2081ce",
+      "E": "p3-7f2159b5fb2dea9beb6a"
+    }
+  },
+  "service": {
+    "code_id": "code-03cfced384d476868a1d",
+    "matrix_sha256": "05fd3ef0a483bfef2195e7517902358045fd72143ea7b7586d8695e6560fddd9",
+    "functional_unit": "one completed 64-bit exclusive ECC read or write",
+    "fault_weights": [0, 1, 2],
+    "latency_cycles": 1,
+    "initiation_interval_cycles": 1,
+    "reset": "synchronous active low",
+    "macro": null,
+    "interface": "Phase III p3_codec exclusive interface, valid/status and raw received-word echo as qualified by the parent service contract"
+  },
+  "screen": {
+    "development": ["uniform", "correlated", "low_hd", "mix_interleaved", "mix_blocked"],
+    "held_out": ["read_dominated", "write_dominated", "bursty", "idle"],
+    "development_weighting": "pool all boundary events from the five Phase III development traces. For per-operation reporting preserve each trace separately.",
+    "primary_path": "decoder. Diagnose the encoder and decoder separately. A decoder codeword is required to test the ECC-specific question.",
+    "threshold_percent": 5,
+    "stop": "Stop before candidate RTL and routing if the upper bound or held-out screening misses materiality, if the codeword constraint adds no useful capability, or if a sustainability-selected point has no credible advantage over the strongest relevant controls.",
+    "search_evaluations_per_objective": 1536,
+    "search_seed": 4101,
+    "crossover": "Require matched entry/exit and inactive power before numerical lifecycle or crossover claims. Use disjoint accounting windows and admitted candidates only."
+  }
+}

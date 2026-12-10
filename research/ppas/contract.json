@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "study_id": "GREENS-PPAS-CARBON-FEASIBILITY-R1",
+  "parent_branch": "research/memory-state-reuse",
+  "parent_commit": "83838cf92d8fcae040615686475214852079c3df",
+  "branch": "research/ppas-carbon-feasibility",
+  "started_utc": "2026-11-29T17:54:00Z",
+  "deadline_utc": "2026-11-29T20:54:00Z",
+  "scope": "Read-only evidence intake, deterministic derivations, and prior-art review. No new RTL, physical-design jobs, raw artifact copies, or reopened hypotheses.",
+  "evidence": {
+    "date_seeds": [11, 13, 17, 19, 23],
+    "date_designs": ["secded_comb", "secded_pipe"],
+    "phase2_plus_activity": "gate04-clean-prefix-1000",
+    "iscas_seeds": [11, 13, 17, 19, 23],
+    "phase3_retiming_seeds": [13, 17, 23],
+    "phase3_retiming_designs": ["p3-be1ea2d3e7add507edcf", "p3-2332bd7829a6d326f096"],
+    "clock_period_ns": 10.0,
+    "fault_service": "64-bit payload, clean service, correction of all single codeword bits and detection of all distinct double-bit faults within each admitted interface.",
+    "date_and_phase2_max_latency_cycles": 3,
+    "date_max_stdcell_area_um2": 35000,
+    "other_max_latency_cycles": 1,
+    "max_initiation_interval_cycles": 1
+  },
+  "deployment": {
+    "lifetime_years": 5,
+    "active_fraction_with_clocked_idle": 0.25,
+    "active_fraction_without_clocked_idle": 1.0,
+    "nominal_wafer": "tsmc8_2025",
+    "nominal_grid": "grid_mid",
+    "scenario_source": "research/phase2_plus/sustainability/scenario_assumptions.yaml",
+    "source_registry": "research/phase2_plus/sustainability/sources.csv",
+    "robust_definition": "All existing three numeric 8-inch proxies crossed with the three existing grid values at the same service demand, parent geometry and manufacturing accounting boundary. Treat this set as a deterministic envelope without probabilities.",
+    "geometry_sensitivities": ["dense-layout", "larger-low-yield"],
+    "models": ["fixed", "allocated", "marginal"],
+    "budget_domain": "All nonnegative budgets. Derive exact entry events and half-open intervals from nominal and worst scenario totals. Use the first nominal breakpoint as a reported reference budget, never as an externally mandated cap."
+  },
+  "decisions": {
+    "methodology_go": "Pinned and reproducible evidence, explicit scope, complete budget partitions, and independent numerical checks.",
+    "engineering_go": "A nonempty decision interval or a lifecycle preference reversal under qualified assumptions reveals a deployment choice that conventional PPA feasibility alone leaves open. Quantify, and bound to the modeled scope.",
+    "publication_go": "A useful capability differentiated from existing PPAS or PPACE, ACT-style accounting, budget-constrained hardware optimization and robust feasibility. Application-specific examples alone are insufficient."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "campaign_id": "GREENS-PHASE3-JOINT-OPTIMIZATION-R1",
+  "parent_commit": "f84a708cfc77ba93065f8cad7291f6f5750ade19",
+  "hypothesis": "Joint search over code, logic graph and architecture finds feasible ECC hardware that improves on equal-budget sequential and random search.",
+  "budget": {
+    "wall_seconds": 86400,
+    "persistent_bytes": 8589934592,
+    "temporary_bytes": 5368709120,
+    "minimum_free_bytes": 5368709120,
+    "physical_workers": 1,
+    "job_memory_mib": 2560,
+    "job_cores": 1,
+    "route_timeout_seconds": 1500,
+    "synthesis_timeout_seconds": 240,
+    "formal_timeout_seconds": 90,
+    "prior_art_seconds": 3600,
+    "sdf_recovery_seconds": 7200
+  },
+  "physical": {
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "platform": "sky130hd",
+    "pvt": "TT 1.8 V 25 C",
+    "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "platform_config_sha256": "5d0f165f8f292cd2ec3c326905d5b942df8979a871aaf465c01d69e799d443bf",
+    "source_constraints": "scripts/revision2/configs/ecc.sdc",
+    "development_seed": 17,
+    "held_out_seeds": [13, 23],
+    "clock_period_ns": 10.0,
+    "replication": [
+      {"seed": 13, "clock_period_ns": 10.0},
+      {"seed": 23, "clock_period_ns": 10.0},
+      {"seed": 17, "clock_period_ns": 5.0},
+      {"seed": 17, "clock_period_ns": 4.0}
+    ],
+    "aggressive_pilot_basis": "Phase II+ extracted 10 ns setup slacks were 5.601301670 ns and 7.211703300 ns. A 4 ns implemented constraint challenges the first layout's implied 4.399 ns period. The 10 ns constraints, including input/output delays, do not qualify either design at 4 ns.",
+    "required_route_artifacts": ["6_final.odb", "6_final.v", "6_final.sdc", "6_final.spef"],
+    "admission": "Completed detailed route with zero remaining tool markers, nonnegative setup and hold WNS, zero setup and hold TNS and violation counts, and traceable inputs. DRC markers are not a signoff result.",
+    "flow_controls": {
+      "core_utilization_percent": 35,
+      "core_aspect_ratio": 1,
+      "core_margin_um": 10,
+      "place_density": 0.55,
+      "lec_check": 0
+    }
+  },
+  "service": {
+    "payload_bits": 64,
+    "codeword_bits": 72,
+    "fault_weights": [0, 1, 2],
+    "simultaneous": "Independent encoder and decoder inputs on the same valid transaction; raw received codeword echo; synchronous active-low reset; II=1. Primary candidates and combinational controls have latency 1 rising-edge interval. Separate pipeline cohort uses latency 3.",
+    "exclusive": "One read or write per valid transaction; read syndrome verified for every valid read. Synchronous active-low reset; latency 1 and II=1. Memory-interface cohort is separate from simultaneous service."
+  },
+  "workloads": {
+    "development": {"uniform": 104375203646206, "correlated": 390217, "low_hd": 108017},
+    "held_out": {"read_dominated": 202611291, "write_dominated": 202611292, "bursty": 202611293},
+    "power_trace_operations": 1000,
+    "single_waveform_max_bytes": 268435456,
+    "min_direct_pin_fraction": 0.95
+  },
+  "search": {
+    "matrix_graph_seed": 730371,
+    "random_search_seed": 901337,
+    "candidate_budget": 192,
+    "per_strategy_synthesis": 5,
+    "per_strategy_route": 1,
+    "synthesis_limit": 24,
+    "route_limit": 8,
+    "strategies": ["S1", "S2", "J1", "random"],
+    "materiality_percent": {"energy": 5, "area": 5, "lifecycle": 5, "mixed_residual": 5},
+    "selection": "Timing and service are hard gates. Rank only compatible rows. Methods consume the same logical evaluation budget, including when a physical result is cached across methods."
+  },
+  "claims": {
+    "power": "Method A estimates propagated activity. Method B estimates energy for a routed netlist using zero-delay internal activity and counted completed transactions. Full SDF Method C is unavailable until qualified.",
+    "carbon": "Reuse Phase II+ wafer-category source registry and tested scenario model. Source is a proxy, not a SKY130 process inventory. Retain disjoint operation and idle windows.",
+    "held_out": "Freeze selection before using held-out workload or scenario results. Route identities require distinct placement or route results. Synthesis and screened graph proxies do not establish PPA."
+  }
+}

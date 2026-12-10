@@ -231,3 +231,11 @@
 /docs/figures/greens_research_flow.svg text eol=lf
 /scripts/generate_greens_flow.py text eol=lf
 /scripts/check_documentation.py text eol=lf
+
+# Preserve the byte-bound reports in the Phase II package seal.
+/research/phase2/README.md -text !eol
+/research/phase2/PHASE_II_RESEARCH_REPORT.md -text !eol
+/research/phase2/reports/DATE_REVIEW_TRACEABILITY.md -text !eol
+/research/phase2/reports/P2_G00_READINESS.md -text !eol
+/research/phase2/reports/STORAGE_AUDIT.md -text !eol
+/research/phase2/repository_audit.md -text !eol
