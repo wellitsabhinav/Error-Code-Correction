@@ -109,7 +109,9 @@ def net_capacitances(path):
 def matched_fill(raw, layouts):
     results = []
     index = {(row["platform"], row["candidate"], row["view"]): row for row in layouts}
-    for platform, candidate in product(FLOW["platform_order"], CANDIDATES):
+    for platform, candidate, view in index:
+        if view != "filled":
+            continue
         base, filled = (index[(platform, candidate, flag)] for flag in VIEWS)
         row = {"platform": platform, "candidate": candidate, "status": filled["status"],
                "common_route_checkpoint": filled["shared_checkpoint"], "same_signal_def": filled["same_signal_def"],
@@ -417,15 +419,16 @@ def storage_records(raw):
         return None
     audit_storage_grid(raw / "devices")
     result = derive_devices(raw / "devices")
-    retry = raw / "devices_psp_retry"
-    if (retry / "receipt.json").is_file():
-        from psp_retry import derive_retry
-        audit_storage_grid(retry)
-        result["psp_recovery"] = derive_retry(retry)
-        check_hash(raw / "devices" / "ihp-sg13g2" / "trials.json", result["psp_recovery"]["identity"]["original_ihp_receipt_sha256"])
+    from psp_retry import derive_retry
+    result["psp_recoveries"] = {}
+    for name, retry in (("osdi_only_build", raw / "devices_psp_retry"), ("xspice_and_osdi_build", raw / "devices_psp_retry_xspice")):
+        if (retry / "receipt.json").is_file():
+            audit_storage_grid(retry)
+            outcome = derive_retry(retry)
+            check_hash(raw / "devices" / "ihp-sg13g2" / "trials.json", outcome["identity"]["original_ihp_receipt_sha256"])
+            result["psp_recoveries"][name] = outcome
     sources = list(result["cases"].values())
-    if result.get("psp_recovery"):
-        sources.append(result["psp_recovery"]["result"])
+    sources.extend(outcome["result"] for outcome in result["psp_recoveries"].values())
     proof = raw / "logic_proof_final"
     for row in sources:
         for partition in row["partitions"]:
@@ -512,6 +515,24 @@ def carbon_results(layouts):
             "comparisons": results, **UNAVAILABLE}
 
 
+def floorplan_sensitivity(raw, source_hashes):
+    study = raw / "floorplan_retry"
+    record = optional_json(study / "run.json")
+    if not record or not (study / "finished.json").is_file():
+        return None
+    platform, candidate = record["platform"], record["candidate"]
+    check_hash(study / "floorplan_retry.py", digest(CAMPAIGN / "floorplan_retry.py"))
+    check_hash(raw / "layouts" / platform / candidate / "case.json", record["parent_case_sha256"])
+    case = study / "layouts" / platform / candidate
+    config = optional_text(case / "config.mk").splitlines()
+    if (f"export CORE_UTILIZATION = {record['core_utilization_percent']}" not in config
+            or f"export PLACE_DENSITY = {record['place_density']}" not in config):
+        raise ValueError("Density retry configuration differs")
+    rows = list(normalize_case(study, platform, candidate, source_hashes).values())
+    carbon = [row for row in carbon_results(rows)["comparisons"] if row["platform"] == platform]
+    return {"identity": record, "layouts": rows, "metal_fill": matched_fill(study, rows), "carbon": carbon}
+
+
 def derive(raw):
     run = read_json(raw / "layout_run.json")
     if run["campaign"] != CONTRACT["id"] or run["image"] != FLOW["image"]:
@@ -530,7 +551,8 @@ def derive(raw):
              for row in normalize_case(raw, platform, candidate, run["source_sha256"]).values()]
     return {"campaign": CONTRACT["id"], "tool_image": run["image"], "contract_sha256": digest(CAMPAIGN / "contract.json"),
             "logic": logic_records(raw), "devices": storage_records(raw), "layouts": cases,
-            "metal_fill": matched_fill(raw, cases), "timing_sensitivity": timing_controls(raw, cases), "carbon": carbon_results(cases)}
+            "metal_fill": matched_fill(raw, cases), "timing_sensitivity": timing_controls(raw, cases), "carbon": carbon_results(cases),
+            "floorplan_sensitivity": floorplan_sensitivity(raw, run["source_sha256"])}
 
 
 def main():

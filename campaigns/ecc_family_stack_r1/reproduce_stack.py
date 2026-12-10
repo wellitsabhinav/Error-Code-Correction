@@ -12,29 +12,37 @@ from derive_stack import derive
 from layout import CAMPAIGN, CONTRACT, CANDIDATES, FLOW, digest, read_json, write_json
 
 
+def layout_members(case):
+    identity = case / "case.json"
+    if not identity.is_file():
+        raise ValueError(f"Missing the attempted layout receipt at {case}")
+    row = read_json(identity)
+    names = {identity, *(case / name for name in ("config.mk", "tool-inputs.sha256") if (case / name).is_file())}
+    names.update(p for p in case.iterdir() if p.is_file() and p.suffix in {".log", ".json", ".exit"})
+    for view in row["layout_views"].values():
+        names.update(case / name for name in view["sha256"])
+    # Preserve detailed stage logs and metrics even when a final layout failed.
+    for branch in ("unfilled", "filled"):
+        names.update(p for p in (case / branch / "logs").rglob("*") if p.is_file())
+    return names
+
+
 def selected(raw):
     paths = {raw / name for name in ("layout_run.json", "layout_finished.json", "activity_finished.json")}
-    roots = {"inputs", "activity", "activity_controls", "cell_models", "devices", "devices_psp_retry", "logic_proof_final",
-             "timing_sensitivity"}
+    roots = {"inputs", "activity", "activity_controls", "cell_models", "devices", "devices_psp_retry", "devices_psp_retry_xspice",
+             "logic_proof_final", "timing_sensitivity"}
     roots.update(p.name for p in raw.glob("logic_proof*") if p.is_dir())
+    study = raw / "floorplan_retry"
+    if (study / "finished.json").is_file():
+        record = read_json(study / "run.json")
+        paths.update(study / name for name in ("run.json", "finished.json", "floorplan_retry.py"))
+        paths.update(layout_members(study / "layouts" / record["platform"] / record["candidate"]))
+        roots.update(("floorplan_retry/activity", "floorplan_retry/cell_models"))
     for name in roots:
         paths.update(p for p in (raw / name).rglob("*") if p.is_file() and not p.is_symlink())
     for platform in FLOW["platform_order"]:
         for implementation in CANDIDATES:
-            case = raw / "layouts" / platform / implementation
-            identity = case / "case.json"
-            if not identity.is_file():
-                raise ValueError(f"Missing the attempted layout receipt at {case}")
-            row = read_json(identity)
-            paths.add(identity)
-            paths.update(case / name for name in ("config.mk", "tool-inputs.sha256")
-                         if (case / name).is_file())
-            paths.update(p for p in case.iterdir() if p.is_file() and p.suffix in {".log", ".json", ".exit"})
-            for view in row["layout_views"].values():
-                paths.update(case / name for name in view["sha256"])
-            # Preserve detailed stage logs and metrics even when a final layout failed.
-            for branch in ("unfilled", "filled"):
-                paths.update(p for p in (case / branch / "logs").rglob("*") if p.is_file())
+            paths.update(layout_members(raw / "layouts" / platform / implementation))
     return sorted(paths)
 
 
