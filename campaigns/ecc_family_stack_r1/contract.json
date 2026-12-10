@@ -1,0 +1,146 @@
+{
+  "id": "ecc_family_stack_r2",
+  "question": "How do three k=64 ECC implementations trade storage overhead, fault service, circuit PPA, and operational carbon under matched technology conditions?",
+  "parent_commit": "b78bb5653c96c8d81498240260e0ed2668fc228f",
+  "pilot": "The r1 pilot used volatile WSL scratch. Its ASAP7 BCH and polar cases timed out, and a later WSL restart cleared the pilot raw directory. This run uses persistent native WSL scratch and mirrors the retained layout inputs and outputs.",
+  "pinned_contracts": {
+    "platform": "campaigns/open_node_ecc_leakage_r1/contract.json",
+    "gf180_rc": "campaigns/gf180_pdn_recovery_r1/gf180_nominal_rc.tcl",
+    "physical_storage": "campaigns/open_node_ecc_workload_ppas_r1/device_contract.json"
+  },
+  "flow": {
+    "image": "sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987",
+    "platform_order": [
+      "asap7",
+      "sky130hd",
+      "ihp-sg13g2",
+      "gf180"
+    ],
+    "corner": "TC",
+    "seed": 17,
+    "period_ns": 50,
+    "io_delay_ns": 1,
+    "output_load_ff": 1,
+    "utilization_percent": 35,
+    "place_density": 0.55,
+    "core_margin_um": {
+      "asap7": 10,
+      "sky130hd": 10,
+      "ihp-sg13g2": 20,
+      "gf180": 10
+    },
+    "fill_sha256": {
+      "sky130hd": "42a7826959f8e3eea7c35004246a2123dc9e5d1134dca8e91c0840c3c4d365ff",
+      "ihp-sg13g2": "caa72771f05022642b5c850ed128799df8f2f76741b248964453a1ad015467dd",
+      "gf180": "0157c7a84241254694c7d3890c6baff76fe5ce84c3a3663c0ff13f561d6cf1a3"
+    },
+    "fill_engine_sha256": "0af808fd34831ebf1a8ab47ac2873097e117bdcb872cb89759a3b1f008dbf794",
+    "route_boundary": "Same declared clock and load, with one completed encode or decode protection request every cycle during active windows. Independent encoder and decoder lanes, one cycle of latency, synchronous active-low reset. Standard cells plus the registered harness. Logical storage geometry and physical SRAM macros have distinct boundaries.",
+    "fill_policy": "Make the exact unfilled route checkpoint available to each PDK fill branch. Check shapes and extraction artifacts independently. No pinned tool recipe for ASAP7 density fill."
+  },
+  "candidates": {
+    "hsiao": {
+      "top": "gate04_hsiao_72_64",
+      "word_bits": 72,
+      "correction_radius": 1,
+      "double_service": "DETECT"
+    },
+    "bch78": {
+      "top": "gate04_bch_78_64",
+      "word_bits": 78,
+      "correction_radius": 2,
+      "double_service": "CORRECT",
+      "format": "Gate 03R shortened primitive binary BCH, generator 21629 and GF(2^7) primitive polynomial 0x83"
+    },
+    "polar128": {
+      "top": "family_polar_bec_128_64",
+      "word_bits": 128,
+      "correction_radius": 1,
+      "double_service": "DETECT",
+      "format": "Non-systematic F tensor power with seven stages, no bit reversal, k=64 exact BEC reliability order at erasure probability 1/2, ascending information coordinates",
+      "frozen_mask_hex": "000000010007177f01171fff7fffffff",
+      "decoder": "Bounded hard-decision decoder via inverse-transform frozen syndrome. Correction radius one. No soft-decision SC or SCL."
+    }
+  },
+  "verification": {
+    "proof": "Symbolic RTL reset, valid and echo alignment, exact algebraic code distance and bounded service, and independently attempted fault-service proof over arbitrary payload and all W0/W1/W2. Record implemented and unproved scopes separately.",
+    "injection": "Write encoded payloads for 00, FF, checkerboard, and deterministic hashed fills to a logical shadow array. Replay all W0/W1/W2 masks per fill and deterministic W3/adjacent burst samples. Retain measured unsupported outcomes.",
+    "workload": "Independent per-operation windows with 16 warmup and 128 measured requests for active windows. Use the same payload and mask generator and a checked response denominator for every layout. Include zero and patterned clocked idle.",
+    "seed": 20261210,
+    "warmup_cycles": 16,
+    "measured_cycles": 128,
+    "min_pin_coverage": 0.9995,
+    "operations": [
+      "encode",
+      "clean",
+      "single",
+      "double",
+      "idle_zero",
+      "idle_pattern"
+    ]
+  },
+  "physics": {
+    "question": "Quantify 6T circuit response to a shared event with explicit charge partitions. Bring the observed storage-state masks into a deterministic logical mapping.",
+    "width_ps": 50,
+    "partitions": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.5
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "qualification": "Pin native compact-model sources and solvers per device family, define the charge dose per schematic, and retain circuit-level states. Field incidence and physical bit interleaving are separate inputs."
+  },
+  "carbon": {
+    "lifetime_years": 5,
+    "utilization": [
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "reference_utilization": 0.25,
+    "grid_ids": [
+      "grid_low",
+      "grid_mid",
+      "grid_high"
+    ],
+    "idle": [
+      "idle_zero",
+      "idle_pattern"
+    ],
+    "word_delivery_mix": {
+      "encode": 0.5,
+      "clean": 0.5
+    },
+    "stress_mix": {
+      "encode": 0.1,
+      "clean": 0.6,
+      "single": 0.2,
+      "double": 0.1
+    },
+    "service_boundary": "Double-error events count as completed protection requests, with recovered and rejected payload outcomes distinguished. Mixes with different delivery obligations cannot support cross-family dominance.",
+    "embodied_boundary": "Use a configurable allowance and pairwise tie. Qualified implementation-specific manufacturing inventory and macro energy remain separate operands."
+  },
+  "limits": {
+    "campaign_seconds": 5700,
+    "case_seconds": 950,
+    "workers": 2,
+    "container_memory_mib": 1536,
+    "container_cores": 2,
+    "formal_seconds_per_claim": 75,
+    "max_activity_seconds_per_layout": 180,
+    "storage": "Keep the retained source, reports and raw outputs in a detached archive."
+  }
+}
