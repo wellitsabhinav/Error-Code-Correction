@@ -222,11 +222,16 @@ def replay_windows(raw, case, row, view, route_pass):
                 raise ValueError(f"Activity receipt differs in {window}")
         power = None
         rails = None
+        ir_drop = None
         coverage = None
         if tool_exit is not None:
             log = optional_text(window / "openroad.log")
             if platform == "gf180":
                 rails = {rail: f"FAMILY_RAIL_COMPLETE {rail}" in log.splitlines() for rail in ("VDD", "VSS")}
+                ir_drop = dict.fromkeys(rails)
+                segments = re.split(r"(?m)^FAMILY_RAIL_COMPLETE (VDD|VSS)\s*$", log)
+                for block, rail in zip(segments[:-1:2], segments[1::2], strict=True):
+                    ir_drop[rail] = value(block, "Worstcase IR drop:")
             if tool_exit == 0:
                 tech = PLATFORMS[platform]
                 if any(f"platforms/{platform}/{name}: OK" not in batch for name in tech["libraries"]):
@@ -245,6 +250,7 @@ def replay_windows(raw, case, row, view, route_pass):
             energy = {part: power[f"{part}_w"] * scale for part in POWER}
         windows[op] = {"simulation": simulation, "replay_exit": tool_exit, "pin_coverage": coverage,
                        "setup_pass": setup, "hold_pass": hold, "gf180_rails_complete": rails,
+                       "gf180_worstcase_static_ir_drop_v": ir_drop,
                        "qualified": qualified, "power": power, "operation_energy_j": energy}
     return windows, receipt.get("compile_exit")
 
@@ -421,7 +427,10 @@ def storage_records(raw):
     result = derive_devices(raw / "devices")
     from psp_retry import derive_retry
     result["psp_recoveries"] = {}
-    for name, retry in (("osdi_only_build", raw / "devices_psp_retry"), ("xspice_and_osdi_build", raw / "devices_psp_retry_xspice")):
+    recoveries = {"osdi_only_build": "devices_psp_retry", "xspice_and_osdi_build": "devices_psp_retry_xspice",
+                  "qualified_startup_protocol": "devices_psp_retry_startup"}
+    for name, directory in recoveries.items():
+        retry = raw / directory
         if (retry / "receipt.json").is_file():
             audit_storage_grid(retry)
             outcome = derive_retry(retry)
@@ -510,6 +519,7 @@ def carbon_results(layouts):
                             "candidates": per_code, "embodied_ties": ties,
                             "pareto_within_service": pareto})
     return {"seconds": seconds, "active_requests_per_second": rate, "scenarios_per_layout_and_mix": len(sweep),
+            "matched_service_mask_weights": [0, 1, 2],
             "reference_duty": reference[0], "reference_grid": "grid_mid", "reference_idle": reference[2],
             "grid_kgco2e_per_kwh": grids, "grid_source_sha256": grid_hash, "example_caps_kgco2e": caps,
             "comparisons": results, **UNAVAILABLE}

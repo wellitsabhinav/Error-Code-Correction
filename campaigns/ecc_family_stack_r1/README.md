@@ -2,6 +2,34 @@
 
 This experiment asks when a 64-bit memory protection service changes its energy, area, or operational carbon ordering as the codec, technology, storage fault, and layout fill change. It evaluates exact implementations of Hsiao SECDED, shortened binary BCH, and a new polar-derived hard-decision decoder. The unit of comparison is one registered protection request. The physical layouts contain standard cells and the registered harness. The storage experiments use two explicit 6T schematics and deterministic encoded-data injection.
 
+## Results
+
+Ten unfilled and seven filled layouts qualified across the four technologies. All 102 workload windows passed their transaction checks and replay qualification. Setup and hold were evaluated independently at 10, 25, 50, and 75 ns in 80 extracted STA replays, including the ASAP7 slow-Liberty sensitivity. The SKY130 and IHP BCH routes exceeded their time limits. The separately budgeted SKY130 BCH retry at 22% core utilization and 0.46 placement density also reached the route limit. The archive retains their stage reports and available global-route checkpoints.
+
+The GF180 BCH layout closed setup at 50 ns with +5.30 ns slack and missed setup at 25 ns by 19.70 ns. The extracted hold slack was +0.66 ns at both targets. All three ASAP7 layouts passed the 10 ns replay using the slow Liberty and nominal extraction.
+
+Each cell gives clean-decode energy in **pJ/request** and five-year stress-scenario operational carbon in **g CO₂e**, respectively. These are the nominal unfilled layouts at 20 MHz. The carbon case uses 25% duty, clocked zero-data idle, and 0.349667 kg CO₂e/kWh.
+
+| Platform | Hsiao | BCH | Polar |
+| --- | ---: | ---: | ---: |
+| ASAP7 | 1.199 / 0.262 | 1.762 / 0.337 | 1.942 / 0.408 |
+| SKY130HD | 38.17 / 9.457 | Unavailable | 63.10 / 14.93 |
+| IHP SG13G2 | 40.24 / 10.25 | Unavailable | 64.94 / 16.16 |
+| GF180MCU | 751.75 / 156.05 | 1096.15 / 207.65 | 1262.63 / 255.89 |
+
+All three GF180 implementations passed both rail solves in every filled and unfilled window, for 72 static rail solves. The seven qualified fill pairs inserted 112,948 DEF shapes in total. Matched signal geometry stayed identical and OpenRCX reported identical total capacitance at its emitted precision on the 19,043 compared signal nets. The corresponding checked operation energies were equal at report precision. The observed equality applies to this extractor and configuration. [Machine-readable results](results.json)
+
+The decoder proof covered arbitrary 64-bit payloads for every weight-0 through weight-2 mask. The four stored-data fills covered 55,872 required injections and 2,200 sampled weight-three cases. A corrected flag accompanied an incorrect word in 348 of 568 Hsiao cases, 44 of 616 BCH cases, and zero of 1,016 polar cases in that diagnostic sample. The compositional registered-interface check passed for all three codecs. The archive retains the monolithic BCH SAT attempt that ended at its resource limit. For the polar decoder, the separate flag proof establishes rejection of every mask of weight two through six.
+
+| Native compact-model schematic | Nominal hold flip bracket, fC |
+| --- | ---: |
+| ASAP7, BSIM-CMG | 0.680–0.688 |
+| SKY130, BSIM4 | 6.813–6.875 |
+| IHP SG13G2, PSP103 | 7.125–7.188 |
+| GF180, BSIM4 | 80.0–81.0 |
+
+At equal normalized charge on both neighbors, all four schematics flipped both cells at both coupling settings. In the logical depth-one mapping, BCH corrected the two-bit mask and Hsiao and polar rejected it. With depth two, all three decoded both words by single-error correction. These are conditional responses at the tested geometries, supplies, and pulse settings.
+
 ## Codes and verification
 
 | Implementation | Stored bits per 64-bit word | Minimum code distance | Single error | Double error |
@@ -48,6 +76,12 @@ For paired layouts $a,b$, $C_{\rm op,b}-C_{\rm op,a}$ is the additional marginal
 
 ## Reproduction
 
-The first WSL pilot used volatile scratch, and the ASAP7 BCH and polar attempts reached their route limits. WSL restarted before the pilot files could be archived. The persistent run uses a newly declared budget and retains failed and partial cases in the detached archive. The IHP PSP setup failure is a separate device-run identity.
+The first WSL pilot used volatile scratch, and the ASAP7 BCH and polar attempts reached their route limits. WSL restarted before the pilot files could be archived. The persistent run uses a newly declared budget and retains failed and partial cases in the detached archive. The IHP PSP results include the unsuccessful setup attempts and the successful `--startup osdi` replay of the same model sources. Its solver build is identified separately in the recorded ngspice and OpenVAF receipts. [ngspice OSDI installation and use](https://ngspice.sourceforge.io/docs/ngspice-manual.pdf#page=304)
 
-The raw dataset is kept outside Git. `reproduce_stack.py pack` seals the staged source, commands, route and fill reports, PPA and activity, formal artifacts, and trial decks in a single raw-data archive. `derive_stack.py` writes the numerical derivation. The archive verifier checks member SHA-256 values and regenerates the tracked results. Full layout regeneration uses the bounded WSL flow in `layout.py`.
+The raw dataset is kept outside Git. `reproduce_stack.py pack` seals the staged source, commands, route and fill reports, PPA and activity, formal artifacts, and trial decks. The archive verifier checks member SHA-256 values and regenerates the tracked results. Full layout regeneration uses the bounded WSL flow in `layout.py`. [Detached archive identity](evidence_lock.json)
+
+From the repository root, reproduce the tables with Python 3.12 and the detached ZIP.
+
+```console
+python campaigns/ecc_family_stack_r1/reproduce_stack.py check tmp/greens-ecc-family-stack-evidence.zip
+```

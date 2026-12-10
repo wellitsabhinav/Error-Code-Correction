@@ -10,6 +10,7 @@ from layout import CAMPAIGN, CONTRACT, FLOW, digest, guest_path, read_json, rema
 from pair_physics import COUPLING_FF, IHP, PARTITIONS, STRESS_MULTIPLIER, bracket_response, derive, interpret, pair_deck
 
 
+LEGACY_CONTROL_SHA256 = "34df540a11042894710689e1904279ee4b059a65ec801ebebdfcc90d3c01e558"
 BUDGET_SECONDS = 330
 PDK_REVISION = "e73adb4045731ddec21634146d536380057f6a26"
 OPENVAF_SHA256 = "6918195bc6cca54016095923bea190f7a1d96dd8b062104c602e8c28578cb5e3"
@@ -18,7 +19,7 @@ PSP_FILES = ("cornerMOSlv.lib", "sg13g2_moslv_mod.lib", "sg13g2_moslv_parm.lib",
 OSDI_FILES = ("psp103.osdi", "psp103_nqs.osdi")
 
 
-def run(output, parent, build, pdk, tools):
+def run(output, parent, build, pdk, tools, startup_command):
     started = utcnow()
     deadline = started + timedelta(seconds=BUDGET_SECONDS)
     output.mkdir(parents=True)
@@ -50,7 +51,7 @@ def run(output, parent, build, pdk, tools):
     case = output / IHP["platform"]
     case.mkdir()
     (case / "models").symlink_to("../models", target_is_directory=True)
-    startup = "* Isolated OSDI startup\nset osdi_enabled\n" + "".join(f"pre_osdi /raw/models/ihp/{name}\n" for name in OSDI_FILES)
+    startup = "* Isolated OSDI startup\nset osdi_enabled\n" + "".join(f"{startup_command} /raw/models/ihp/{name}\n" for name in OSDI_FILES)
     (case / "spinit").write_text(startup, encoding="ascii", newline="\n")
     trials = []
 
@@ -83,7 +84,7 @@ def run(output, parent, build, pdk, tools):
                 points.append({"trial": trials[-1]["trial"], "partitions": parts, "coupling_ff": coupling, "states": observed})
     write_json(case / "trials.json", {"case": IHP, "hold_bracket_fc": bracket, "partitions": points, "trials": trials})
     write_json(output / "receipt.json", {"campaign": CONTRACT["id"], "identity": "ihp_psp_osdi_retry_r1",
-                                         "image": FLOW["image"], "pdk_commit": PDK_REVISION,
+                                         "image": FLOW["image"], "pdk_commit": PDK_REVISION, "startup_command": startup_command,
                                          "openvaf_sha256": OPENVAF_SHA256, "binary_sha256": digest(binary),
                                          "source_checksum_record_sha256": digest(source_hash), "build_log_sha256": digest(build_log),
                                          "flags_sha256": digest(flags), "original_ihp_receipt_sha256": digest(parent / IHP["platform"] / "trials.json")})
@@ -93,8 +94,14 @@ def run(output, parent, build, pdk, tools):
 def derive_retry(raw):
     record = read_json(raw / "receipt.json")
     source = raw / "psp_retry.py"
-    if record["pdk_commit"] != PDK_REVISION or record["openvaf_sha256"] != OPENVAF_SHA256 or digest(source) != digest(Path(__file__)):
+    control = digest(source)
+    if (record["pdk_commit"] != PDK_REVISION or record["openvaf_sha256"] != OPENVAF_SHA256
+            or control not in (digest(Path(__file__)), LEGACY_CONTROL_SHA256)):
         raise ValueError("The IHP retry control or PDK identity differs")
+    command = record.get("startup_command", "pre_osdi")
+    startup = (raw / IHP["platform"] / "spinit").read_text(encoding="ascii").splitlines()
+    if command not in ("osdi", "pre_osdi") or startup[2:] != [f"{command} /raw/models/ihp/{name}" for name in OSDI_FILES]:
+        raise ValueError("The archived OSDI startup differs from the declared protocol")
     for path, key in (("build_upstream.log", "build_log_sha256"), ("upstream.sha256", "source_checksum_record_sha256"),
                       ("flags.txt", "flags_sha256")):
         if digest(raw / path) != record[key]:
@@ -107,5 +114,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("output", "parent", "build", "pdk", "tools"):
         parser.add_argument(field, type=Path)
+    parser.add_argument("--startup", choices=("pre_osdi", "osdi"), default="pre_osdi")
     options = parser.parse_args()
-    run(*(getattr(options, field).resolve() for field in ("output", "parent", "build", "pdk", "tools")))
+    run(*(getattr(options, field).resolve() for field in ("output", "parent", "build", "pdk", "tools")), options.startup)
