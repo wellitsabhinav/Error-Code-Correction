@@ -44,7 +44,7 @@ zero-delay activity import has its own admitted evidence and scope.
 
 The cached image contains functional and synthesis models. It lacks a
 qualified full timing-model set for the reconstructed netlists. The reviewed
-OSS CVC fork at `1c5e043ec33ef6f1fdbf38565501c944893a83cf` carries a modified
+OSS CVC fork carries a modified
 Artistic license with explicit acceptance and redistribution terms, and its
 fork README disclaims open-source status. Its public source and license were
 inspected. There is no CVC execution result in the open-source-only tool

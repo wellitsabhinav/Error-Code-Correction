@@ -316,12 +316,12 @@ The guaranteed error universe remains weights zero through two.
 
 ## Tools, power and lifecycle
 
-New physical results use the pinned ORFS image
-`sha256:8eff077230b86729f6248b34eeab370e486fa4052d34c60d9067e3e4aa720987`
+New physical results use the ORFS image pinned in the campaign contract
 and SKY130HD TT at 1.8 V and 25 °C. The final route, tool DRC markers,
 setup WNS/TNS and hold WNS/TNS have separate gates. Detailed-route
 markers provide a router check. Foundry DRC and LVS signoff remain
 outside this experiment. Physical timing comes from post-route STA.
+[Campaign contract](../../campaigns/phase3_joint_optimization_r1/contract.json)
 
 Method A propagates primary-port activity in OpenSTA. Method B uses
 Icarus 13 zero-delay simulation of the matched final netlist; the
@@ -397,8 +397,7 @@ four synthesis-factor diagnostics. Integrated route jobs also
 execute mapping in their respective flow. Thirty-one distinct
 generated RTL identities passed qualification.
 
-Raw artifacts are under `G:/GREEN-ECC-PHY/experiments/phase3`
-or `/mnt/g/GREEN-ECC-PHY/experiments/phase3`. Sampled retained
+Raw artifacts were retained on the campaign volume. Sampled retained
 storage peaked at 5.81 GiB (6,233,635,373 bytes) against the 8 GiB
 ceiling. The raw volume had 71.14 GiB free at that sample. The worker
 bounded its active scratch growth and used a 1 GiB container

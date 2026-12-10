@@ -34,10 +34,9 @@ Instantaneous temporary/container-overlay peak remains unmeasured.
 Filesystem free space includes other host activity. The campaign registry
 keeps per-attempt samples and the verified artifact receipts.
 
-The last verified pushed implementation milestone before packaging was
-`9b76dc9777ee79b33c50a326cfdbaf27c28848f0` on
-`research/phase2-delay-characterization`. Fresh local and tracking refs
-are available through `--status`.
+The last verified pushed implementation milestone before packaging was on
+`research/phase2-delay-characterization`. Fresh local and tracking refs are
+available through `--status`. [Implementation milestone](https://github.com/wellitsabhinav/Error-Code-Correction/commit/9b76dc9777ee79b33c50a326cfdbaf27c28848f0)
 
 ## Validation
 

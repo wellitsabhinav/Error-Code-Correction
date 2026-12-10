@@ -1,14 +1,14 @@
 # A00 checkpoint
 
 The local research branch and fetched GitHub research branch both pointed to
-`967015e1501bf237800f8851bd78ea12f36938af` at campaign initialization. The
+[the Phase II checkpoint](https://github.com/wellitsabhinav/Error-Code-Correction/commit/967015e1501bf237800f8851bd78ea12f36938af) at campaign initialization. The
 worktree had no preexisting changes. The fetched main branch still pointed to
-`f193b9902792c798dde57534137e0075dab0aff4`. The historical scientific-input
-commit `8cf245ac6ac8cb9b010c073d439f04eb204d48a1` is present in Git.
+[the reviewer-first artifact commit](https://github.com/wellitsabhinav/Error-Code-Correction/commit/f193b9902792c798dde57534137e0075dab0aff4). The historical scientific-input
+commit is present in Git. [Scientific-input commit](https://github.com/wellitsabhinav/Error-Code-Correction/commit/8cf245ac6ac8cb9b010c073d439f04eb204d48a1)
 
 The [Phase II validator](../../phase2/scripts/validate_phase2.py) verified all
-189 audited baseline files. The [baseline manifest](../../phase2/baseline_manifest.json)
-SHA-256 is `b3b96bfa26396ab15a7cc57fa2327005b1a8ce82aeacc148dec86c7a95d7052f`.
+189 audited baseline files. The campaign contract records the baseline manifest's SHA-256.
+[Baseline manifest](../../phase2/baseline_manifest.json) · [Campaign contract](../../../campaigns/phase2_plus_r1/contract.json)
 Phase II tests yielded **13 passed, one skipped**. The skip requires Windows
 symlink privilege. The two pre-existing Hsiao encoder and syndrome LF/CRLF
 conflicts are still exact-byte identity failures for the historical contracts.
