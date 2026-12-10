@@ -24,7 +24,7 @@ From an existing checkout, run `python scripts/reproduce_iscas.py --check`. The 
 
 ## Cross-platform ECC study
 
-GREENS extends the registered SECDED comparison to ASAP7, SKY130HD, IHP SG13G2 and GF180MCU. The study includes routed timing, operation-specific energy, transistor-level SRAM charge response and conditional deployment carbon. [Results and reproduction](campaigns/open_node_ecc_workload_ppas_r1/README.md)
+GREENS extends the registered SECDED comparison to ASAP7, SKY130HD, IHP SG13G2 and GF180MCU. The study includes routed timing, operation-specific energy, transistor-level SRAM charge response and conditional deployment carbon. Both GF180 codecs have a separate power-grid recovery with checked workload results. [Cross-platform study](campaigns/open_node_ecc_workload_ppas_r1/README.md) · [GF180 power-grid recovery](campaigns/gf180_pdn_recovery_r1/README.md)
 
 ## Repository map
 
