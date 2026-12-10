@@ -26,6 +26,8 @@ From an existing checkout, run `python scripts/reproduce_iscas.py --check`. The 
 
 GREENS extends the registered SECDED comparison to ASAP7, SKY130HD, IHP SG13G2 and GF180MCU. The study includes routed timing, operation-specific energy, transistor-level SRAM charge response and conditional deployment carbon. Both GF180 codecs have a separate power-grid recovery with checked workload results. [Cross-platform study](campaigns/open_node_ecc_workload_ppas_r1/README.md) · [GF180 power-grid recovery](campaigns/gf180_pdn_recovery_r1/README.md)
 
+The matched 64-bit study adds shortened BCH and a polar-derived hard-decision decoder alongside Hsiao. It links formal fault coverage, metal-density fill, extracted timing and power, paired SRAM-cell injections, and conditional carbon for the four kits. [Cross-stack ECC study and results](campaigns/ecc_family_stack_r1/README.md)
+
 ## Repository map
 
 - Architecture, methods, results, and contributor workflow. [Documentation](docs/README.md)
