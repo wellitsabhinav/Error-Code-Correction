@@ -32,14 +32,17 @@ function el(tag, content, className) {
   return node;
 }
 
-function link(label, reference, internal = false) {
-  const safe = internal ? REPO + reference : /^https?:\/\//i.test(reference) ? reference : null;
-  if (!safe) return el('span', label);
+function link(label, url) {
   const anchor = el('a', label);
-  anchor.href = safe;
+  anchor.href = url;
   anchor.target = '_blank';
   anchor.rel = 'noopener noreferrer';
   return anchor;
+}
+
+function repositoryLink(label, path) {
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  return link(label, REPO + encodedPath);
 }
 
 function options(select, entries, selected) {
@@ -124,12 +127,14 @@ function renderProvenance() {
   const cohort = state.current;
   const section = $('provenance');
   const context = el('p', `${cohort.imported ? 'User-supplied evidence' : cohort.campaign}. ${BOUNDARY[cohort.boundary]}. `);
-  if (cohort.source && !cohort.imported) context.append(link('Campaign methods', cohort.source, true));
+  if (cohort.source && !cohort.imported) context.append(repositoryLink('Campaign methods', cohort.source));
   if (cohort.macro) context.append(` Macro organization: ${cohort.macro}.`);
   const list = el('ul');
   for (const candidate of cohort.candidates) {
     const item = el('li');
-    item.append(link(`${candidate.label} record`, candidate.source, !cohort.imported), ' · ', el('code', candidate.sha256));
+    const label = `${candidate.label} record`;
+    const reference = cohort.imported ? el('span', `${label} · ${candidate.source}`) : repositoryLink(label, candidate.source);
+    item.append(reference, ' · ', el('code', candidate.sha256));
     list.append(item);
   }
   section.replaceChildren(context, list);
@@ -339,14 +344,14 @@ function render() {
 
 function staticSections(data) {
   for (const [title, tier, bits, service, detail, source] of CATALOG) {
-    row($('catalog-rows'), [source ? link(title, source, true) : el('strong', title), el('span', tier, `pill${tier === 'Routed' ? '' : ' neutral'}`), format(bits), service, detail]);
+    row($('catalog-rows'), [source ? repositoryLink(title, source) : el('strong', title), el('span', tier, `pill${tier === 'Routed' ? '' : ' neutral'}`), format(bits), service, detail]);
   }
   const excluded = $('bch-exclusions');
   excluded.append(el('p', 'The SRAM22 BCH(78,64) identity did not close setup at 10 ns. Timing belongs to the historical v3.2 cohort.'));
   const cases = el('ul');
   for (const item of data.bchSram22) {
     const line = el('li', `Seed ${item.seed} · ${format(item.setupNs)} ns setup WNS · `);
-    line.append(link('Routed record', item.source, true));
+    line.append(repositoryLink('Routed record', item.source));
     cases.append(line);
   }
   excluded.append(cases);
