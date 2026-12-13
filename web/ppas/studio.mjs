@@ -1,8 +1,9 @@
 import {
-  DEFAULT_SCENARIO, STAGES, assess, budgetStatus, comparablePair, decisionGroups,
-  operationCrossover, processStepKg, scenarioIssue, usePhase, validateCohort,
+  DEFAULT_SCENARIO, assess, budgetStatus, comparablePair, decisionGroups,
+  operationCrossover, processStepKg, readScenario, scenarioIssue, usePhase, validateCohort,
 } from './model.mjs';
 import {CATALOG, SCANNERS, SERVICES, SOURCES} from './references.mjs';
+import {mountWorkbench} from './workbench-view.mjs';
 
 const $ = id => document.getElementById(id);
 const REPO = 'https://github.com/wellitsabhinav/Error-Code-Correction/blob/main/';
@@ -16,6 +17,7 @@ const PRESETS = {balanced: [50, 0, 0], read: [10, 0, 0], write: [90, 0, 0], stre
 const SCENARIO_FIELDS = ['years', 'duty', 'gridStart', 'gridEnd', 'write', 'correct', 'double', 'cap'];
 const ALLOCATION_FIELDS = ['reference', 'grossDies', 'yieldPct', 'sharePct'];
 const state = {cohorts: [], current: null, candidate: null, scenario: {...DEFAULT_SCENARIO}, inventories: new Map()};
+let updatePhysics;
 const numberFormat = new Intl.NumberFormat('en', {maximumSignificantDigits: 5});
 const compactFormat = new Intl.NumberFormat('en', {notation: 'compact', maximumSignificantDigits: 4});
 
@@ -102,7 +104,7 @@ function populateSelectors() {
   $('population-count').textContent = `${platforms.length} stacks · ${qualified} cohorts with admitted data`;
 }
 
-function selectCohort(cohort) {
+function selectCohort(cohort, preserveScenario = false) {
   state.current = cohort;
   state.candidate = cohort.candidates[0].id;
   populateSelectors();
@@ -111,11 +113,13 @@ function selectCohort(cohort) {
   const codec = cohort.boundary === 'registered-codec';
   $('write-label').textContent = codec ? 'Encode (%)' : 'Write (%)';
   $('read-label').textContent = codec ? 'Clean decode (%)' : 'Clean read (%)';
-  const latency = cohort.latencyCycles === null ? 'Latency unavailable'
-    : `${cohort.latencyCycles} ${cohort.latencyCycles === 1 ? 'cycle' : 'cycles'} shared latency`;
+  const latency = cohort.maxLatencyCycles != null ? `Response limit ${cohort.maxLatencyCycles} cycles`
+    : cohort.candidates.some(candidate => candidate.latencyCycles !== undefined) ? 'Response latency by design'
+      : cohort.latencyCycles === null ? 'Latency unavailable'
+        : `${cohort.latencyCycles} ${cohort.latencyCycles === 1 ? 'cycle' : 'cycles'} shared latency`;
   $('matrix-note').textContent = `${format(cohort.requestMHz)} M requests/s when active · ${latency} · Area reports standard cells.`;
   $('idle').options[1].disabled = cohort.candidates.every(candidate => candidate.idleW.pattern === null);
-  if ($('idle').options[1].disabled) state.scenario.idle = 'zero';
+  if ($('idle').options[1].disabled && !preserveScenario) state.scenario.idle = 'zero';
   updateInputs();
   options($('inventory-candidate'), cohort.candidates.map(candidate => [candidate.id, candidate.label]), state.candidate);
   mountInventory();
@@ -163,19 +167,23 @@ function renderProvenance() {
 function renderComparison(results) {
   const body = $('design-rows');
   body.replaceChildren();
-  for (const {candidate, use, inventory, gates} of results) {
+  for (const {candidate, use, inventory, gates, latencyCycles} of results) {
     const name = el('div');
     name.append(el('strong', candidate.label), el('small', SERVICES[candidate.service] ?? candidate.service));
     const admitted = gates.length === 0;
     const flag = el('div');
     flag.append(el('span', admitted ? (state.current.imported ? 'Source-declared' : 'Admitted') : 'Excluded',
       admitted ? 'pill' : 'pill unavailable'));
-    if (!admitted) flag.append(el('small', candidate.status || gates.join(' · ')));
+    if (!admitted) {
+      flag.append(el('small', gates.join(' · ')));
+      if (candidate.status && candidate.status !== 'FINISHED') flag.append(el('small', candidate.status));
+    }
     const overhead = (candidate.storedBits / state.current.payloadBits - 1) * 100;
     const carbon = el('div', format(use?.carbonG));
     if (state.scenario.useTarget !== null) carbon.append(el('small', budgetStatus(use?.carbonG ?? null, state.scenario.useTarget)));
     row(body, [name, `${candidate.storedBits} (+${format(overhead)}%)`, format(candidate.areaUm2),
-      `${format(candidate.setupNs)} / ${format(candidate.holdNs)}`, `${format(use?.activeW, 1000)} / ${format(use?.idleW, 1000)}`,
+      `${format(candidate.setupNs)} / ${format(candidate.holdNs)}`, format(latencyCycles),
+      `${format(use?.activeW, 1000)} / ${format(use?.idleW, 1000)}`,
       carbon, format(inventory.totalG), flag]);
   }
   const groups = decisionGroups(results).filter(group => group.size > 1);
@@ -183,11 +191,16 @@ function renderComparison(results) {
   const renderFront = front => front ? front.map(id => labels.get(id)).join(', ') : 'unavailable';
   const frontier = $('frontiers');
   frontier.replaceChildren();
+  $('choice').replaceChildren();
   if (groups.length === 0) frontier.textContent = 'A ranked comparison requires two qualified designs with the same guaranteed service.';
   for (const group of groups) {
     const label = SERVICES[group.service] ?? group.service;
     const comparison = ` · PPA ${renderFront(group.ppa)} · with use-phase CO₂e ${renderFront(group.withUse)}`;
     frontier.append(el('strong', label), comparison, el('span', ` · whole lifecycle ${renderFront(group.lifecycle)}`), el('br'));
+    if (group.activeChoiceRegretG > 0) {
+      $('choice').append(el('strong', label), ` · ${renderFront(group.activeChoices)} draws the least active power. `,
+        `${renderFront(group.useChoices)} minimizes modeled use CO₂e and saves ${format(group.activeChoiceRegretG)} g over the lifetime.`, el('br'));
+    }
   }
   const sameService = groups.length === 1 ? results.filter(result => result.candidate.service === groups[0].service
     && !result.gates.length && Number.isFinite(result.use?.carbonG)) : [];
@@ -335,10 +348,12 @@ function render() {
   const issue = scenarioIssue(state.scenario);
   $('scenario-error').hidden = !issue;
   $('scenario-error').textContent = issue ?? '';
+  $('export-button').disabled = Boolean(issue);
   $('read').value = issue ? '—' : format(Math.max(0, 100 - state.scenario.write - state.scenario.correct - state.scenario.double));
   const results = activeResults();
   renderComparison(results);
   renderInventory(results);
+  updatePhysics?.();
   if (!$('compare').hidden) renderChart();
 }
 
@@ -391,9 +406,10 @@ function evidenceTemplate() {
     id: 'project-qualified-sram', label: 'Design cohort', platform: 'Your matched stack', campaign: 'Your experiment identity',
     condition: 'Declare PDK, PVT, RC, tool, seed, workload and SDC', boundary: 'whole-sram',
     macro: 'Declare matched macro organization, interface and allocation boundary',
-    clockNs: 10, requestMHz: 100, payloadBits: 64, depthWords: 256, latencyCycles: null,
+    clockNs: 10, requestMHz: 100, payloadBits: 64, depthWords: 256, latencyCycles: null, maxLatencyCycles: 2,
     candidates: [{
       id: 'design-a', label: 'Design A', service: 'w1-correct-w2-detect', storedBits: 72,
+      latencyCycles: null, initiationIntervalCycles: null,
       source: 'Path or URL to the matching evidence package', sha256: '0'.repeat(64),
       identity: {rtl: 'RTL SHA-256', macro: 'View SHA-256', layout: 'Routed layout SHA-256', activity: 'Workload and waveform SHA-256'},
       routePassed: false, routeMarkers: null, setupNs: null, holdNs: null, holdViolations: null,
@@ -471,36 +487,17 @@ async function importFile(input) {
   try {
     if (file.size > 2_000_000) throw new Error('Select a JSON file under 2 MB.');
     const record = JSON.parse(await file.text());
-    const exported = record?.studioExport === 1;
-    const cohort = validateCohort(exported ? record.cohort : record);
-    const candidateIds = new Set(cohort.candidates.map(candidate => candidate.id));
-    if (candidateIds.has('__proto__') || candidateIds.has('constructor') || candidateIds.has('prototype')) {
-      throw new Error('Use ordinary identifiers for candidate records.');
-    }
+    const saved = record?.studioExport === undefined ? null : readScenario(record);
+    const cohort = saved?.cohort ?? validateCohort(record);
     const existing = state.cohorts.find(group => group.id === cohort.id);
     const bundled = existing && !existing.imported && JSON.stringify(existing) === JSON.stringify(cohort);
     const selected = bundled ? existing : {...cohort, imported: true, id: existing ? crypto.randomUUID() : cohort.id};
-    if (exported) {
-      const scenario = {...DEFAULT_SCENARIO, ...record.scenario};
-      const issue = scenarioIssue(scenario);
-      if (issue || !['zero', 'pattern'].includes(scenario.idle)) throw new Error(issue ?? 'Select a supported idle anchor.');
-      const nonnegative = value => value == null || Number.isFinite(value) && value >= 0;
-      const inventories = Object.fromEntries(Object.entries(record.inventories ?? {}).filter(([key]) => candidateIds.has(key))
-        .map(([key, profile]) => [key, {
-          reference: typeof profile.reference === 'string' ? profile.reference : '',
-          grossDies: nonnegative(profile.grossDies) ? profile.grossDies : null,
-          yieldPct: nonnegative(profile.yieldPct) ? profile.yieldPct : null,
-          sharePct: nonnegative(profile.sharePct) ? profile.sharePct : null,
-          stages: Object.fromEntries(STAGES.map(([name]) => {
-            const {value, target} = profile.stages?.[name] ?? {};
-            return [name, {value: nonnegative(value) ? value ?? null : null, target: nonnegative(target) ? target ?? null : null}];
-          })),
-        }]));
-      state.scenario = scenario;
-      state.inventories.set(selected.id, inventories);
+    if (saved) {
+      state.scenario = saved.scenario;
+      state.inventories.set(selected.id, saved.inventories);
     }
     if (!bundled) state.cohorts.push(selected);
-    selectCohort(selected);
+    selectCohort(selected, Boolean(saved));
     showView('compare');
     notify(`Loaded ${selected.label}. Imported measurements retain their supplied evidence status.`);
   } catch (error) {
@@ -515,6 +512,7 @@ try {
   if (data.version !== 1 || !data.cohorts.length) throw new Error('Unsupported evidence version.');
   state.cohorts = data.cohorts;
   staticSections(data);
+  updatePhysics = mountWorkbench(data, {$, el, options, row, format, numeric, download, repositoryLink}, () => state.scenario);
   attachEvents();
   selectCohort(state.cohorts[0]);
 } catch (error) {

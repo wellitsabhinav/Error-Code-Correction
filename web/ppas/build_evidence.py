@@ -9,6 +9,8 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
+from workbench import macro_metadata
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OPEN = "campaigns/open_node_ecc_workload_ppas_r1"
@@ -16,6 +18,9 @@ RECOVERY = "campaigns/gf180_pdn_recovery_r1"
 FAMILY = "campaigns/ecc_family_stack_r1"
 ISCAS = "experiments/iscas/generated"
 STUDY = "campaigns/iscas_sustainability_extension/green_v3_3_activity_complete_e5"
+PARENT = "campaigns/iscas_sustainability_extension/green_v3_2_matched_openram_orfs_validation"
+MACROS = ("campaigns/iscas_sustainability_extension/memory_compiler/"
+          "gate3_attempt09_sram22_residual_interface_drv_and_provenance_closure")
 PLATFORMS = {"asap7": "ASAP7", "sky130hd": "SKY130HD", "ihp-sg13g2": "IHP SG13G2", "gf180": "GF180MCU"}
 SCHEMES = {
     "extended_hamming": ("Extended Hamming", 72, "w1-correct-w2-detect"),
@@ -218,9 +223,52 @@ def integrated_cohorts():
     return list(groups.values())
 
 
+def macro_catalogue():
+    pinned = read(f"{PARENT}/reports/runs/secded_clk10p0ns_seed13/run-metadata.json")["macro_sha256"]
+    for width, cell in ((64, "sram22_256x64m4w8"), (8, "sram22_256x8m8w1")):
+        source = f"{MACROS}/source_checkout/{cell}/{cell}"
+        lef, lib = f"{source}.lef", f"{source}_tt_025C_1v80.lib"
+        gds = f"{MACROS}/raw/derived_gds/{cell}.gds"
+        views = {}
+        for kind, file in (("lef", lef), ("liberty", lib), ("gds", gds)):
+            checksum = sha256(file)
+            if checksum != pinned.get(file):
+                raise ValueError(f"SRAM macro view differs from the matched inventory: {file}")
+            views[kind] = {"source": file, "sha256": checksum}
+        metadata = macro_metadata(
+            {"id": cell, "label": f"SRAM22 256 × {width}", "stack": "SKY130HD", "cell": cell,
+             "depth": 256, "width": width, "ports": "1RW"}, ROOT / lef, [ROOT / lib],
+        )
+        yield {**metadata, "views": views, "condition": "TT · 1.80 V · 25 °C"}
+
+
+def physics_profiles():
+    source = f"{OPEN}/device_results.json"
+    devices = read(source)
+    if devices["contract_sha256"] != sha256(f"{OPEN}/device_contract.json"):
+        raise ValueError("Device result contract identity differs")
+    states = {"asap7_tt": ("asap7", "BSIM-CMG"), "asap7_ss_hot_low_voltage": ("asap7", "BSIM-CMG"),
+              "sky130_tt": ("sky130hd", "BSIM4"), "gf180_typical": ("gf180", "BSIM4")}
+    profiles = []
+    for case in devices["cases"]:
+        if case["id"] not in states:
+            continue
+        platform, model = states[case["id"]]
+        profiles.append({"id": case["id"], "stack": PLATFORMS[platform], "corner": case["corner"],
+                         "model": model, "voltage": case["voltage_v"], "temperature": case["temperature_c"],
+                         "holdPowerW": case["hold_terminal_power_w"], "source": source, "sha256": sha256(source)})
+    family_source = f"{FAMILY}/results.json"
+    ihp = read(family_source)["devices"]["cases"]["ihp-sg13g2"]["cell"]
+    profiles.append({"id": ihp["id"], "stack": PLATFORMS["ihp-sg13g2"], "corner": ihp["corner"], "model": "PSP103",
+                     "voltage": ihp["voltage_v"], "temperature": ihp["temperature_c"], "holdPowerW": None,
+                     "source": family_source, "sha256": sha256(family_source)})
+    return profiles
+
+
 def build():
     return {
         "version": 1, "cohorts": [*family_cohorts(), *open_cohorts(), *integrated_cohorts()],
+        "macros": list(macro_catalogue()), "physicsProfiles": physics_profiles(),
         "bchSram22": [{"seed": int(r["seed"]), "setupNs": float(r["setup_wns_ns"]), "source": r["source"]}
                      for r in rows(f"{ISCAS}/bch_setup_feasibility.csv")],
     }

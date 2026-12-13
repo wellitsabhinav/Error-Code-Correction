@@ -29,6 +29,7 @@
     <nav class="tabs" aria-label="Studio views">
       <button data-view="compare" aria-controls="compare" aria-current="page">Design comparison</button>
       <button data-view="inventory" aria-controls="inventory">Carbon budget</button>
+      <button data-view="hardware" aria-controls="hardware">SRAM workbench</button>
       <button data-view="coverage" aria-controls="coverage">ECC coverage</button>
     </nav>
     <div class="scope" aria-label="Evidence selection">
@@ -74,11 +75,11 @@
         <div class="panel-heading"><div><h2 id="matrix-title">Physical design and carbon</h2><p id="matrix-note" class="quiet"></p></div><button type="button" class="secondary" data-go="inventory">Set carbon targets</button></div>
         <div class="scroll" tabindex="0" aria-label="Scrollable comparison table">
           <table>
-            <thead><tr><th>Design / service</th><th>Stored bits</th><th>Std. cell area<br>µm²</th><th>Setup / hold<br>slack, ns</th><th>Active / idle<br>power, mW</th><th>Use CO₂e<br>g / unit</th><th>Lifecycle CO₂e<br>g / unit</th><th>Qualification</th></tr></thead>
+            <thead><tr><th>Design / service</th><th>Stored bits</th><th>Std. cell area<br>µm²</th><th>Setup / hold<br>slack, ns</th><th>Response<br>cycles</th><th>Active / idle<br>power, mW</th><th>Use CO₂e<br>g / unit</th><th>Lifecycle CO₂e<br>g / unit</th><th>Qualification</th></tr></thead>
             <tbody id="design-rows"></tbody>
           </table>
         </div>
-        <div class="decision"><p id="frontiers"></p><p id="break-even"></p></div>
+        <div class="decision"><p id="frontiers"></p><p id="choice"></p><p id="break-even"></p></div>
         <details><summary>Evidence and timing replays</summary><div id="provenance"></div></details>
       </section>
     </section>
@@ -128,6 +129,76 @@
           </div>
         </details>
         <div id="source-cards" class="cards"></div>
+      </section>
+    </section>
+    <section id="hardware" class="view" aria-label="SRAM workbench" hidden>
+      <div class="two-col">
+        <section class="panel" aria-labelledby="organization-title">
+          <h2 id="organization-title">SRAM organization</h2>
+          <div id="planner" class="fields">
+            <label>Macro stack<select id="macro-stack"></select></label>
+            <label>Port contract<select id="macro-ports"><option>1RW</option><option>1R1W</option><option>2RW</option></select></label>
+            <label class="full">Codeword storage<select id="macro-placement"><option value="sidecar">Data and parity sidecar</option><option value="packed">Packed codeword</option></select></label>
+            <label class="full">Address mapping<select id="macro-mapping"><option value="contiguous">Contiguous banks</option><option value="interleaved">Interleaved banks</option></select></label>
+            <label>Useful words<input id="macro-depth" type="number" min="1" value="256"></label>
+            <label>Payload bits<input id="macro-payload" type="number" min="1" value="64"></label>
+            <label>Stored bits per word<input id="macro-codeword" type="number" min="1" value="72"></label>
+            <label>Banks<input id="macro-banks" type="number" min="1" value="1"></label>
+            <label>Read replicas<input id="macro-replicas" type="number" min="1" value="1"></label>
+            <label class="full">Data or packed macro<select id="data-view"></select></label>
+            <label id="parity-label" class="full">Parity macro<select id="parity-view"></select></label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="macro-results-title">
+          <div class="panel-heading"><div><h2 id="macro-results-title">Macro tiling</h2><p class="quiet">LEF footprints and integer macro allocation for the chosen organization.</p></div></div>
+          <div id="macro-plan" aria-live="polite"></div>
+          <details><summary>Bound macro views</summary><div id="macro-sources"></div></details>
+        </section>
+      </div>
+      <section class="panel results" aria-labelledby="physics-title">
+        <div class="panel-heading">
+          <div><h2 id="physics-title">Node carbon characterization</h2><p class="quiet">Select a native device condition and enter matched circuit operands. Duty, lifetime and use grid come from the workload panel.</p></div>
+          <button id="export-node" type="button" class="secondary">Export characterization</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <label>Device profile<select id="node-profile"></select></label>
+            <p id="device-context" class="small quiet decision"></p>
+            <div id="device-source" class="small decision"></div>
+            <div class="decision">
+              <button id="load-recipe" type="button" class="secondary">Load process recipe</button>
+              <button id="recipe-template" type="button" class="secondary">Process recipe template</button>
+              <input id="recipe-file" type="file" accept=".json,application/json" hidden>
+              <p id="recipe-status" class="quiet" role="status"></p>
+            </div>
+          </div>
+          <div>
+            <div class="fields step-fields" id="physics-inputs">
+              <label class="full">Matched extraction or model reference<input id="physics-reference" placeholder="Netlist, activity and PDK revision"></label>
+            </div>
+            <div id="physics-results" class="decision" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel results" aria-labelledby="mux-title">
+        <div class="panel-heading"><div><h2 id="mux-title">Bit interleaving and column mux</h2><p class="quiet">Compare a direct array with an interleaved column mux at the selected node. Array capacity follows the organization above.</p></div></div>
+        <div class="two-col">
+          <div>
+            <div id="mux-inputs" class="fields">
+              <label class="full">Bitline precharge<select id="mux-precharge"><option value="all">All physical columns</option><option value="selected">Selected columns</option></select></label>
+              <label class="full">Matched per-cell and mux reference<input id="mux-reference" placeholder="Cell, bitline and mux characterization"></label>
+            </div>
+          </div>
+          <div id="mux-results" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="panel results" aria-labelledby="engine-title">
+        <div class="panel-heading">
+          <div><h2 id="engine-title">Timing and formal receipts</h2><p class="quiet">Run OpenSTA, Yosys or macro binding with the local workbench. Load its receipt to inspect inputs, scope and failed checks.</p></div>
+          <button id="load-receipt" type="button" class="secondary">Load receipt</button>
+          <input id="receipt-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="engine-receipt" aria-live="polite"></div>
       </section>
     </section>
     <section id="coverage" class="view" aria-label="ECC coverage" hidden>
