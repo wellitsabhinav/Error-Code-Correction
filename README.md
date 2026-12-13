@@ -30,6 +30,7 @@ The matched 64-bit study adds shortened BCH and a polar-derived hard-decision de
 
 ## Repository map
 
+- Compare routed SRAM protection designs and model lifecycle carbon targets. [PPAS Studio](web/ppas/README.md) · [Study protocol](docs/ppas-study.md)
 - Architecture, methods, results, and contributor workflow. [Documentation](docs/README.md)
 - Codec and wrapper implementations. [ASIC sources and benches](asic/docs/README_asic.md)
 - Original measurements, manifests, and failed or partial runs. [Campaign records](campaigns/) · [ISCAS evidence index](experiments/iscas/evidence/README.md)

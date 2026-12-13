@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore ECC, routed silicon evidence and carbon budgets for protected SRAM.">
+  <title>GREENS PPAS Studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="chip" aria-hidden="true"></span><div><strong>GREENS</strong> <span>PPAS Studio</span></div></div>
+      <div class="top-actions">
+        <button id="import-button" type="button" class="secondary">Import evidence</button>
+        <button id="export-button" type="button" class="primary">Export scenario</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">SRAM design trade-offs</h1><p>Compare ECC power, performance, area and carbon under the same protection contract.</p></div>
+      <div class="intro-meta"><span id="population-count">Loading evidence</span><span>Routed evidence and lifecycle scenarios</span></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <nav class="tabs" aria-label="Studio views">
+      <button data-view="compare" aria-controls="compare" aria-current="page">Design comparison</button>
+      <button data-view="inventory" aria-controls="inventory">Carbon budget</button>
+      <button data-view="hardware" aria-controls="hardware">SRAM workbench</button>
+      <button data-view="coverage" aria-controls="coverage">ECC coverage</button>
+    </nav>
+    <div class="scope" aria-label="Evidence selection">
+      <label>Technology stack<select id="stack"></select></label>
+      <label>Matched evidence<select id="cohort"></select></label>
+      <div class="scope-note"><strong id="condition">Loading…</strong><span id="boundary"></span></div>
+    </div>
+    <section id="compare" class="view" aria-label="Design comparison">
+      <div class="comparison-grid">
+        <section class="panel controls" aria-labelledby="scenario-title">
+          <div class="panel-heading"><h2 id="scenario-title">Workload &amp; lifetime</h2><button type="button" id="reset" class="text-button">Reset</button></div>
+          <label class="full">Workload preset<select id="preset"><option value="balanced">Balanced</option><option value="read">Read heavy</option><option value="write">Write heavy</option><option value="stress">Fault stress</option><option value="custom">Custom mix</option></select></label>
+          <div id="scenario" class="fields">
+            <label><span id="write-label">Encode (%)</span><input id="write" type="number" min="0" max="100" step="any"></label>
+            <label><span id="read-label">Clean decode (%)</span><output id="read"></output></label>
+            <label>1-bit correction (%)<input id="correct" type="number" min="0" max="100" step="any"></label>
+            <label>2-bit event (%)<input id="double" type="number" min="0" max="100" step="any"></label>
+            <label>Active duty (%)<input id="duty" type="number" min="0" max="100" step="any"></label>
+            <label>Lifetime (years)<input id="years" type="number" min="0.01" max="100" step="any"></label>
+            <label class="full">Clocked idle<select id="idle"><option value="zero">Zero-data anchor</option><option value="pattern">Patterned-data anchor</option></select></label>
+            <label>Initial grid<input id="gridStart" type="number" min="0" step="any" aria-describedby="grid-unit"></label>
+            <label>Final grid<input id="gridEnd" type="number" min="0" step="any" aria-describedby="grid-unit"></label>
+          </div>
+          <p id="grid-unit" class="small quiet">Grid in kg CO₂e/kWh. Initial and final factors interpolate linearly over the lifetime.</p>
+          <p id="scenario-error" class="error" role="status" hidden></p>
+        </section>
+        <section class="panel analysis" aria-labelledby="chart-title">
+          <div class="panel-heading chart-heading">
+            <div><h2 id="chart-title">Workload sensitivity</h2><p id="chart-caption" class="quiet"></p></div>
+            <label class="axis-label"><span class="sr-only">Chart measure</span><select id="axis"><option value="carbonG">Use-phase CO₂e</option><option value="energyJ">Active energy</option></select></label>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div class="plot"><canvas id="chart" role="img" aria-describedby="chart-caption crossover"></canvas></div>
+          <p id="crossover" class="crossover"></p>
+          <div class="insights">
+            <div><span class="quiet">Completed requests / unit</span><strong id="requests">—</strong></div>
+            <div><span class="quiet">Use-phase leader + scope</span><strong id="leader">—</strong><small id="leader-note"></small></div>
+            <div><span class="quiet">Fabrication &amp; lifecycle</span><strong id="lifecycle">Unavailable</strong><small id="lifecycle-note"></small></div>
+          </div>
+        </section>
+      </div>
+      <section class="panel results" aria-labelledby="matrix-title">
+        <div class="panel-heading"><div><h2 id="matrix-title">Physical design and carbon</h2><p id="matrix-note" class="quiet"></p></div><button type="button" class="secondary" data-go="inventory">Set carbon targets</button></div>
+        <div class="scroll" tabindex="0" aria-label="Scrollable comparison table">
+          <table>
+            <thead><tr><th>Design / service</th><th>Stored bits</th><th>Std. cell area<br>µm²</th><th>Setup / hold<br>slack, ns</th><th>Response<br>cycles</th><th>Active / idle<br>power, mW</th><th>Use CO₂e<br>g / unit</th><th>Lifecycle CO₂e<br>g / unit</th><th>Qualification</th></tr></thead>
+            <tbody id="design-rows"></tbody>
+          </table>
+        </div>
+        <div class="decision"><p id="frontiers"></p><p id="choice"></p><p id="break-even"></p></div>
+        <details><summary>Evidence and timing replays</summary><div id="provenance"></div></details>
+      </section>
+    </section>
+    <section id="inventory" class="view" aria-label="Carbon budget" hidden>
+      <div class="two-col">
+        <section class="panel controls" aria-labelledby="budget-title">
+          <div class="panel-heading"><h2 id="budget-title">Allocation inputs</h2></div>
+          <label class="full">Implementation<select id="inventory-candidate"></select></label>
+          <div id="allocation" class="fields">
+            <label class="full">Inventory reference and process identity<input id="reference" placeholder="Fab, process revision, year, scope"></label>
+            <label>Gross dies / wafer<input id="grossDies" type="number" min="1" step="1"></label>
+            <label>Good-die yield (%)<input id="yieldPct" type="number" min="0.000001" max="100" step="any"></label>
+            <label>SRAM allocation (%)<input id="sharePct" type="number" min="0.000001" max="100" step="any"></label>
+            <label>Lifecycle cap (g CO₂e)<input id="cap" type="number" min="0" step="any"></label>
+          </div>
+          <p class="small quiet" id="allocation-note">Allocate each wafer stage over good dies, then apply the SRAM share. Use the same allocation rule for each design.</p>
+        </section>
+        <section class="panel" aria-labelledby="stages-title">
+          <div class="panel-heading"><div><h2 id="stages-title">Carbon by lifecycle stage</h2><p class="quiet">Enter exclusive stage totals. All targets and allocated results are in g CO₂e per functional unit.</p></div></div>
+          <div class="scroll" tabindex="0" aria-label="Scrollable carbon stage table">
+            <table class="stage-table"><thead><tr><th>Stage</th><th>Inventory</th><th>Allocated</th><th>Target</th><th>Against target</th></tr></thead><tbody id="stage-rows"></tbody></table>
+          </div>
+          <div id="inventory-summary" class="decision" aria-live="polite"></div>
+        </section>
+      </div>
+      <section class="panel source-panel" aria-labelledby="source-title">
+        <div class="panel-heading"><div><h2 id="source-title">Process and deployment sources</h2><p class="quiet">Vendor figures carry their original units and inventory boundaries.</p></div></div>
+        <div class="scanner">
+          <div><h3>Lithography electricity</h3><p>Model a scanner contribution at the fab grid and pass count you declare. Each value covers scanner electricity for one wafer pass under ASML’s test conditions.</p></div>
+          <div id="scanner" class="fields">
+            <label class="full">Reported scanner measurement<select id="scanner-model"></select></label>
+            <label>Passes / wafer<input id="passes" type="number" min="0" step="any" value="1"></label>
+            <label>Fab grid (kg CO₂e/kWh)<input id="fab-grid" type="number" min="0" step="any" placeholder="Enter factor"></label>
+          </div>
+          <output id="scanner-output" class="scanner-output"></output>
+        </div>
+        <details>
+          <summary>Calculate an exclusive fabrication step</summary>
+          <p class="quiet">Combine energy, residual gas, materials and other emissions within one process step. Enter documented zeroes explicitly. Sum nonoverlapping step totals before entering a lifecycle stage above.</p>
+          <div class="fields step-fields" id="step-inputs">
+            <label>Electricity (kWh/wafer)<input id="step-electricity" type="number" min="0" step="any"></label>
+            <label>Fab grid (kg CO₂e/kWh)<input id="step-grid" type="number" min="0" step="any"></label>
+            <label>Residual gases (kg CO₂e/wafer)<input id="step-gases" type="number" min="0" step="any"></label>
+            <label>Materials (kg CO₂e/wafer)<input id="step-materials" type="number" min="0" step="any"></label>
+            <label>Other (kg CO₂e/wafer)<input id="step-other" type="number" min="0" step="any"></label>
+            <label>Step total (kg CO₂e/wafer)<output id="step-result">Unavailable</output></label>
+          </div>
+        </details>
+        <div id="source-cards" class="cards"></div>
+      </section>
+    </section>
+    <section id="hardware" class="view" aria-label="SRAM workbench" hidden>
+      <div class="two-col">
+        <section class="panel" aria-labelledby="organization-title">
+          <h2 id="organization-title">SRAM organization</h2>
+          <div id="planner" class="fields">
+            <label>Macro stack<select id="macro-stack"></select></label>
+            <label>Port contract<select id="macro-ports"><option>1RW</option><option>1R1W</option><option>2RW</option></select></label>
+            <label class="full">Codeword storage<select id="macro-placement"><option value="sidecar">Data and parity sidecar</option><option value="packed">Packed codeword</option></select></label>
+            <label class="full">Address mapping<select id="macro-mapping"><option value="contiguous">Contiguous banks</option><option value="interleaved">Interleaved banks</option></select></label>
+            <label>Useful words<input id="macro-depth" type="number" min="1" value="256"></label>
+            <label>Payload bits<input id="macro-payload" type="number" min="1" value="64"></label>
+            <label>Stored bits per word<input id="macro-codeword" type="number" min="1" value="72"></label>
+            <label>Banks<input id="macro-banks" type="number" min="1" value="1"></label>
+            <label>Read replicas<input id="macro-replicas" type="number" min="1" value="1"></label>
+            <label class="full">Data or packed macro<select id="data-view"></select></label>
+            <label id="parity-label" class="full">Parity macro<select id="parity-view"></select></label>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="macro-results-title">
+          <div class="panel-heading"><div><h2 id="macro-results-title">Macro tiling</h2><p class="quiet">LEF footprints and integer macro allocation for the chosen organization.</p></div></div>
+          <div id="macro-plan" aria-live="polite"></div>
+          <details><summary>Bound macro views</summary><div id="macro-sources"></div></details>
+        </section>
+      </div>
+      <section class="panel results" aria-labelledby="physics-title">
+        <div class="panel-heading">
+          <div><h2 id="physics-title">Node carbon characterization</h2><p class="quiet">Select a native device condition and enter matched circuit operands. Duty, lifetime and use grid come from the workload panel.</p></div>
+          <button id="export-node" type="button" class="secondary">Export characterization</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <label>Device profile<select id="node-profile"></select></label>
+            <p id="device-context" class="small quiet decision"></p>
+            <div id="device-source" class="small decision"></div>
+            <div class="decision">
+              <button id="load-recipe" type="button" class="secondary">Load process recipe</button>
+              <button id="recipe-template" type="button" class="secondary">Process recipe template</button>
+              <input id="recipe-file" type="file" accept=".json,application/json" hidden>
+              <p id="recipe-status" class="quiet" role="status"></p>
+            </div>
+          </div>
+          <div>
+            <div class="fields step-fields" id="physics-inputs">
+              <label class="full">Matched extraction or model reference<input id="physics-reference" placeholder="Netlist, activity and PDK revision"></label>
+            </div>
+            <div id="physics-results" class="decision" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel results" aria-labelledby="mux-title">
+        <div class="panel-heading"><div><h2 id="mux-title">Bit interleaving and column mux</h2><p class="quiet">Compare a direct array with an interleaved column mux at the selected node. Array capacity follows the organization above.</p></div></div>
+        <div class="two-col">
+          <div>
+            <div id="mux-inputs" class="fields">
+              <label class="full">Bitline precharge<select id="mux-precharge"><option value="all">All physical columns</option><option value="selected">Selected columns</option></select></label>
+              <label class="full">Matched per-cell and mux reference<input id="mux-reference" placeholder="Cell, bitline and mux characterization"></label>
+            </div>
+          </div>
+          <div id="mux-results" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="panel results" aria-labelledby="engine-title">
+        <div class="panel-heading">
+          <div><h2 id="engine-title">Timing and formal receipts</h2><p class="quiet">Run OpenSTA, Yosys or macro binding with the local workbench. Load its receipt to inspect inputs, scope and failed checks.</p></div>
+          <button id="load-receipt" type="button" class="secondary">Load receipt</button>
+          <input id="receipt-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="engine-receipt" aria-live="polite"></div>
+      </section>
+    </section>
+    <section id="coverage" class="view" aria-label="ECC coverage" hidden>
+      <section class="panel" aria-labelledby="catalog-title">
+        <div class="panel-heading"><div><h2 id="catalog-title">Protection schemes and variants</h2><p class="quiet">Review service guarantees and see which designs have routed comparison data in the studio.</p></div><button id="template" type="button" class="secondary">Evidence template</button></div>
+        <div class="scroll" tabindex="0" aria-label="Scrollable protection scheme catalogue">
+          <table class="catalog"><thead><tr><th>Scheme or policy</th><th>Evidence status</th><th>Stored bits</th><th>Service</th><th>Design considerations</th></tr></thead><tbody id="catalog-rows"></tbody></table>
+        </div>
+        <details><summary>SRAM22 BCH setup exclusions</summary><div id="bch-exclusions"></div></details>
+      </section>
+    </section>
+    <footer><span>GREENS · SRAM protection research</span><a href="https://github.com/wellitsabhinav/Error-Code-Correction">Source repository</a></footer>
+  </main>
+</body>
+</html>

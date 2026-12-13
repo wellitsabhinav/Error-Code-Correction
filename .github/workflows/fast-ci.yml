@@ -30,6 +30,12 @@ jobs:
         run: python scripts/check_artifact.py
       - name: Validate generated documentation and numerical figure data
         run: python scripts/check_documentation.py
+      - name: Validate PPAS evidence projection and carbon calculations
+        run: |
+          python web/ppas/build_evidence.py --check
+          node --check web/ppas/studio.mjs
+          node --test web/ppas/model.test.mjs
+          python -m pytest -q web/ppas/test_workbench.py
       - name: Import maintained analysis packages
         run: python -c "import numpy, scipy, pandas, matplotlib, jsonschema, yaml, sklearn; import green_ecc_phy, architecture, ml"
 
